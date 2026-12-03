@@ -520,7 +520,7 @@ footer{align-items:center}
 
 /* ===== case-study redesign (this page only) ===== */
 :root{--cs-acc:#1E3A5F;--cs-t:#111;--cs-b:#2b2b2b;--cs-m:#888;--cs-l:#ececea;--cs-f:#f3f3f1}
-body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 .wrap{max-width:900px;padding:72px 40px 64px}
 .cs{color:var(--cs-b)}
 .cs-back{display:inline-block;margin-top:40px;font-size:13px;color:var(--cs-m);text-decoration:none}
@@ -528,7 +528,7 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
 .cs-head{max-width:720px;margin:32px auto 0;text-align:center}
 .cs-tag{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:999px;background:var(--cs-f);font-size:12px;color:#555}
 .cs-tag i{width:6px;height:6px;border-radius:50%;background:var(--cs-acc)}
-.cs-head .r-title{margin:20px 0 16px;font-family:Inter,system-ui,sans-serif;font-size:clamp(32px,5vw,52px);font-weight:500;letter-spacing:-.035em;line-height:1.08;color:var(--cs-t);text-wrap:balance}
+.cs-head .r-title{margin:20px 0 16px;font-family:inherit;font-size:clamp(32px,5vw,52px);font-weight:500;letter-spacing:-.035em;line-height:1.08;color:var(--cs-t);text-wrap:balance}
 .cs-dek{max-width:600px;margin:0 auto;font-size:18px;font-weight:400;line-height:1.6;color:#4a4a4a;text-wrap:balance}
 .cs-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:720px;margin:36px auto 0;border-top:1px solid var(--cs-l);border-bottom:1px solid var(--cs-l)}
 .cs-meta div{padding:14px 16px;border-left:1px solid var(--cs-l)}
@@ -538,15 +538,15 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
 .cs-hero{margin-top:48px;aspect-ratio:16/8;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;background-color:var(--cs-acc);background-image:radial-gradient(rgba(255,255,255,.2) 1px,transparent 1.2px);background-size:18px 18px}
 .cs-hero svg{width:min(86%,640px);height:auto}
 .cs-body{max-width:640px;margin:64px auto 0}
-.cs-body p{margin:0 0 20px;font-size:17px;font-weight:400;line-height:1.75;color:var(--cs-b)}
+.cs-body p{margin:0 0 20px;font-size:16px;font-weight:400;line-height:1.75;color:var(--cs-b)}
 .cs-body strong{font-weight:600;color:var(--cs-t)}
 .cs-sec{margin-top:48px}
-.cs-sec h2{margin:0 0 14px;font-family:Inter,system-ui,sans-serif;font-size:22px;font-weight:500;letter-spacing:-.02em;line-height:1.3;color:var(--cs-t)}
+.cs-sec h2{margin:0 0 14px;font-family:inherit;font-size:22px;font-weight:500;letter-spacing:-.02em;line-height:1.3;color:var(--cs-t)}
 .cs-body a{color:var(--cs-t);text-decoration:underline;text-decoration-color:#c8c8c4;text-underline-offset:3px}
 .cs-body a:hover{text-decoration-color:var(--cs-t)}
 /* charts */
 .cs .ch{margin:32px 0 36px;padding:24px;border:1px solid var(--cs-l);border-radius:14px;background:#fff}
-.cs .ch-t{font-family:Inter,system-ui,sans-serif;font-size:16px;font-weight:500;letter-spacing:-.01em;color:var(--cs-t)}
+.cs .ch-t{font-family:inherit;font-size:16px;font-weight:500;letter-spacing:-.01em;color:var(--cs-t)}
 .cs .ch-src,.cs .ch-foot{font-weight:400}
 .cs .hz-bar,.cs .sb-bar,.cs .ln-key i,.cs .sb-key i{border-radius:3px}
 .cs .sb-bar{overflow:hidden}
@@ -554,17 +554,17 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
 /* stat tiles */
 .cs .r-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:28px 0 32px}
 .cs .r-stat{padding:20px;border:0;border-radius:14px;background:var(--cs-f)}
-.cs .r-stat-n{font-family:Inter,system-ui,sans-serif;font-size:32px;font-weight:500;letter-spacing:-.02em;color:var(--cs-t)}
+.cs .r-stat-n{font-family:inherit;font-size:32px;font-weight:500;letter-spacing:-.02em;color:var(--cs-t)}
 .cs .r-stat-l{margin-top:8px;font-size:13px;line-height:1.5;color:#666}
 .cs .r-stat-s{display:none}
 /* numbered steps */
 .cs-steps{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
 .cs-steps li{position:relative;padding:18px 20px 18px 60px;border:1px solid #e8e8e5;border-radius:12px;background:#fff;font-size:16px;font-weight:400;line-height:1.65;color:var(--cs-b)}
-.cs-steps li > span:first-child{position:absolute;left:20px;top:18px;width:26px;height:26px;border-radius:50%;background:#111;color:#fff;font-size:12px;font-weight:500;display:flex;align-items:center;justify-content:center;font-family:Inter,system-ui,sans-serif}
+.cs-steps li > span:first-child{position:absolute;left:20px;top:18px;width:26px;height:26px;border-radius:50%;background:#111;color:#fff;font-size:12px;font-weight:500;display:flex;align-items:center;justify-content:center;font-family:inherit}
 .cs-steps strong{display:block;margin-bottom:2px;font-weight:600;color:var(--cs-t)}
 /* plain list */
 .cs-list{margin:0 0 20px;padding-left:20px}
-.cs-list li{margin-bottom:8px;font-size:17px;font-weight:400;line-height:1.7;color:var(--cs-b)}
+.cs-list li{margin-bottom:8px;font-size:16px;font-weight:400;line-height:1.7;color:var(--cs-b)}
 .cs-list li::marker{color:#aaa}
 .cs .r-src-label{margin:32px 0 10px !important;font-size:13px !important;color:var(--cs-m) !important;font-weight:400}
 .cs .r-sources li{border:0;border-radius:999px;background:var(--cs-f);padding:0 12px}
@@ -594,11 +594,9 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
 @media (max-width:520px){
   .wrap{padding:48px 20px 48px}
   .cs-back{margin-top:28px}
-  .cs-body p,.cs-list li{font-size:16px}
   .cs .ch{padding:18px 16px}
 }
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
 <main class="wrap">
@@ -630,23 +628,23 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
     <defs><filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0B1A2E" flood-opacity=".28"/></filter></defs>
     <g filter="url(#sh)">
       <rect x="388" y="64" width="176" height="112" rx="14" fill="#FFFFFF"/>
-      <text x="408" y="96" font-size="12" fill="#888" font-family="Inter,system-ui,sans-serif">Fixed for all products</text>
-      <text x="408" y="138" font-size="34" font-weight="500" fill="#111" font-family="Inter,system-ui,sans-serif">71.7%</text>
+      <text x="408" y="96" font-size="12" fill="#888" font-family="system-ui,-apple-system,sans-serif">Fixed for all products</text>
+      <text x="408" y="138" font-size="34" font-weight="500" fill="#111" font-family="system-ui,-apple-system,sans-serif">71.7%</text>
       <rect x="408" y="152" width="136" height="6" rx="3" fill="#ECECEA"/><rect x="408" y="152" width="97" height="6" rx="3" fill="#1E3A5F"/>
       <rect x="96" y="56" width="268" height="208" rx="16" fill="#FFFFFF"/>
       <circle cx="120" cy="84" r="5" fill="#1E3A5F"/>
       <rect x="132" y="79" width="112" height="10" rx="5" fill="#D9D9D5"/>
       <rect x="276" y="74" width="68" height="20" rx="10" fill="#F3F3F1"/>
-      <text x="310" y="88" text-anchor="middle" font-size="10" font-weight="500" fill="#555" font-family="Inter,system-ui,sans-serif">PARTIAL</text>
+      <text x="310" y="88" text-anchor="middle" font-size="10" font-weight="500" fill="#555" font-family="system-ui,-apple-system,sans-serif">PARTIAL</text>
       <line x1="116" y1="110" x2="344" y2="110" stroke="#ECECEA"/>
-      <g font-family="Inter,system-ui,sans-serif" font-size="12">
+      <g font-family="system-ui,-apple-system,sans-serif" font-size="12">
         <rect x="116" y="130" width="92" height="9" rx="4.5" fill="#E4E4E0"/><circle cx="292" cy="134.5" r="4" fill="#1E3A5F"/><text x="302" y="139" fill="#555">Fix</text>
         <rect x="116" y="170" width="120" height="9" rx="4.5" fill="#E4E4E0"/><circle cx="292" cy="174.5" r="4" fill="#1E3A5F"/><text x="302" y="179" fill="#555">Fix</text>
         <rect x="116" y="210" width="76" height="9" rx="4.5" fill="#E4E4E0"/><circle cx="292" cy="214.5" r="4" fill="#C2410C"/><text x="302" y="219" fill="#555">None</text>
       </g>
       <rect x="388" y="196" width="176" height="60" rx="14" fill="#FFFFFF"/>
       <circle cx="412" cy="226" r="5" fill="#C2410C"/>
-      <text x="426" y="230" font-size="12" fill="#555" font-family="Inter,system-ui,sans-serif">No vendor fix · 14.2%</text>
+      <text x="426" y="230" font-size="12" fill="#555" font-family="system-ui,-apple-system,sans-serif">No vendor fix · 14.2%</text>
     </g>
   </svg>
 </div>
