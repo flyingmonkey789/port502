@@ -17,6 +17,7 @@ copy options only, without commentary.
 | `research/open-weight-ai/index.html` | Report: Open-Weight AI Models in Critical Infrastructure |
 | `research/ot-security-skills-2026/index.html` | Report: OT Security Job Market Analysis Q4 2026 (charts built in HTML/CSS) |
 | `research/ot-security-capital-ma-2026/index.html` | Report: 2026 OT Security Capital & M&A Analysis (built by a script; tables stack on phones) |
+| `research/cisa-ics-fix-availability/index.html` | Report: Fix Availability in CISA ICS Advisories |
 | `assets/` | Images (report covers) |
 | `CNAME` | `port502.com` — do not remove |
 
