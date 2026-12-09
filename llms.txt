@@ -2,7 +2,7 @@
 
 > Port 502 publishes open research on the security of operational technology (OT) and industrial control systems (ICS). Its data-driven reports and daily news feed are for the people who protect, build, and fund critical infrastructure. Reports are built from aggregate findings across hundreds of public sources, such as government advisories, threat research, regulatory filings, and funding data. All research is free to read.
 
-Port 502 Research is independent and run by Kamden Schewitz. Each report states its data source, period, and limits in a methodology section. When citing a figure, link the report it comes from and note its data period.
+Each report states its data source, period, and limits in a methodology section. When citing a figure, link the report it comes from and note its data period.
 
 ## Reports
 
@@ -24,4 +24,4 @@ Port 502 Research is independent and run by Kamden Schewitz. Each report states 
 
 ## Optional
 
-- [LinkedIn](https://www.linkedin.com/in/kschewitz/): Contact for research questions, ideas, and corrections.
+- [LinkedIn](https://www.linkedin.com/company/port-502): Port 502 on LinkedIn.
