@@ -116,8 +116,8 @@ Read the news) → footer.
 
 - Subscribe forms post to Formspree (`https://formspree.io/f/maejnrgr`) via fetch, with a hidden
   `source` field ("<page> / section|popup") and a `_gotcha` honeypot. Beehiiv may replace this later.
-- Contact form is not connected yet: set `action="https://formspree.io/f/<id>"` on
-  `#contactForm` on every page; the script posts it and shows a thank-you.
+- Contact form (`#contactForm`, every page) posts to Formspree (`https://formspree.io/f/xyejzrrz`)
+  via fetch, with a hidden `source` field (page name) and a `_gotcha` honeypot.
 - Report "Download PDF" button was removed until a PDF exists.
 - Readiness assessment page exists outside this repo; not yet added.
 
