@@ -102,6 +102,8 @@ Read the news) → footer.
   5. In the report, set `CANONICAL` in the "Summarize with AI" script to
      `https://port502.com/research/<slug>/`.
   6. Add the report's URL to `sitemap.xml` (with today's `lastmod`) and a line to `llms.txt`.
+  7. Add a 1200×630 share image to `assets/og/og-<slug>.png` (white left half with title,
+     cover on the right) and the `og:`/`twitter:` tags in the page head, copied from another report.
 - Report layout: breadcrumb, title + subtitle, description, meta line,
   "Summarize with AI" (Claude / ChatGPT / Copilot), cover, collapsible Contents,
   numbered sections, stat boxes, takeaways, controls list, source tags.
