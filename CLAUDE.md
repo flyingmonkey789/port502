@@ -104,6 +104,7 @@ Read the news) → footer.
   6. Add the report's URL to `sitemap.xml` (with today's `lastmod`) and a line to `llms.txt`.
   7. Add a share image to `assets/og/og-<slug>.jpg` (2400×1260, rendered at 2x) (white left half with title,
      cover on the right) and the `og:`/`twitter:` tags in the page head, copied from another report.
+  8. Use the title format `<Report title> | Port 502` for `<title>`, `og:title` and `twitter:title`.
 - Report layout: breadcrumb, title + subtitle, description, meta line,
   "Summarize with AI" (Claude / ChatGPT / Copilot), cover, collapsible Contents,
   numbered sections, stat boxes, takeaways, controls list, source tags.
