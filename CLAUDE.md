@@ -121,6 +121,11 @@ Read the news) → footer.
 - Report "Download PDF" button was removed until a PDF exists.
 - Readiness assessment page exists outside this repo; not yet added.
 
+## Analytics
+
+- Cloudflare Web Analytics: one beacon script before `</body>` on every page (token
+  `e6fac18c877b445e9441591702596c9d`). Add it to every new page.
+
 ## Checks before committing
 
 - Open each changed page at 1280px and 390px; no console errors, no horizontal
