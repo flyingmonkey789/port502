@@ -114,7 +114,8 @@ Read the news) → footer.
 
 ## Open items
 
-- Subscribe forms are not connected yet (planned: Beehiiv).
+- Subscribe forms post to Formspree (`https://formspree.io/f/maejnrgr`) via fetch, with a hidden
+  `source` field ("<page> / section|popup") and a `_gotcha` honeypot. Beehiiv may replace this later.
 - Contact form is not connected yet: set `action="https://formspree.io/f/<id>"` on
   `#contactForm` on every page; the script posts it and shows a thank-you.
 - Report "Download PDF" button was removed until a PDF exists.

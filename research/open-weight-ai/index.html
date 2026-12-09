@@ -320,6 +320,7 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sa
 .ch{margin:28px 0 32px !important;padding:0 !important;border:0 !important;background:none !important}
 .ch figcaption{margin-bottom:16px !important}
 .ch .ch-t{font-size:16px !important;font-weight:600 !important;color:#111 !important;letter-spacing:0}
+.sub-ok{margin:16px 0 0;font-size:15px;font-weight:600;color:var(--text)}
 </style>
 </head>
 <body>
@@ -433,8 +434,8 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sa
 
   <section id="subscribe" class="sub">
     <h2 class="sub-t">Get new research by email</h2>
-    <form class="sub-f" onsubmit="event.preventDefault();this.querySelector('button').textContent='Subscribed';">
-      <input type="email" required placeholder="you@company.com" aria-label="Email address">
+    <form class="sub-f" action="https://formspree.io/f/maejnrgr" method="POST">
+      <input type="email" name="email" required placeholder="you@company.com" aria-label="Email address" autocomplete="email"><input type="hidden" name="source" value="report-open-weight-ai / section"><input type="hidden" name="_subject" value="New Port 502 subscriber"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
       <button type="submit">Subscribe</button>
     </form>
     <p class="sub-n">One email when new research is published. Unsubscribe anytime.</p>
@@ -447,8 +448,8 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sa
 </main>
 <dialog id="subModal" aria-labelledby="subTitle">
   <div class="dl-head"><h3 id="subTitle">Get new research by email</h3><button type="button" class="x" id="closeSub" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <form class="sub-f" onsubmit="event.preventDefault();this.querySelector('button').textContent='Subscribed';">
-    <input type="email" required placeholder="you@company.com" aria-label="Email address">
+  <form class="sub-f" action="https://formspree.io/f/maejnrgr" method="POST">
+    <input type="email" name="email" required placeholder="you@company.com" aria-label="Email address" autocomplete="email"><input type="hidden" name="source" value="report-open-weight-ai / popup"><input type="hidden" name="_subject" value="New Port 502 subscriber"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
     <button type="submit">Subscribe</button>
   </form>
   <p class="sub-n">One email when new research is published. Unsubscribe anytime.</p>
@@ -509,6 +510,22 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sa
     fetch(url,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){
       if(!r.ok) throw 0; f.innerHTML='<p class="cf-done">Thanks. Your message was sent.</p>';
     }).catch(function(){ btn.disabled=false; btn.textContent='Send message'; });
+  });
+})();
+</script>
+<script>
+/* Email signup: posts to Formspree and shows a thank-you in place */
+(function(){
+  document.querySelectorAll('form.sub-f').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var btn=f.querySelector('button'), label=btn.textContent;
+      btn.disabled=true; btn.textContent='Subscribing…';
+      fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){
+        if(!r.ok) throw 0;
+        f.outerHTML='<p class="sub-ok" role="status">Thanks. You’re subscribed.</p>';
+      }).catch(function(){ btn.disabled=false; btn.textContent='Try again'; });
+    });
   });
 })();
 </script>
