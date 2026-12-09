@@ -1,0 +1,27 @@
+# Port 502
+
+> Port 502 publishes open research on the security of operational technology (OT) and industrial control systems (ICS). Its data-driven reports and daily news feed are for the people who protect, build, and fund critical infrastructure. Reports are built from aggregate findings across hundreds of public sources, such as government advisories, threat research, regulatory filings, and funding data. All research is free to read.
+
+Port 502 Research is independent and run by Kamden Schewitz. Each report states its data source, period, and limits in a methodology section. When citing a figure, link the report it comes from and note its data period.
+
+## Reports
+
+- [Fix Availability in CISA ICS Advisories](https://port502.com/research/cisa-ics-fix-availability/): Analysis of 3,261 CISA ICS and ICS medical advisories from January 2018 through December 2, 2026. 71.7% include a vendor fix for every affected product; the fully fixed share fell from 82.0% in 2018 to 65.2% in 2025 as partial fixes grew. Covers fix status by year and manufacturer, smaller and unresponsive vendors, and implications for asset owners. Published December 2, 2026.
+- [2026 OT Security Capital & M&A Analysis](https://port502.com/research/ot-security-capital-ma-2026/): Funding rounds, mergers, acquisitions, and partnerships among OT security vendors from January through November 2026. Four acquisitions were valued at $1 billion or more, including ServiceNow–Armis and Accenture–Dragos; most venture rounds were under $30 million. Published November 27, 2026.
+- [OT Security Job Market Analysis Q4 2026](https://port502.com/research/ot-security-skills-2026/): Analysis of 500 U.S. OT and ICS security job postings. Covers hiring by industry and seniority, job titles, posted pay (median midpoint $157K), and which skills and certifications are associated with higher or lower pay. Published November 25, 2026.
+- [Open-Weight AI Models in Critical Infrastructure](https://port502.com/research/open-weight-ai/): The opportunities, risks, and sentiment around deploying locally hosted open-weight AI models in critical industries, including adoption trends, security risks, and recommended controls. Published November 9, 2026.
+
+## News
+
+- [OT Security News Feed](https://port502.com/feed/): A daily, filterable feed of OT and ICS security news covering CISA advisories, incidents, regulation, research, and market moves.
+- [RSS feed](https://otnewswire.com/feed.xml): The same stories as RSS.
+- [JSON feed](https://otnewswire.com/feed.json): The same stories as JSON, with fields url, published, category, source, sector, title, and summary.
+
+## Site
+
+- [Home](https://port502.com/): Overview of Port 502 and the latest research.
+- [Research index](https://port502.com/research/): All published reports and research in progress.
+
+## Optional
+
+- [LinkedIn](https://www.linkedin.com/in/kschewitz/): Contact for research questions, ideas, and corrections.
