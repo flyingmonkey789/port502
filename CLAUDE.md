@@ -20,6 +20,8 @@ copy options only, without commentary.
 | `research/cisa-ics-fix-availability/index.html` | Report: Fix Availability in CISA ICS Advisories |
 | `assets/` | Images (report covers) |
 | `CNAME` | `port502.com` — do not remove |
+| `sitemap.xml`, `robots.txt` | Sitemap for search engines; robots.txt points to it |
+| `llms.txt` | Site summary for AI tools |
 
 - Each page is one self-contained HTML file with its own `<style>` and `<script>`.
   Shared styles are duplicated per page; when changing a shared element (nav,
@@ -99,6 +101,7 @@ Read the news) → footer.
   4. Update the "Latest research" card on `index.html`.
   5. In the report, set `CANONICAL` in the "Summarize with AI" script to
      `https://port502.com/research/<slug>/`.
+  6. Add the report's URL to `sitemap.xml` (with today's `lastmod`) and a line to `llms.txt`.
 - Report layout: breadcrumb, title + subtitle, description, meta line,
   "Summarize with AI" (Claude / ChatGPT / Copilot), cover, collapsible Contents,
   numbered sections, stat boxes, takeaways, controls list, source tags.
