@@ -80,8 +80,8 @@ colors and square corners, and everything is left-aligned. 720px column, 88px be
 
 H1 (36px display font) "Open research on the security of operational technology." →
 description "Port 502 helps the people who protect, build, and fund critical infrastructure
-stay ahead of what's next." → email signup bar (soft gray, monospace placeholder, black
-Subscribe button; Formspree source "home / hero") → text links "Read the research" /
+stay ahead of what's next." → email signup (the standard form: bordered input + separate black
+Subscribe button, full column width; Formspree source "home / hero") → text links "Read the research" /
 "Read the news →" (16px, no separator) → "Latest research" (24px heading): featured report
 card, then the other reports as larger rows (168px thumbnail, 19px title) → "About" →
 "Start reading" (black "Browse research" button + "Open the feed →" link) → footer (12px).
