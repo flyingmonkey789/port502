@@ -35,7 +35,8 @@ copy options only, without commentary.
 
 The look is minimal, single-column, editorial. Follow these unless asked otherwise.
 
-- **Layout:** one centered column, `max-width:640px`, side padding 24px (20px on phones).
+- **Layout:** one centered column, side padding 24px (20px on phones). Home, Live Feed and
+  Research index are `max-width:720px`; report pages stay `640px` for reading.
   Breakpoints: `520px` and `440px`. No horizontal page scroll at 320px+.
 - **Corners: square everywhere.** Each page ends its CSS with
   `*,*::before,*::after{border-radius:0 !important}`. Keep it.
