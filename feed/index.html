@@ -382,7 +382,11 @@ footer{align-items:center}
 .wrap{max-width:720px}
 /* card layout (Dec 2026): 2-col cards + "More stories" sidebar */
 .wrap{max-width:1100px}
-.nf{max-width:720px}
+.nf{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:stretch}
+.nf .nf-scroll{min-width:0}
+.nf .nf-chip,.nf .nf-q{height:42px}
+@media (max-width:960px){.nf{grid-template-columns:minmax(0,1fr);gap:12px}}
+@media (max-width:600px){.nf{gap:10px}.nf .nf-chip{height:38px}.nf .nf-q{height:44px}}
 .sub .sub-f{max-width:560px}
 .fg{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:start;margin-top:32px}
 .cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 28px}
@@ -411,6 +415,9 @@ footer{align-items:center}
 .ms-src{display:block;margin-top:4px;font-size:12.5px;color:var(--subtle)}
 .more-btn{display:block;width:100%;height:46px;margin-top:48px;border:1px solid var(--line);background:#FFFFFF;color:var(--text);font:inherit;font-size:15px;font-weight:500;cursor:pointer}
 .more-btn:hover{background:#000 !important;border-color:#000;color:#FFFFFF !important}
+.more-btn{grid-column:1/-1;margin-top:0}
+.more-btn[hidden]{display:none}
+@media (max-width:960px){.cards{order:1}.more-btn{order:2;margin-top:-8px}.ms{order:3}}
 .fg.solo{grid-template-columns:minmax(0,1fr)}
 .fg.solo .ms{display:none}
 @media (max-width:960px){
@@ -448,8 +455,9 @@ footer{align-items:center}
   </div>
 
   <div class="fg" id="fg">
-    <div><ul id="feed" class="cards"></ul><button type="button" class="more-btn" id="moreBtn" hidden>Load more stories</button></div>
+    <ul id="feed" class="cards"></ul>
     <aside class="ms" aria-labelledby="msH"><h2 class="ms-h" id="msH">More stories</h2><ul id="more"></ul></aside>
+    <button type="button" class="more-btn" id="moreBtn" hidden>Load more stories</button>
   </div>
   <p class="empty" id="empty" hidden>No stories match. Try another filter or search.</p>
 
