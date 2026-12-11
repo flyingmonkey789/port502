@@ -46,8 +46,9 @@ The look is minimal, single-column, editorial. Follow these unless asked otherwi
   ink `#0B1F3A`, signal red `#D7263D`, white `#FFFFFF`, sky `#9CC3E6`.
   Charts: main series `--c1:#0B1F3A`, highlight `--acc:#D7263D`, everything else
   `--mut:#B9CCE0`, light fill `--c1t:#E6EFF8`.
-- **Report covers:** big-number style (a headline stat, a one-line label, "PORT 502 RESEARCH",
-  a source line, a short accent bar), 2000×1125 JPG in `assets/covers/<slug>.jpg`.
+- **Report covers:** big-number style: only a headline stat and a one-line label (no eyebrow,
+  source line or accent bar), 2000×1125 JPG in `assets/covers/<slug>.jpg`. The share image
+  uses the same design at 2400×1260.
   Backgrounds rotate in publish order: ink → white → signal red → sky → ink…
   (CISA = ink, Capital = white, Job market = red, Open-weight = sky; the next report is ink).
 - **Type:** display font `--display` ("SF Pro Rounded", system fallback) for
