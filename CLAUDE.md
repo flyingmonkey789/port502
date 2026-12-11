@@ -22,6 +22,7 @@ copy options only, without commentary.
 | `CNAME` | `port502.com` — do not remove |
 | `sitemap.xml`, `robots.txt` | Sitemap for search engines; robots.txt points to it |
 | `llms.txt` | Site summary for AI tools |
+| `favicon.ico`, `assets/icons/` | Favicon (navy square, white "502") and Apple touch icon; link tags go in every page head |
 
 - Each page is one self-contained HTML file with its own `<style>` and `<script>`.
   Shared styles are duplicated per page; when changing a shared element (nav,
