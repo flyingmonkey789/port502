@@ -334,6 +334,35 @@ footer{align-items:center}
   .nf-chip span{margin-left:4px;font-size:11px}
 }
 @media (max-width:360px){.nf-chips,.nf-chips.many{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* feed: search bar with category select + one bordered list (Ollama-style) */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ob{display:flex;align-items:center;gap:10px;height:46px;padding:0 6px 0 14px;background:var(--fill);border:1px solid transparent}
+.ob:focus-within{border-color:#A3A3A3;background:#FFFFFF}
+.ob-i{flex:none;color:var(--subtle)}
+.ob-q{flex:1;min-width:0;height:100%;border:0 !important;background:transparent !important;font:inherit;font-size:15px;color:var(--text);outline:none;padding:0}
+.ob-sel{position:relative;flex:none;display:flex;align-items:center}
+.ob-sel::after{content:"";position:absolute;right:11px;top:50%;width:6px;height:6px;margin-top:-5px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);pointer-events:none}
+.ob-sel select{appearance:none;-webkit-appearance:none;height:34px;padding:0 30px 0 12px;border:0;background:#FFFFFF;font:inherit;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;max-width:200px}
+.ol{list-style:none;margin:16px 0 0;padding:0;border:1px solid var(--line)}
+.ol li+li{border-top:1px solid var(--line)}
+.ol-it{display:flex;flex-direction:column;gap:6px;padding:18px 20px;text-decoration:none;color:inherit}
+.ol-it:hover{background:var(--surface)}
+.ol-it:hover .ol-t{text-decoration:underline;text-underline-offset:3px}
+.ol-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.ol-h{min-width:0}
+.ol-t{font-size:17px;font-weight:500;line-height:1.35;color:var(--text)}
+.ol-age{margin-left:4px;font-size:14px;color:#8A8A8A;white-space:nowrap}
+.ol-tags{flex:none;display:flex;gap:6px;padding-top:2px}
+.ol-tag{padding:2px 8px;background:var(--fill);font-size:12.5px;font-weight:500;color:var(--muted);white-space:nowrap}
+.ol-s{font-size:15px;line-height:1.55;color:var(--ink)}
+.ol-meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--subtle)}
+@media (max-width:520px){
+  .ol-it{padding:16px}
+  .ol-top{flex-direction:column;gap:8px}
+  .ol-tags{order:-1;padding-top:0}
+  .ob-sel select{max-width:150px}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"OT Security News Feed","url":"https://port502.com/feed/","isPartOf":{"@id":"https://port502.com/#website"},"publisher":{"@type":"Organization","@id":"https://port502.com/#org","name":"Port 502","url":"https://port502.com/","logo":{"@type":"ImageObject","url":"https://port502.com/assets/logo-502.png","width":800,"height":800},"sameAs":["https://www.linkedin.com/company/port-502"]}}</script>
 </head>
@@ -357,11 +386,15 @@ footer{align-items:center}
   </div>
 
   <div class="nf">
-    <div class="nf-scroll" id="nfScroll"><div class="nf-chips" id="chips" role="group" aria-label="Filter by category"></div></div>
-    <input class="nf-q" id="q" type="search" placeholder="Search stories" aria-label="Search stories">
+    <div class="ob">
+      <svg class="ob-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input class="ob-q" id="q" type="search" placeholder="Search stories" aria-label="Search stories">
+      <label class="ob-sel"><span class="sr">Category</span><select id="cat" aria-label="Filter by category"></select></label>
+    </div>
+    <div class="nf-scroll" id="nfScroll" hidden><div class="nf-chips" id="chips"></div></div>
   </div>
 
-  <div id="feed" class="feed-list"></div>
+  <ul id="feed" class="ol"></ul>
   <p class="empty" id="empty" hidden>No stories match. Try another filter or search.</p>
 
   <section id="subscribe" class="sub">
@@ -833,22 +866,25 @@ function setData(list){
   cats=['All']; counts={All:DATA.length};
   DATA.forEach(function(d){ if(cats.indexOf(d.category)<0) cats.push(d.category); counts[d.category]=(counts[d.category]||0)+1; });
   if(cats.indexOf(cur)<0) cur='All';
-  $('chips').classList.toggle('many',cats.length>6); $('chips').innerHTML=cats.map(function(c){return '<button type="button" class="nf-chip" data-c="'+c+'" aria-pressed="'+(c===cur)+'">'+c+'<span>'+counts[c]+'</span></button>';}).join('');
+  $('cat').innerHTML=cats.map(function(c){return '<option value="'+c+'"'+(c===cur?' selected':'')+'>'+(c==='All'?'All categories':c)+' ('+counts[c]+')</option>';}).join('');
   render(); if(window._edge) window._edge();
 }
 function esc(s){var e=document.createElement('span');e.textContent=s;return e.innerHTML;}
 var dayFmt=new Intl.DateTimeFormat('en-US',{weekday:'long',month:'long',day:'numeric'});
 var timeFmt=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit'});
+function ago(dt){ var m=Math.max(0,(Date.now()-dt)/60000); if(m<60) return Math.max(1,Math.round(m))+'m'; var h=m/60; if(h<24) return Math.round(h)+'h'; var d=h/24; if(d<7) return Math.round(d)+'d'; if(d<30) return Math.round(d/7)+'w'; return Math.round(d/30)+'mo'; }
+var fullFmt=new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric'});
 function render(){
   var items=DATA.filter(function(d){ return (cur==='All'||d.category===cur) && (!q || (d.title+' '+d.summary+' '+d.source+' '+(d.sector||'')).toLowerCase().indexOf(q)>=0); });
-  var h='', last='';
+  var h='';
   items.forEach(function(d){
-    var dt=new Date(d.published), day=dayFmt.format(dt);
-    if(day!==last){ h+='<h2 class="day">'+day+'</h2>'; last=day; }
-    h+='<a class="it" href="'+esc(d.url)+'" target="_blank" rel="noopener"><span class="it-meta"><span class="it-cat">'+esc(d.category)+'</span><span>'+esc(d.source)+'</span>'+(d.cvss?'<span class="it-cvss">CVSS '+esc(d.cvss)+'</span>':'')+'</span><span class="it-t">'+esc(d.title)+'</span><span class="it-s">'+esc(d.summary)+'</span></a>';
+    var dt=new Date(d.published);
+    var tags='<span class="ol-tag">'+esc(d.category)+'</span>'+(d.sector&&d.sector!=='Cross-sector'?'<span class="ol-tag">'+esc(d.sector)+'</span>':'');
+    h+='<li><a class="ol-it" href="'+esc(d.url)+'" target="_blank" rel="noopener"><span class="ol-top"><span class="ol-h"><span class="ol-t">'+esc(d.title)+'</span> <time class="ol-age" datetime="'+esc(d.published)+'" title="'+fullFmt.format(dt)+'">'+ago(dt)+'</time></span><span class="ol-tags">'+tags+'</span></span><span class="ol-s">'+esc(d.summary)+'</span><span class="ol-meta"><span>'+esc(d.source)+'</span>'+(d.cvss?'<span>CVSS '+esc(d.cvss)+'</span>':'')+'</span></a></li>';
   });
   $('feed').innerHTML=h; $('empty').hidden=items.length>0;
 }
+$('cat').addEventListener('change',function(){ cur=this.value; render(); });
 $('chips').addEventListener('click',function(e){ var b=e.target.closest('.nf-chip'); if(!b) return; cur=b.getAttribute('data-c'); [].forEach.call(document.querySelectorAll('.nf-chip'),function(x){x.setAttribute('aria-pressed',x===b);}); render(); });
 $('q').addEventListener('input',function(){ q=this.value.trim().toLowerCase(); render(); });
 setData(DATA);
