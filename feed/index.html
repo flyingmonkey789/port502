@@ -866,7 +866,7 @@ function setData(list){
   cats=['All']; counts={All:DATA.length};
   DATA.forEach(function(d){ if(cats.indexOf(d.category)<0) cats.push(d.category); counts[d.category]=(counts[d.category]||0)+1; });
   if(cats.indexOf(cur)<0) cur='All';
-  $('cat').innerHTML=cats.map(function(c){return '<option value="'+c+'"'+(c===cur?' selected':'')+'>'+(c==='All'?'All categories':c)+' ('+counts[c]+')</option>';}).join('');
+  $('cat').innerHTML=cats.map(function(c){return '<option value="'+c+'"'+(c===cur?' selected':'')+'>'+(c==='All'?'All':c)+' ('+counts[c]+')</option>';}).join('');
   render(); if(window._edge) window._edge();
 }
 function esc(s){var e=document.createElement('span');e.textContent=s;return e.innerHTML;}
