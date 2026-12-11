@@ -116,6 +116,8 @@ Read the news) → footer.
   8. Use the title format `<Report title> | Port 502` for `<title>`, `og:title` and `twitter:title`.
   9. Copy the `application/ld+json` block (Article + breadcrumbs) from another report into the
      head and update headline, description, url, image and dates.
+  10. Update the "More research" list at the bottom of every report: each report links to the
+     three most recent other reports (cover thumbnail, date, title).
 - Report layout: breadcrumb, title + subtitle, description, meta line,
   "Summarize with AI" (Claude / ChatGPT / Copilot), cover, collapsible Contents,
   numbered sections, stat boxes, takeaways, controls list, source tags.

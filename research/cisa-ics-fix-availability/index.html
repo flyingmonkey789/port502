@@ -566,6 +566,20 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sa
 }
 .sub-ok{margin:16px 0 0;font-size:15px;font-weight:600;color:var(--text)}
 .p-cover{display:block;margin-top:32px;aspect-ratio:16/9;background:center/cover no-repeat;border:1px solid var(--line) !important}
+
+/* more research: other reports under the article */
+.mr{margin-top:72px;padding-top:40px;border-top:1px solid var(--line)}
+.mr h2{margin:0 0 4px;font-size:14px;font-weight:500;color:var(--subtle)}
+.mr ul{list-style:none;margin:12px 0 0;padding:0}
+.mr li{border-bottom:1px solid var(--line)}
+.mr li:first-child{border-top:1px solid var(--line)}
+.mr a{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;text-decoration:none;color:inherit}
+.mr-img{display:block;aspect-ratio:16/9;background:center/cover no-repeat;border:1px solid var(--line)}
+.mr-b{display:flex;flex-direction:column;gap:4px;min-width:0}
+.mr-d{font-size:13px;color:var(--subtle)}
+.mr-t{font-family:var(--display);font-size:17px;line-height:1.3;font-weight:500;color:var(--text)}
+.mr a:hover .mr-t{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:440px){.mr a{grid-template-columns:96px minmax(0,1fr);gap:12px}.mr-t{font-size:15px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://port502.com/research/cisa-ics-fix-availability/#report","headline":"Fix Availability in CISA ICS Advisories","description":"Most CISA ICS advisories arrive with a vendor fix, but that share has declined since 2018 as advisories increasingly cover products that will not be fixed.","url":"https://port502.com/research/cisa-ics-fix-availability/","mainEntityOfPage":"https://port502.com/research/cisa-ics-fix-availability/","image":["https://port502.com/assets/og/og-cisa-ics-fix-availability-v3.jpg"],"datePublished":"2026-12-02T20:15:18-05:00","dateModified":"2026-12-08T19:53:00-05:00","author":{"@id":"https://port502.com/#org"},"publisher":{"@type":"Organization","@id":"https://port502.com/#org","name":"Port 502","url":"https://port502.com/","logo":{"@type":"ImageObject","url":"https://port502.com/assets/logo-502.png","width":800,"height":800},"sameAs":["https://www.linkedin.com/company/port-502"]},"inLanguage":"en","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Research","item":"https://port502.com/research/"},{"@type":"ListItem","position":2,"name":"Fix Availability in CISA ICS Advisories","item":"https://port502.com/research/cisa-ics-fix-availability/"}]}]}</script>
 </head>
@@ -648,6 +662,16 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sa
 <ul class="r-sources"><li><a href="https://github.com/cisagov/CSAF" target="_blank" rel="noopener">CISA CSAF advisory repository</a></li></ul>
         </section>
   </article>
+
+  <section class="mr" aria-labelledby="mr-h">
+    <h2 id="mr-h">More research</h2>
+    <ul>
+      <li><a href="../ot-security-capital-ma-2026/"><span class="mr-img" role="img" aria-label="$7.75B: ServiceNow’s acquisition of Armis, the largest OT security deal of 2026" style="background-color:#FFFFFF;background-image:url('../../assets/covers/ot-security-capital-ma-2026.jpg')"></span><span class="mr-b"><span class="mr-d">November 27, 2026</span><span class="mr-t">2026 OT Security Capital &amp; M&amp;A Analysis</span></span></a></li>
+      <li><a href="../ot-security-skills-2026/"><span class="mr-img" role="img" aria-label="4% of OT security job postings are entry level" style="background-color:#D7263D;background-image:url('../../assets/covers/ot-security-skills-2026.jpg')"></span><span class="mr-b"><span class="mr-d">November 25, 2026</span><span class="mr-t">OT Security Job Market Analysis Q4 2026</span></span></a></li>
+      <li><a href="../open-weight-ai/"><span class="mr-img" role="img" aria-label="42% of enterprises ran open-weight AI models in production by September 2026" style="background-color:#9CC3E6;background-image:url('../../assets/covers/open-weight-ai.jpg')"></span><span class="mr-b"><span class="mr-d">November 9, 2026</span><span class="mr-t">Open-Weight AI Models in Critical Infrastructure</span></span></a></li>
+    </ul>
+  </section>
+
 
   <section id="subscribe" class="sub">
     <h2 class="sub-t">Get new research by email</h2>
