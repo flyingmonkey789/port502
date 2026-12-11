@@ -93,8 +93,10 @@ Read the news) → footer.
   Research, Advisory). Filter chips are built from the data: one full-width row
   on desktop, an even 3-column grid at 600px and below (2 columns at 360px and below). No
   horizontal scrolling and no lone chip on its own line.
-- Story meta line: category · source (· sector unless "Cross-sector"); CVSS, if
-  present, right-aligned. No times.
+- Stories are one bordered list (rows styled after ollama.com/search). Each row: the full
+  date (e.g. "December 10, 2026", bold) on the left and category + sector tags on the right
+  (sector only when not "Cross-sector"), then the title, summary, and source (and CVSS) in
+  small gray text. No day headings, no relative times.
 - "Take it with you" uses the RSS feed `https://otnewswire.com/feed.xml`.
 - "How it works" modal: Aggregate Agent, Correlation Agent, Publishing Agent.
   Do not mention "502 Engine" on this page.

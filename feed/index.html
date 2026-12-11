@@ -363,6 +363,16 @@ footer{align-items:center}
   .ol-tags{order:-1;padding-top:0}
   .ob-sel select{max-width:150px}
 }
+
+/* feed rows v2: date leads each row, tags beside it */
+.ol-top{align-items:center !important;flex-direction:row !important;gap:12px !important}
+.ol-date{font-size:14px;font-weight:600;color:var(--text);white-space:nowrap}
+.ol-date{flex:none}
+.ol-tags{order:0 !important;padding-top:0 !important;flex:0 1 auto !important;min-width:0;flex-wrap:wrap;justify-content:flex-end}
+.nf-chips{gap:6px}
+.nf-chips .nf-chip{min-width:0}
+.ol-t{display:block}
+@media (max-width:360px){.ol-top{flex-wrap:wrap}.ol-tags{justify-content:flex-start}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"OT Security News Feed","url":"https://port502.com/feed/","isPartOf":{"@id":"https://port502.com/#website"},"publisher":{"@type":"Organization","@id":"https://port502.com/#org","name":"Port 502","url":"https://port502.com/","logo":{"@type":"ImageObject","url":"https://port502.com/assets/logo-502.png","width":800,"height":800},"sameAs":["https://www.linkedin.com/company/port-502"]}}</script>
 </head>
@@ -386,12 +396,8 @@ footer{align-items:center}
   </div>
 
   <div class="nf">
-    <div class="ob">
-      <svg class="ob-i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input class="ob-q" id="q" type="search" placeholder="Search stories" aria-label="Search stories">
-      <label class="ob-sel"><span class="sr">Category</span><select id="cat" aria-label="Filter by category"></select></label>
-    </div>
-    <div class="nf-scroll" id="nfScroll" hidden><div class="nf-chips" id="chips"></div></div>
+    <div class="nf-scroll" id="nfScroll"><div class="nf-chips" id="chips" role="group" aria-label="Filter by category"></div></div>
+    <input class="nf-q" id="q" type="search" placeholder="Search stories" aria-label="Search stories">
   </div>
 
   <ul id="feed" class="ol"></ul>
@@ -866,7 +872,7 @@ function setData(list){
   cats=['All']; counts={All:DATA.length};
   DATA.forEach(function(d){ if(cats.indexOf(d.category)<0) cats.push(d.category); counts[d.category]=(counts[d.category]||0)+1; });
   if(cats.indexOf(cur)<0) cur='All';
-  $('cat').innerHTML=cats.map(function(c){return '<option value="'+c+'"'+(c===cur?' selected':'')+'>'+(c==='All'?'All':c)+' ('+counts[c]+')</option>';}).join('');
+  $('chips').classList.toggle('many',cats.length>6); $('chips').innerHTML=cats.map(function(c){return '<button type="button" class="nf-chip" data-c="'+c+'" aria-pressed="'+(c===cur)+'">'+c+'<span>'+counts[c]+'</span></button>';}).join('');
   render(); if(window._edge) window._edge();
 }
 function esc(s){var e=document.createElement('span');e.textContent=s;return e.innerHTML;}
@@ -880,11 +886,10 @@ function render(){
   items.forEach(function(d){
     var dt=new Date(d.published);
     var tags='<span class="ol-tag">'+esc(d.category)+'</span>'+(d.sector&&d.sector!=='Cross-sector'?'<span class="ol-tag">'+esc(d.sector)+'</span>':'');
-    h+='<li><a class="ol-it" href="'+esc(d.url)+'" target="_blank" rel="noopener"><span class="ol-top"><span class="ol-h"><span class="ol-t">'+esc(d.title)+'</span> <time class="ol-age" datetime="'+esc(d.published)+'" title="'+fullFmt.format(dt)+'">'+ago(dt)+'</time></span><span class="ol-tags">'+tags+'</span></span><span class="ol-s">'+esc(d.summary)+'</span><span class="ol-meta"><span>'+esc(d.source)+'</span>'+(d.cvss?'<span>CVSS '+esc(d.cvss)+'</span>':'')+'</span></a></li>';
+    h+='<li><a class="ol-it" href="'+esc(d.url)+'" target="_blank" rel="noopener"><span class="ol-top"><time class="ol-date" datetime="'+esc(d.published)+'">'+fullFmt.format(dt)+'</time><span class="ol-tags">'+tags+'</span></span><span class="ol-t">'+esc(d.title)+'</span><span class="ol-s">'+esc(d.summary)+'</span><span class="ol-meta"><span>'+esc(d.source)+'</span>'+(d.cvss?'<span>CVSS '+esc(d.cvss)+'</span>':'')+'</span></a></li>';
   });
   $('feed').innerHTML=h; $('empty').hidden=items.length>0;
 }
-$('cat').addEventListener('change',function(){ cur=this.value; render(); });
 $('chips').addEventListener('click',function(e){ var b=e.target.closest('.nf-chip'); if(!b) return; cur=b.getAttribute('data-c'); [].forEach.call(document.querySelectorAll('.nf-chip'),function(x){x.setAttribute('aria-pressed',x===b);}); render(); });
 $('q').addEventListener('input',function(){ q=this.value.trim().toLowerCase(); render(); });
 setData(DATA);
