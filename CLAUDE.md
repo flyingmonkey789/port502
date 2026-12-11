@@ -75,11 +75,16 @@ The look is minimal, single-column, editorial. Follow these unless asked otherwi
 
 ## Home page (top to bottom)
 
-H1 "Open research on the security of operational technology." → description
-"Port 502 helps the people who protect, build, and fund critical infrastructure
-stay ahead of what's next." → buttons "Read the research" / "Read the news" →
-Latest research card → email signup → About → two cards (Read the research /
-Read the news) → footer.
+Layout follows the Ollama design system (spacing, type scale, structure) but keeps Port 502's
+colors and square corners, and everything is left-aligned. 720px column, 88px between sections.
+
+H1 (36px display font) "Open research on the security of operational technology." →
+description "Port 502 helps the people who protect, build, and fund critical infrastructure
+stay ahead of what's next." → email signup bar (soft gray, monospace placeholder, black
+Subscribe button; Formspree source "home / hero") → text links "Read the research" /
+"Read the news →" (16px, no separator) → "Latest research" (24px heading): featured report
+card, then the other reports as larger rows (168px thumbnail, 19px title) → "About" →
+"Start reading" (black "Browse research" button + "Open the feed →" link) → footer (12px).
 
 ## News feed (`feed/`)
 

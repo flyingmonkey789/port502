@@ -244,6 +244,50 @@ footer{align-items:center}
 .feat-img.cov-capital{background:#FFFFFF url("assets/covers/ot-security-capital-ma-2026.jpg") center/cover no-repeat !important}
 .feat-img.cov-skills{background:#D7263D url("assets/covers/ot-security-skills-2026.jpg") center/cover no-repeat !important}
 .feat-img.cov-ow{background:#9CC3E6 url("assets/covers/open-weight-ai.jpg") center/cover no-repeat !important}
+
+/* ===== Ollama-style layout preview (keeps Port 502 colors and square corners) ===== */
+.wrap{max-width:720px}
+.oh{margin-top:96px;text-align:center}
+.oh h1{margin:0 auto;max-width:640px;font-family:var(--display);font-size:clamp(28px,5vw,36px) !important;font-weight:500;line-height:1.11 !important;letter-spacing:0 !important}
+.oh-d{margin:16px auto 0;max-width:520px;font-size:16px;line-height:1.5;color:var(--muted)}
+.oh-snip{margin:32px auto 0;max-width:480px}
+.oh-snip .sub-f{display:flex;align-items:center;gap:0;height:48px;margin:0;padding:6px 6px 6px 20px;background:var(--surface);border:1px solid var(--line)}
+.oh-snip .sub-f input[type=email]{flex:1;min-width:0;height:100%;border:0 !important;background:transparent !important;padding:0;font-family:var(--mono);font-size:14px}
+.oh-snip .sub-f button{height:36px;padding:0 20px;width:auto !important;font-size:14px}
+.oh-links{display:flex;justify-content:center;gap:10px;margin:20px 0 0;font-size:14px;font-weight:500}
+.oh-links a{color:var(--text);text-decoration:none}
+.oh-links a:hover{text-decoration:underline;text-underline-offset:3px}
+.oh-links span{color:var(--subtle)}
+.os{margin-top:88px}
+.os-h{margin:0 0 20px !important;font-family:var(--display) !important;font-size:24px !important;font-weight:600 !important;line-height:1.33 !important;color:var(--text) !important;letter-spacing:0 !important;text-transform:none !important}
+.os-p{margin:0;font-size:16px;line-height:1.5;color:var(--muted)}
+.oe{text-align:center}
+.oe .os-p{max-width:480px;margin:0 auto}
+.oe-b{display:flex;justify-content:center;align-items:center;gap:20px;margin:24px 0 0}
+.oe-btn{display:inline-flex;align-items:center;height:36px;padding:0 20px;background:#000;color:#fff;font-size:14px;font-weight:500;text-decoration:none}
+.oe-link{font-size:14px;font-weight:500;color:var(--text);text-decoration:none}
+footer{margin-top:88px !important;padding-top:32px !important;font-size:12px !important}
+footer a,footer .f-contact{font-size:12px !important}
+@media (max-width:640px){
+  .oh{margin-top:56px}
+  .os{margin-top:64px}
+  .oh-snip .sub-f{padding-left:14px}
+}
+
+/* left-aligned variant */
+.oh{text-align:left !important}
+.oh h1,.oh-d,.oh-snip{margin-left:0 !important;margin-right:0 !important}
+.oh-links{justify-content:flex-start !important}
+.oe{text-align:left !important}
+.oe .os-p{margin:0 !important}
+.oe-b{justify-content:flex-start !important}
+
+/* tweaks: larger hero links, larger report rows */
+.oh-links{gap:24px !important;font-size:16px !important}
+.rr a{grid-template-columns:168px minmax(0,1fr) !important;gap:20px !important;padding:18px 0 !important}
+.rr-t{font-size:19px !important;line-height:1.3}
+.rr .meta{font-size:14px}
+@media (max-width:440px){.rr a{grid-template-columns:116px minmax(0,1fr) !important;gap:14px !important}.rr-t{font-size:16px !important}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://port502.com/#org","name":"Port 502","url":"https://port502.com/","logo":{"@type":"ImageObject","url":"https://port502.com/assets/logo-502.png","width":800,"height":800},"sameAs":["https://www.linkedin.com/company/port-502"]},{"@type":"WebSite","@id":"https://port502.com/#website","url":"https://port502.com/","name":"Port 502","description":"Open research on operational technology security: data-driven reports and a daily feed for the people who protect, build, and fund critical infrastructure.","publisher":{"@id":"https://port502.com/#org"}}]}</script>
 </head>
@@ -259,12 +303,17 @@ footer{align-items:center}
     <li><a href="research/">Research</a></li>
   </ul></div>
 
-  <h1>Open research on the security of operational technology.</h1>
-  <p class="dek">Port 502 helps the people who protect, build, and fund critical infrastructure stay ahead of what’s next.</p>
-  <div class="hero-btns"><a class="hb hb-1" href="research/">Read the research</a><a class="hb hb-2" href="feed/">Read the news</a></div>
-
-  <section id="research">
-    <h2>Latest research</h2>
+  <header class="oh">
+    <h1>Open research on the security of operational technology.</h1>
+    <p class="oh-d">Port 502 helps the people who protect, build, and fund critical infrastructure stay ahead of what’s next.</p>
+    <div class="oh-snip"><form class="sub-f" action="https://formspree.io/f/maejnrgr" method="POST">
+      <input type="email" name="email" required placeholder="you@company.com" aria-label="Email address" autocomplete="email"><input type="hidden" name="source" value="home / hero"><input type="hidden" name="_subject" value="New Port 502 subscriber"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+      <button type="submit">Subscribe</button>
+    </form></div>
+    <p class="oh-links"><a href="research/">Read the research</a><a href="feed/">Read the news →</a></p>
+  </header>
+  <section class="os" id="research">
+    <h2 class="os-h">Latest research</h2>
     <a class="feat" href="research/cisa-ics-fix-availability/">
       <span class="feat-img cov-fix" role="img" aria-label="71.7% of CISA ICS advisories include a vendor fix for every affected product"></span>
       <span class="feat-body">
@@ -280,26 +329,15 @@ footer{align-items:center}
       <li><a href="research/open-weight-ai/"><span class="feat-img rr-img cov-ow" role="img" aria-label="42% of enterprises ran open-weight AI models in production by September 2026"></span><span class="rr-body"><span class="meta">November 9, 2026</span><span class="rr-t">Open-Weight AI Models in Critical Infrastructure</span></span></a></li>
     </ul>
   </section>
-
-  <section id="subscribe" class="sub">
-    <h2 class="sub-t">Get new research by email</h2>
-    <form class="sub-f" action="https://formspree.io/f/maejnrgr" method="POST">
-      <input type="email" name="email" required placeholder="you@company.com" aria-label="Email address" autocomplete="email"><input type="hidden" name="source" value="home / section"><input type="hidden" name="_subject" value="New Port 502 subscriber"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
-      <button type="submit">Subscribe</button>
-    </form>
-    <p class="sub-n">One email when new research is published.</p>
+  <section class="os" id="about">
+    <h2 class="os-h">About</h2>
+    <p class="os-p">Port 502 provides open research around the security of operational technology. Our research is created based on aggregate findings across hundreds of public sources such as government advisories, threat research, regulatory filings, and funding data.</p>
   </section>
-
-  <section class="about" id="about">
-    <h2>About</h2>
-    <p>Port 502 provides open research around the security of operational technology. Our research is created based on aggregate findings across hundreds of public sources such as government advisories, threat research, regulatory filings, and funding data.</p>
+  <section class="os oe">
+    <h2 class="os-h">Start reading</h2>
+    <p class="os-p">In-depth reports on OT security risk and investment, and a daily feed of advisories, incidents and regulation.</p>
+    <p class="oe-b"><a class="oe-btn" href="research/">Browse research</a><a class="oe-link" href="feed/">Open the feed →</a></p>
   </section>
-
-  <section class="paths">
-    <a class="path" href="research/"><span class="path-t">Read the research</span><span class="path-d">In-depth reports on the risks, responses, and investments shaping OT security.</span><span class="path-go">Browse research →</span></a>
-    <a class="path" href="feed/"><span class="path-t">Read the news</span><span class="path-d">A daily feed of OT security advisories, incidents, regulation, and market moves.</span><span class="path-go">Open the feed →</span></a>
-  </section>
-
   <footer>
     <span>© 2026 Port 502</span>
     <nav class="f-links"><a href="research/">Research</a><a href="feed/">News</a><a href="https://www.linkedin.com/company/port-502">LinkedIn</a><button type="button" class="f-contact" id="openContact" aria-haspopup="dialog">Contact</button></nav>
