@@ -316,10 +316,37 @@ footer a,footer .f-contact{font-size:12px !important}
 .oh{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center}
 .oh-txt{min-width:0}
 .oh h1{max-width:none}
-.oh-img{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:var(--fill);border:1px solid var(--line)}
-.oh-img span{font-family:var(--mono);font-size:12px;color:var(--subtle)}
-@media (max-width:1099px){.oh{grid-template-columns:minmax(0,1fr);gap:40px}.oh-img{aspect-ratio:16/9}}
+@media (max-width:1099px){.oh{grid-template-columns:minmax(0,1fr);gap:40px}}
 @media (max-width:600px){.h-br{display:none}}
+/* hero data tiles */
+.oh-viz{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:10px;aspect-ratio:4/3}
+.oh-viz a{text-decoration:none;min-width:0;min-height:0}
+.hv-chart{grid-row:1/3;display:flex;flex-direction:column;padding:20px 20px 14px;background:#FFFFFF;border:1px solid var(--line);color:var(--text)}
+.hv-t{font-family:var(--display);font-size:15px;font-weight:500;line-height:1.3}
+.hv-plot{flex:1;min-height:0;margin-top:14px;display:flex;flex-direction:column}
+.hv-area{position:relative;flex:1;min-height:0;margin-top:28px;border-bottom:1px solid var(--line)}
+.hv-area svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hv-dot{position:absolute;width:8px;height:8px;margin:0 0 -4px -4px;background:#0B1F3A}
+.hv-dot.hv-hi{width:9px;height:9px;margin:0 0 -4.5px -4.5px;background:#D7263D}
+.hv-lab{position:absolute;font-family:var(--display);font-size:15px;font-weight:600;color:#0B1F3A;white-space:nowrap}
+.hv-lab.hv-hi{color:#D7263D}
+.hv-base{position:absolute;right:0;bottom:4px;font-style:normal;font-size:10px;color:#A3A3A3}
+.hv-x{display:flex;justify-content:space-between;margin-top:6px;font-size:10px;color:#737373}
+.hv-stat{display:flex;flex-direction:column;justify-content:flex-end;padding:20px}
+.hv-red{background:#D7263D;color:#FFFFFF}
+.hv-sky{background:#9CC3E6;color:#0B1F3A}
+.hv-n{font-family:var(--display);font-size:48px;font-weight:600;line-height:1;letter-spacing:-.02em}
+.hv-n small{font-size:.5em;font-weight:600;margin-left:1px}
+.hv-l{margin-top:10px;max-width:190px;font-size:12.5px;line-height:1.4}
+.oh-viz a:hover .hv-t,.oh-viz a:hover .hv-l{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:1099px){.oh-viz{max-width:640px;aspect-ratio:16/10}}
+@media (max-width:600px){
+  .oh-viz{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;aspect-ratio:auto}
+  .hv-chart{grid-row:auto;grid-column:1/-1;height:250px}
+  .hv-stat{aspect-ratio:1/1;padding:16px}
+  .hv-n{font-size:40px}
+  .hv-l{font-size:12px}
+}
 *,*::before,*::after{border-radius:0 !important}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://port502.com/#org","name":"Port 502","url":"https://port502.com/","logo":{"@type":"ImageObject","url":"https://port502.com/assets/logo-502.png","width":800,"height":800},"sameAs":["https://www.linkedin.com/company/port-502"]},{"@type":"WebSite","@id":"https://port502.com/#website","url":"https://port502.com/","name":"Port 502","description":"Open research on operational technology security: data-driven reports and a daily feed for the people who protect, build, and fund critical infrastructure.","publisher":{"@id":"https://port502.com/#org"}}]}</script>
@@ -346,7 +373,11 @@ footer a,footer .f-contact{font-size:12px !important}
     </form></div>
     <p class="oh-links"><a href="research/">Read the research</a><a href="feed/">Read the news →</a></p>
     </div>
-    <div class="oh-img" role="img" aria-label="Hero image placeholder"><span>Hero image</span></div>
+    <div class="oh-viz">
+      <a class="hv-chart" href="research/cisa-ics-fix-availability/" aria-label="Share of CISA ICS advisories with a fix for every product fell from 82% in 2018 to 65% in 2025"><span class="hv-t">CISA ICS advisories with a fix for every product</span><span class="hv-plot"><span class="hv-area"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.00,20.00 12.50,31.50 25.00,41.50 37.50,37.00 50.00,51.50 62.50,40.25 75.00,46.75 87.50,62.00 100.00,57.50" fill="none" stroke="#0B1F3A" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><i class="hv-dot" style="left:0%;bottom:80.0%"></i><i class="hv-dot hv-hi" style="left:87.5%;bottom:38.0%"></i><b class="hv-lab" style="left:0%;bottom:calc(80.0% + 10px)">82%</b><b class="hv-lab hv-hi" style="left:87.5%;bottom:calc(38.0% - 30px);transform:translateX(-50%)">65%</b><em class="hv-base">50%</em></span><span class="hv-x"><span>2018</span><span>2026</span></span></span></a>
+      <a class="hv-stat hv-red" href="research/ot-security-skills-2026/"><span class="hv-n">4<small>%</small></span><span class="hv-l">of OT security job postings are entry level</span></a>
+      <a class="hv-stat hv-sky" href="research/ot-security-capital-ma-2026/"><span class="hv-n">$150<small>M</small></span><span class="hv-l">largest disclosed OT security funding round of 2026</span></a>
+    </div>
   </header>
   <section class="os" id="research">
     <h2 class="os-h">Latest research</h2>
