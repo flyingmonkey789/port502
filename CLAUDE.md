@@ -42,6 +42,14 @@ The look is minimal, single-column, editorial. Follow these unless asked otherwi
   `--text:#000` `--ink:#262626` `--muted:#525252` `--subtle:#737373`
   `--line:#E5E5E5` `--fill:#F2F2F2` `--surface:#FAFAFA`.
   No colored category pills or accent colors. (Report cover art may be in color.)
+- **Brand palette (covers, charts, share images, social graphics):**
+  ink `#0B1F3A`, signal red `#D7263D`, white `#FFFFFF`, sky `#9CC3E6`.
+  Charts: main series `--c1:#0B1F3A`, highlight `--acc:#D7263D`, everything else
+  `--mut:#B9CCE0`, light fill `--c1t:#E6EFF8`.
+- **Report covers:** big-number style (a headline stat, a one-line label, "PORT 502 RESEARCH",
+  a source line, a short accent bar), 2000×1125 JPG in `assets/covers/<slug>.jpg`.
+  Backgrounds rotate in publish order: ink → white → signal red → sky → ink…
+  (CISA = ink, Capital = white, Job market = red, Open-weight = sky; the next report is ink).
 - **Type:** display font `--display` ("SF Pro Rounded", system fallback) for
   H1s, card titles and section titles; `--sans` (Inter/system) for body;
   `--mono` only for small metadata (chapter numbers, counts, CVSS, sources).
@@ -96,7 +104,7 @@ Read the news) → footer.
   so each card wraps to the same number of lines.
 - **Adding a report:**
   1. Copy `research/open-weight-ai/` to `research/<slug>/`, replace content.
-  2. Add the cover to `assets/` (16:9, ~1600px wide, JPG).
+  2. Make the big-number cover (next color in the rotation) and save it to `assets/covers/<slug>.jpg`.
   3. Move the topic from "In progress" to "Published" on `research/index.html`.
   4. Update the "Latest research" card on `index.html`.
   5. In the report, set `CANONICAL` in the "Summarize with AI" script to

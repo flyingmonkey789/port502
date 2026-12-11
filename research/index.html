@@ -10,13 +10,13 @@
 <meta property="og:site_name" content="Port 502">
 <meta property="og:title" content="OT Security Research &amp; Reports | Port 502">
 <meta property="og:description" content="In-depth OT security reports on ICS advisories, the job market, capital and M&amp;A, and AI in critical infrastructure, built from hundreds of public sources.">
-<meta property="og:image" content="https://port502.com/assets/og/og-site.jpg">
+<meta property="og:image" content="https://port502.com/assets/og/og-site-v2.jpg">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
 <meta property="og:image:alt" content="Port 502: open research on the security of operational technology">
 <meta property="og:url" content="https://port502.com/research/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://port502.com/assets/og/og-site.jpg">
+<meta name="twitter:image" content="https://port502.com/assets/og/og-site-v2.jpg">
 <meta name="twitter:title" content="OT Security Research &amp; Reports | Port 502">
 <meta name="twitter:description" content="In-depth OT security reports on ICS advisories, the job market, capital and M&amp;A, and AI in critical infrastructure, built from hundreds of public sources.">
 <style>
@@ -268,6 +268,11 @@ footer{align-items:center}
 .feat[hidden]{display:none}
 #published .feat + .feat{margin-top:28px}
 .sub-ok{margin:16px 0 0;font-size:15px;font-weight:600;color:var(--text)}
+/* report covers (palette: ink, white, signal red, sky) */
+.feat-img.cov-fix{background:#0B1F3A url("../assets/covers/cisa-ics-fix-availability.jpg") center/cover no-repeat !important}
+.feat-img.cov-capital{background:#FFFFFF url("../assets/covers/ot-security-capital-ma-2026.jpg") center/cover no-repeat !important}
+.feat-img.cov-skills{background:#D7263D url("../assets/covers/ot-security-skills-2026.jpg") center/cover no-repeat !important}
+.feat-img.cov-ow{background:#9CC3E6 url("../assets/covers/open-weight-ai.jpg") center/cover no-repeat !important}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"OT Security Research & Reports","url":"https://port502.com/research/","isPartOf":{"@id":"https://port502.com/#website"},"publisher":{"@type":"Organization","@id":"https://port502.com/#org","name":"Port 502","url":"https://port502.com/","logo":{"@type":"ImageObject","url":"https://port502.com/assets/logo-502.png","width":800,"height":800},"sameAs":["https://www.linkedin.com/company/port-502"]}}</script>
 </head>
@@ -295,7 +300,7 @@ footer{align-items:center}
   <section id="published" class="grp">
     <h2>Published</h2>
     <a class="feat" href="../research/cisa-ics-fix-availability/" data-area="Risk">
-      <span class="feat-img cov-fix" role="img" aria-label="Abstract yellow, green and blue gradient cover"></span>
+      <span class="feat-img cov-fix" role="img" aria-label="71.7% of CISA ICS advisories include a vendor fix for every affected product"></span>
       <span class="feat-body">
         <span class="meta">Risk · Report · December 2026</span>
         <span class="feat-t">Fix Availability in CISA ICS Advisories</span>
@@ -304,7 +309,7 @@ footer{align-items:center}
       </span>
     </a>
     <a class="feat" href="../research/ot-security-capital-ma-2026/" data-area="Investment">
-      <span class="feat-img cov-capital" role="img" aria-label="Abstract peach and lavender gradient cover"></span>
+      <span class="feat-img cov-capital" role="img" aria-label="$7.75B: ServiceNow’s acquisition of Armis, the largest OT security deal of 2026"></span>
       <span class="feat-body">
         <span class="meta">Investment · Report · November 2026</span>
         <span class="feat-t">2026 OT Security Capital &amp; M&amp;A Analysis</span>
@@ -313,7 +318,7 @@ footer{align-items:center}
       </span>
     </a>
     <a class="feat" href="../research/ot-security-skills-2026/" data-area="Investment">
-      <span class="feat-img cov-skills" role="img" aria-label="Abstract green and blue gradient cover"></span>
+      <span class="feat-img cov-skills" role="img" aria-label="4% of OT security job postings are entry level"></span>
       <span class="feat-body">
         <span class="meta">Investment · Report · November 2026</span>
         <span class="feat-t">OT Security Job Market Analysis Q4 2026</span>
@@ -322,7 +327,7 @@ footer{align-items:center}
       </span>
     </a>
     <a class="feat" href="../research/open-weight-ai/" data-area="Risk">
-      <span class="feat-img" role="img" aria-label="A transmission tower and power lines on a green hillside under a blue sky"></span>
+      <span class="feat-img cov-ow" role="img" aria-label="42% of enterprises ran open-weight AI models in production by September 2026"></span>
       <span class="feat-body">
         <span class="meta">Risk · Report · November 2026</span>
         <span class="feat-t">Open-Weight AI Models in Critical Infrastructure</span>
