@@ -294,6 +294,16 @@ footer{align-items:center}
 @media (max-width:960px){.rps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.rps{grid-template-columns:1fr}}
 @media (max-width:720px){#published{grid-template-columns:minmax(0,1fr)}}
+/* in-progress placeholders: brand palette, cover-style */
+.rp-art::before{display:none !important}
+.rp-art::after{background-image:radial-gradient(currentColor 1.2px,transparent 1.3px) !important;background-size:16px 16px !important;opacity:.28 !important;mix-blend-mode:normal !important;filter:none !important}
+.b-ink{background:#0B1F3A;color:#9CC3E6}
+.b-white{background:#FFFFFF;color:#9CC3E6;box-shadow:inset 0 0 0 1px var(--line)}
+.b-red{background:#D7263D;color:#FFFFFF}
+.b-sky{background:#9CC3E6;color:#0B1F3A}
+.b-white::after{opacity:.6 !important}
+.rp-tag{background:#FFFFFF !important;color:#0B1F3A !important;box-shadow:none}
+.b-white .rp-tag{background:#0B1F3A !important;color:#FFFFFF !important}
 *,*::before,*::after{border-radius:0 !important}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"OT Security Research & Reports","url":"https://port502.com/research/","isPartOf":{"@id":"https://port502.com/#website"},"publisher":{"@type":"Organization","@id":"https://port502.com/#org","name":"Port 502","url":"https://port502.com/","logo":{"@type":"ImageObject","url":"https://port502.com/assets/logo-502.png","width":800,"height":800},"sameAs":["https://www.linkedin.com/company/port-502"]}}</script>
@@ -362,10 +372,10 @@ footer{align-items:center}
   <section id="progress" class="grp">
     <h2>In progress</h2>
     <ul class="rps">
-      <li class="rp" data-area="Response"><span class="rp-art g-green"><span class="rp-tag">Response</span></span><span class="rp-body"><span class="meta">Analysis · In progress</span><span class="rp-t">Mapping IT/OT Convergence</span><span class="rp-d">What filings, hiring, and procurement data show about how far IT/OT convergence has come.</span></span></li>
-      <li class="rp" data-area="Response"><span class="rp-art g-lav"><span class="rp-tag">Response</span></span><span class="rp-body"><span class="meta">Survey · In progress</span><span class="rp-t">Remote Access at the Plant</span><span class="rp-d">How operators grant, monitor, and revoke third-party access to their plant networks today.</span></span></li>
-      <li class="rp" data-area="Risk"><span class="rp-art g-cobalt"><span class="rp-tag">Risk</span></span><span class="rp-body"><span class="meta">Brief · In progress</span><span class="rp-t">Ransomware at the OT Edge</span><span class="rp-d">Where industrial ransomware is landing, and which systems attackers use to pivot into OT.</span></span></li>
-      <li class="rp" data-area="Risk"><span class="rp-art g-dusk"><span class="rp-tag">Risk</span></span><span class="rp-body"><span class="meta">Dataset · In progress</span><span class="rp-t">Exposed OT on the Internet</span><span class="rp-d">How many industrial devices are reachable online, where they sit, and how fast it changes.</span></span></li>
+      <li class="rp" data-area="Response"><span class="rp-art b-ink"><span class="rp-tag">Response</span></span><span class="rp-body"><span class="meta">Analysis · In progress</span><span class="rp-t">Mapping IT/OT Convergence</span><span class="rp-d">What filings, hiring, and procurement data show about how far IT/OT convergence has come.</span></span></li>
+      <li class="rp" data-area="Response"><span class="rp-art b-white"><span class="rp-tag">Response</span></span><span class="rp-body"><span class="meta">Survey · In progress</span><span class="rp-t">Remote Access at the Plant</span><span class="rp-d">How operators grant, monitor, and revoke third-party access to their plant networks today.</span></span></li>
+      <li class="rp" data-area="Risk"><span class="rp-art b-red"><span class="rp-tag">Risk</span></span><span class="rp-body"><span class="meta">Brief · In progress</span><span class="rp-t">Ransomware at the OT Edge</span><span class="rp-d">Where industrial ransomware is landing, and which systems attackers use to pivot into OT.</span></span></li>
+      <li class="rp" data-area="Risk"><span class="rp-art b-sky"><span class="rp-tag">Risk</span></span><span class="rp-body"><span class="meta">Dataset · In progress</span><span class="rp-t">Exposed OT on the Internet</span><span class="rp-d">How many industrial devices are reachable online, where they sit, and how fast it changes.</span></span></li>
     </ul>
     <p class="empty" hidden>Nothing in progress in this area yet.</p>
   </section>
