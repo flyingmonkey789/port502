@@ -355,6 +355,36 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sa
 .mr-t{font-family:var(--display);font-size:17px;line-height:1.3;font-weight:500;color:var(--text)}
 .mr a:hover .mr-t{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:440px){.mr a{grid-template-columns:96px minmax(0,1fr);gap:12px}.mr-t{font-size:15px}}
+/* site width (Dec 2026): 1100px on every page */
+.wrap{max-width:1100px}
+.sub .sub-f{max-width:560px}
+.r-grid{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) 280px;column-gap:64px;align-items:start}
+.r-main{min-width:0}
+.r-main > .crumbs{margin-top:0}
+@media (max-width:520px){.r-grid{margin-top:40px}}
+.r-rail{position:sticky;top:24px}
+.r-rail .toc{margin-top:0}
+.r-rail .toc summary{pointer-events:none}
+.r-rail .toc summary::after{display:none}
+.mr ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;border-top:0 !important}
+.mr li{border-bottom:0 !important}
+.mr li:first-child{border-top:0}
+.mr a{display:flex !important;flex-direction:column;gap:12px !important;padding:0 !important;align-items:stretch !important}
+.mr a > span:first-child{width:100%}
+.toc-inline{display:none}
+@media (max-width:960px){
+  .r-grid{display:block}
+  .r-rail{display:none}
+  .toc-inline{display:block}
+}
+@media (max-width:720px){
+  .mr ul{display:block;border-top:1px solid var(--line) !important}
+  .mr li{border-bottom:1px solid var(--line) !important}
+  .mr li:first-child{border-top:1px solid var(--line)}
+  .mr a{display:grid !important;grid-template-columns:128px minmax(0,1fr) !important;gap:16px !important;padding:14px 0 !important;align-items:center !important}
+}
+@media (max-width:440px){.mr a{grid-template-columns:96px minmax(0,1fr) !important;gap:12px !important}}
+*,*::before,*::after{border-radius:0 !important}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://port502.com/research/open-weight-ai/#report","headline":"Open-Weight AI Models in Critical Infrastructure","description":"An assessment of the practical opportunities, risks, and sentiment around deploying locally hosted open-weight models within critical industries.","url":"https://port502.com/research/open-weight-ai/","mainEntityOfPage":"https://port502.com/research/open-weight-ai/","image":["https://port502.com/assets/og/og-open-weight-ai-v3.jpg"],"datePublished":"2026-11-09T22:09:41-05:00","dateModified":"2026-12-08T19:53:00-05:00","author":{"@id":"https://port502.com/#org"},"publisher":{"@type":"Organization","@id":"https://port502.com/#org","name":"Port 502","url":"https://port502.com/","logo":{"@type":"ImageObject","url":"https://port502.com/assets/logo-502.png","width":800,"height":800},"sameAs":["https://www.linkedin.com/company/port-502"]},"inLanguage":"en","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Research","item":"https://port502.com/research/"},{"@type":"ListItem","position":2,"name":"Open-Weight AI Models in Critical Infrastructure","item":"https://port502.com/research/open-weight-ai/"}]}]}</script>
 </head>
@@ -370,6 +400,8 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sa
     <li><a href="../../research/" aria-current="page">Research</a></li>
   </ul></div>
 
+  <div class="r-grid">
+  <div class="r-main">
   <p class="crumbs"><a href="../../research/">Research</a><span>/</span><span>Report</span></p>
   <h1 class="r-title">Open-Weight AI Models in Critical Infrastructure</h1>
   <p class="r-sub">Trends, opportunities, risks, and security implications</p>
@@ -387,11 +419,11 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sa
 
   <span class="r-cover p-cover" role="img" aria-label="42% of enterprises ran open-weight AI models in production by September 2026" style="background-image:url('../../assets/covers/open-weight-ai.jpg')"></span>
 
-  <details class="toc" open>
+
+  <details class="toc toc-inline" open>
     <summary>Contents</summary>
     <ol><li><a href="#summary"><span>01</span>Executive summary</a></li><li><a href="#trends"><span>02</span>Trends</a></li><li><a href="#opportunities"><span>03</span>Opportunities</a></li><li><a href="#risks"><span>04</span>Risks</a></li><li><a href="#security"><span>05</span>Security implications</a></li><li><a href="#sentiment"><span>06</span>Practitioner sentiment</a></li><li><a href="#methodology"><span>07</span>Methodology</a></li></ol>
   </details>
-
   <article class="r-body">
         <section id="summary" class="r-sec">
           <p class="r-num">01</p>
@@ -466,6 +498,14 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sa
           <ul class="r-sources"><li>Futurum</li><li>Nozomi / Takepoint</li><li>Dragos</li><li>NIST CAISI</li><li>CISA AI-in-OT principles</li><li>CISA agentic AI guidance</li><li>DHS DeepSeek order</li><li>EPRI Power Chat</li><li>Diablo Canyon</li><li>Siemens Industrial Copilot</li><li>Exposed Ollama servers</li><li>Pickle on Hugging Face</li><li>Sleeper Agents</li><li>Cisco State of Industrial AI</li><li>CalMatters</li></ul>
         </section>
     </article>
+  </div>
+  <aside class="r-rail">
+  <details class="toc" open>
+    <summary>Contents</summary>
+    <ol><li><a href="#summary"><span>01</span>Executive summary</a></li><li><a href="#trends"><span>02</span>Trends</a></li><li><a href="#opportunities"><span>03</span>Opportunities</a></li><li><a href="#risks"><span>04</span>Risks</a></li><li><a href="#security"><span>05</span>Security implications</a></li><li><a href="#sentiment"><span>06</span>Practitioner sentiment</a></li><li><a href="#methodology"><span>07</span>Methodology</a></li></ol>
+  </details>
+  </aside>
+  </div>
 
   <section class="mr" aria-labelledby="mr-h">
     <h2 id="mr-h">More research</h2>

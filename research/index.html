@@ -280,6 +280,21 @@ footer{align-items:center}
 .feat-img.cov-ow{background:#9CC3E6 url("../assets/covers/open-weight-ai.jpg") center/cover no-repeat !important}
 /* match homepage width */
 .wrap{max-width:720px}
+/* site width (Dec 2026): 1100px on every page */
+.wrap{max-width:1100px}
+.sub .sub-f{max-width:560px}
+.dek{max-width:720px}
+#published{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+#published h2,#published .empty{grid-column:1/-1}
+#published h2{margin-bottom:-12px}
+#published .feat + .feat{margin-top:0}
+#published .feat{display:flex;flex-direction:column}
+#published .feat[hidden]{display:none}
+.rps{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:960px){.rps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.rps{grid-template-columns:1fr}}
+@media (max-width:720px){#published{grid-template-columns:minmax(0,1fr)}}
+*,*::before,*::after{border-radius:0 !important}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"OT Security Research & Reports","url":"https://port502.com/research/","isPartOf":{"@id":"https://port502.com/#website"},"publisher":{"@type":"Organization","@id":"https://port502.com/#org","name":"Port 502","url":"https://port502.com/","logo":{"@type":"ImageObject","url":"https://port502.com/assets/logo-502.png","width":800,"height":800},"sameAs":["https://www.linkedin.com/company/port-502"]}}</script>
 </head>
