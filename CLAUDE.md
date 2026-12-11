@@ -35,10 +35,14 @@ copy options only, without commentary.
 
 The look is minimal, single-column, editorial. Follow these unless asked otherwise.
 
-- **Layout:** one centered column, side padding 24px (20px on phones). Home and Research
-  index are `max-width:720px`; Live Feed is `1100px` (card grid + sidebar); report pages stay
-  `640px` for reading.
-  Breakpoints: `520px` and `440px`. No horizontal page scroll at 320px+.
+- **Layout:** every page is `max-width:1100px`, side padding 24px (20px on phones). Running
+  text stays narrower (descriptions ~640–720px, report article column 704px). Breakpoints:
+  `960px` (sidebars drop below or hide), `520px` and `440px`. No horizontal page scroll at 320px+.
+  - Home: featured report as a side-by-side card, the other reports as 3 cards across.
+  - Research index: Published in 2 columns, In progress 4 across (2 under 960px, list on phones).
+  - Reports: article (left) + sticky Contents rail (280px, right). Under 960px the rail hides and
+    an inline copy of Contents (`.toc-inline`) shows above the article; keep both in sync.
+    "More research" is 3 cards across (rows on phones).
 - **Corners: square everywhere.** Each page ends its CSS with
   `*,*::before,*::after{border-radius:0 !important}`. Keep it.
 - **Color:** black, white and grays only.
@@ -100,10 +104,10 @@ card, then the other reports as larger rows (168px thumbnail, 19px title) → "A
   Research, Advisory). Filter chips are built from the data: one full-width row
   on desktop, an even 3-column grid at 600px and below (2 columns at 360px and below). No
   horizontal scrolling and no lone chip on its own line.
-- Layout (1100px page; filters and search stay 720px): the 12 newest stories as cards in two
+- Layout: filters span the card column and search sits over the sidebar; the 12 newest stories as cards in two
   columns (16:9 image, category + sector tags, title, 3-line summary, bold full date + source),
   with a non-scrolling "More stories" sidebar listing the next 19 (date, title, source). A
-  "Load more stories" button adds 12 cards at a time. One column under 960px for the sidebar,
+  full-width "Load more stories" button adds 12 cards at a time. One column under 960px for the sidebar,
   one card column at 600px and below.
 - Images: the pipeline stores each story's `og:image` as `image` (cached per story; `images` /
   `image_lookups_per_run` in its `config.yaml`). Stories without one get a navy tile showing
