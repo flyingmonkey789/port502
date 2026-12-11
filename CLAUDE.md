@@ -123,6 +123,8 @@ side by side, other reports 3 across) → "About" → "Start reading" → footer
 
 - `research/index.html`: filter chips (All, Risk, Response, Investment),
   "Published" card(s), "In progress" grid (2 columns; compact list on phones).
+  In-progress art: flat brand-color tiles with a faint dot grid (`.b-ink`, `.b-white`, `.b-red`,
+  `.b-sky`, in cover rotation order) and the area tag; no gradients or extra labels.
   Keep in-progress titles ~22–27 characters and descriptions ~89–90 characters
   so each card wraps to the same number of lines.
 - **Adding a report:**
