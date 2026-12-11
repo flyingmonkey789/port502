@@ -35,8 +35,9 @@ copy options only, without commentary.
 
 The look is minimal, single-column, editorial. Follow these unless asked otherwise.
 
-- **Layout:** one centered column, side padding 24px (20px on phones). Home, Live Feed and
-  Research index are `max-width:720px`; report pages stay `640px` for reading.
+- **Layout:** one centered column, side padding 24px (20px on phones). Home and Research
+  index are `max-width:720px`; Live Feed is `1100px` (card grid + sidebar); report pages stay
+  `640px` for reading.
   Breakpoints: `520px` and `440px`. No horizontal page scroll at 320px+.
 - **Corners: square everywhere.** Each page ends its CSS with
   `*,*::before,*::after{border-radius:0 !important}`. Keep it.
@@ -94,15 +95,19 @@ card, then the other reports as larger rows (168px thumbnail, 19px title) → "A
 - The page embeds a snapshot, then fetches live data from
   `https://otnewswire.com/feed.json`, falling back to
   `https://raw.githubusercontent.com/flyingmonkey789/ot-news-wire/main/docs/feed.json`.
-- Item fields: `url, published, category, source, sector, title, summary`.
+- Item fields: `url, published, category, source, sector, title, summary, image`.
   Categories come from the data (currently Incidents, Policy, Technology,
   Research, Advisory). Filter chips are built from the data: one full-width row
   on desktop, an even 3-column grid at 600px and below (2 columns at 360px and below). No
   horizontal scrolling and no lone chip on its own line.
-- Stories are one bordered list (rows styled after ollama.com/search). Each row: the full
-  date (e.g. "December 10, 2026", bold) on the left and category + sector tags on the right
-  (sector only when not "Cross-sector"), then the title, summary, and source (and CVSS) in
-  small gray text. No day headings, no relative times.
+- Layout (1100px page; filters and search stay 720px): the 12 newest stories as cards in two
+  columns (16:9 image, category + sector tags, title, 3-line summary, bold full date + source),
+  with a non-scrolling "More stories" sidebar listing the next 19 (date, title, source). A
+  "Load more stories" button adds 12 cards at a time. One column under 960px for the sidebar,
+  one card column at 600px and below.
+- Images: the pipeline stores each story's `og:image` as `image` (cached per story; `images` /
+  `image_lookups_per_run` in its `config.yaml`). Stories without one get a navy tile showing
+  the source (sky) and category (white). Images load from the publishers' sites.
 - "Take it with you" uses the RSS feed `https://otnewswire.com/feed.xml`.
 - "How it works" modal: Aggregate Agent, Correlation Agent, Publishing Agent.
   Do not mention "502 Engine" on this page.
