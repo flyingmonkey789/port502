@@ -318,6 +318,17 @@ footer{align-items:center}
 .cf-done{margin:0;font-size:15px;color:var(--ink)}
 @media (max-width:440px){ footer{align-items:flex-start} .cf button{width:100% !important;align-self:stretch} }
 .sub-ok{margin:16px 0 0;font-size:15px;font-weight:600;color:var(--text)}
+
+/* filter chips: one even row on desktop, balanced 3-up grid on narrower screens */
+.nf-chips{flex-wrap:nowrap}
+.nf-chips .nf-chip{flex:1 1 auto;width:auto;padding:0 8px;white-space:nowrap}
+.nf-chips.many{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:600px){
+  .nf-chips,.nf-chips.many{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .nf-chips .nf-chip{padding:0 6px;font-size:13px}
+  .nf-chip span{margin-left:4px;font-size:11px}
+}
+@media (max-width:360px){.nf-chips,.nf-chips.many{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"OT Security News Feed","url":"https://port502.com/feed/","isPartOf":{"@id":"https://port502.com/#website"},"publisher":{"@type":"Organization","@id":"https://port502.com/#org","name":"Port 502","url":"https://port502.com/","logo":{"@type":"ImageObject","url":"https://port502.com/assets/logo-502.png","width":800,"height":800},"sameAs":["https://www.linkedin.com/company/port-502"]}}</script>
 </head>
@@ -817,7 +828,7 @@ function setData(list){
   cats=['All']; counts={All:DATA.length};
   DATA.forEach(function(d){ if(cats.indexOf(d.category)<0) cats.push(d.category); counts[d.category]=(counts[d.category]||0)+1; });
   if(cats.indexOf(cur)<0) cur='All';
-  $('chips').innerHTML=cats.map(function(c){return '<button type="button" class="nf-chip" data-c="'+c+'" aria-pressed="'+(c===cur)+'">'+c+'<span>'+counts[c]+'</span></button>';}).join('');
+  $('chips').classList.toggle('many',cats.length>6); $('chips').innerHTML=cats.map(function(c){return '<button type="button" class="nf-chip" data-c="'+c+'" aria-pressed="'+(c===cur)+'">'+c+'<span>'+counts[c]+'</span></button>';}).join('');
   render(); if(window._edge) window._edge();
 }
 function esc(s){var e=document.createElement('span');e.textContent=s;return e.innerHTML;}

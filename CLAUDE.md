@@ -89,8 +89,9 @@ Read the news) → footer.
   `https://raw.githubusercontent.com/flyingmonkey789/ot-news-wire/main/docs/feed.json`.
 - Item fields: `url, published, category, source, sector, title, summary`.
   Categories come from the data (currently Incidents, Policy, Technology,
-  Research, Advisory). Filter chips are built from the data and wrap onto
-  multiple lines (no horizontal scrolling).
+  Research, Advisory). Filter chips are built from the data: one full-width row
+  on desktop, an even 3-column grid at 600px and below (2 columns at 360px and below). No
+  horizontal scrolling and no lone chip on its own line.
 - Story meta line: category · source (· sector unless "Cross-sector"); CVSS, if
   present, right-aligned. No times.
 - "Take it with you" uses the RSS feed `https://otnewswire.com/feed.xml`.
