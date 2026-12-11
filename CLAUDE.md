@@ -82,15 +82,18 @@ The look is minimal, single-column, editorial. Follow these unless asked otherwi
 ## Home page (top to bottom)
 
 Layout follows the Ollama design system (spacing, type scale, structure) but keeps Port 502's
-colors and square corners, and everything is left-aligned. 720px column, 88px between sections.
+colors and square corners, and everything is left-aligned. 88px between sections.
 
-H1 (36px display font) "Open research on the security of operational technology." →
+Hero: text left, data tiles right (stacked under 1100px; tiles hidden at 600px and below).
+H1 "Open research on the security <br>of operational technology." (break hidden on phones) →
 description "Port 502 helps the people who protect, build, and fund critical infrastructure
-stay ahead of what's next." → email signup (the standard form: bordered input + separate black
-Subscribe button, full column width; Formspree source "home / hero") → text links "Read the research" /
-"Read the news →" (16px, no separator) → "Latest research" (24px heading): featured report
-card, then the other reports as larger rows (168px thumbnail, 19px title) → "About" →
-"Start reading" (black "Browse research" button + "Open the feed →" link) → footer (12px).
+stay ahead of what's next." → email signup (bordered input + separate black Subscribe button;
+Formspree source "home / hero") → text links "Read the research" / "Read the news →".
+Data tiles (`.oh-viz`), each linking to its report, figures from published reports only:
+white line chart "CISA ICS advisories with a fix for every product" (82% → 65%, 50% baseline),
+signal-red "4% of OT security job postings are entry level", sky "$150M largest disclosed
+funding round of 2026" (keep tile labels to two lines). Then "Latest research" (featured card
+side by side, other reports 3 across) → "About" → "Start reading" → footer.
 
 ## News feed (`feed/`)
 

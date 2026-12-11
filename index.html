@@ -340,13 +340,7 @@ footer a,footer .f-contact{font-size:12px !important}
 .hv-l{margin-top:10px;max-width:190px;font-size:12.5px;line-height:1.4}
 .oh-viz a:hover .hv-t,.oh-viz a:hover .hv-l{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:1099px){.oh-viz{max-width:640px;aspect-ratio:16/10}}
-@media (max-width:600px){
-  .oh-viz{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;aspect-ratio:auto}
-  .hv-chart{grid-row:auto;grid-column:1/-1;height:250px}
-  .hv-stat{aspect-ratio:1/1;padding:16px}
-  .hv-n{font-size:40px}
-  .hv-l{font-size:12px}
-}
+@media (max-width:600px){.oh-viz{display:none}}
 *,*::before,*::after{border-radius:0 !important}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://port502.com/#org","name":"Port 502","url":"https://port502.com/","logo":{"@type":"ImageObject","url":"https://port502.com/assets/logo-502.png","width":800,"height":800},"sameAs":["https://www.linkedin.com/company/port-502"]},{"@type":"WebSite","@id":"https://port502.com/#website","url":"https://port502.com/","name":"Port 502","description":"Open research on operational technology security: data-driven reports and a daily feed for the people who protect, build, and fund critical infrastructure.","publisher":{"@id":"https://port502.com/#org"}}]}</script>
@@ -376,7 +370,7 @@ footer a,footer .f-contact{font-size:12px !important}
     <div class="oh-viz">
       <a class="hv-chart" href="research/cisa-ics-fix-availability/" aria-label="Share of CISA ICS advisories with a fix for every product fell from 82% in 2018 to 65% in 2025"><span class="hv-t">CISA ICS advisories with a fix for every product</span><span class="hv-plot"><span class="hv-area"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.00,20.00 12.50,31.50 25.00,41.50 37.50,37.00 50.00,51.50 62.50,40.25 75.00,46.75 87.50,62.00 100.00,57.50" fill="none" stroke="#0B1F3A" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><i class="hv-dot" style="left:0%;bottom:80.0%"></i><i class="hv-dot hv-hi" style="left:87.5%;bottom:38.0%"></i><b class="hv-lab" style="left:0%;bottom:calc(80.0% + 10px)">82%</b><b class="hv-lab hv-hi" style="left:87.5%;bottom:calc(38.0% - 30px);transform:translateX(-50%)">65%</b><em class="hv-base">50%</em></span><span class="hv-x"><span>2018</span><span>2026</span></span></span></a>
       <a class="hv-stat hv-red" href="research/ot-security-skills-2026/"><span class="hv-n">4<small>%</small></span><span class="hv-l">of OT security job postings are entry level</span></a>
-      <a class="hv-stat hv-sky" href="research/ot-security-capital-ma-2026/"><span class="hv-n">$150<small>M</small></span><span class="hv-l">largest disclosed OT security funding round of 2026</span></a>
+      <a class="hv-stat hv-sky" href="research/ot-security-capital-ma-2026/"><span class="hv-n">$150<small>M</small></span><span class="hv-l">largest disclosed funding round of 2026</span></a>
     </div>
   </header>
   <section class="os" id="research">
