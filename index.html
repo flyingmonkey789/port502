@@ -312,6 +312,14 @@ footer a,footer .f-contact{font-size:12px !important}
   .rr-t{font-size:19px !important}
 }
 @media (max-width:440px){.rr a{grid-template-columns:116px minmax(0,1fr) !important;gap:14px !important}.rr-t{font-size:16px !important}}
+/* hero: text left, image right */
+.oh{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center}
+.oh-txt{min-width:0}
+.oh h1{max-width:none}
+.oh-img{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:var(--fill);border:1px solid var(--line)}
+.oh-img span{font-family:var(--mono);font-size:12px;color:var(--subtle)}
+@media (max-width:1099px){.oh{grid-template-columns:minmax(0,1fr);gap:40px}.oh-img{aspect-ratio:16/9}}
+@media (max-width:600px){.h-br{display:none}}
 *,*::before,*::after{border-radius:0 !important}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://port502.com/#org","name":"Port 502","url":"https://port502.com/","logo":{"@type":"ImageObject","url":"https://port502.com/assets/logo-502.png","width":800,"height":800},"sameAs":["https://www.linkedin.com/company/port-502"]},{"@type":"WebSite","@id":"https://port502.com/#website","url":"https://port502.com/","name":"Port 502","description":"Open research on operational technology security: data-driven reports and a daily feed for the people who protect, build, and fund critical infrastructure.","publisher":{"@id":"https://port502.com/#org"}}]}</script>
@@ -329,13 +337,16 @@ footer a,footer .f-contact{font-size:12px !important}
   </ul></div>
 
   <header class="oh">
-    <h1>Open research on the security of operational technology.</h1>
+    <div class="oh-txt">
+    <h1>Open research on the security <br class="h-br">of operational technology.</h1>
     <p class="oh-d">Port 502 helps the people who protect, build, and fund critical infrastructure stay ahead of what’s next.</p>
     <div class="oh-snip"><form class="sub-f" action="https://formspree.io/f/maejnrgr" method="POST">
       <input type="email" name="email" required placeholder="you@company.com" aria-label="Email address" autocomplete="email"><input type="hidden" name="source" value="home / hero"><input type="hidden" name="_subject" value="New Port 502 subscriber"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
       <button type="submit">Subscribe</button>
     </form></div>
     <p class="oh-links"><a href="research/">Read the research</a><a href="feed/">Read the news →</a></p>
+    </div>
+    <div class="oh-img" role="img" aria-label="Hero image placeholder"><span>Hero image</span></div>
   </header>
   <section class="os" id="research">
     <h2 class="os-h">Latest research</h2>
