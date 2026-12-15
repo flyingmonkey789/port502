@@ -159,10 +159,11 @@ Patent Filings / Job Boards, Public Filings, RFI, Government Contract → "About
 
 ## Copy and claims
 
-- About text: "Port 502 provides open research around the security of
-  operational technology. Our research is created based on aggregate findings
-  across hundreds of public sources such as government advisories, threat
-  research, regulatory filings, and funding data."
+- Home About section: intro "Port 502 Research is an independent research publication exploring
+  the developments, threats, and trends shaping the future of operational technology security."
+  → gray box (`.ab-box`, `--fill`, square) headed "Port 502 Engine" with two paragraphs (OT-specific
+  context and retrieval engine; hundreds of sources; connects information across sources) →
+  audience paragraph ("Whether you're responsible for securing industrial environments…").
 - Only state numbers that can be backed up. Cite sources for every statistic.
 - Don't reuse real company logos or trademarked marks in artwork.
 
