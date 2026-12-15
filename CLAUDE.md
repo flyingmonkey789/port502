@@ -159,11 +159,11 @@ Patent Filings / Job Boards, Public Filings, RFI, Government Contract → "About
 
 ## Copy and claims
 
-- Home About section: intro "Port 502 Research is an independent research publication exploring
-  the developments, threats, and trends shaping the future of operational technology security."
-  → full-width gray box (`.ab-box`, `--fill`, square) headed "Port 502 Engine" with two paragraphs side by side (OT-specific
-  context and retrieval engine; hundreds of sources; connects information across sources) →
-  audience paragraph ("Whether you're responsible for securing industrial environments…").
+- Home About section (`.ab`): thin top rule, two columns. Left: "About" + statement (display
+  font 24px) "Port 502 Research is an independent research publication exploring the developments,
+  threats, and trends shaping the future of operational technology security." Right: two gray
+  paragraphs on the Port 502 Engine (OT-specific context and retrieval engine; hundreds of sources;
+  connects information across sources). Stacks under 860px. No box, no subhead.
 - Only state numbers that can be backed up. Cite sources for every statistic.
 - Don't reuse real company logos or trademarked marks in artwork.
 
