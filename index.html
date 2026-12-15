@@ -355,7 +355,8 @@ footer a,footer .f-contact{font-size:12px !important}
 .hn-t{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-family:var(--display);font-size:19px;font-weight:600;line-height:1.3;color:var(--text)}
 .hn-list a:hover .hn-t{text-decoration:underline;text-underline-offset:3px}
 .hn-m{display:flex;align-items:center;margin-top:10px;font-size:14px;color:var(--subtle)}
-.hn-m span{padding-left:12px;margin-left:12px;border-left:1px solid var(--line);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hn-m{gap:12px}
+.hn-tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;background:var(--fill);color:var(--muted);font-size:12.5px;font-weight:500;white-space:nowrap}
 @media (max-width:860px){
   .hn-list{grid-template-columns:minmax(0,1fr)}
   .hn-list li{padding:18px 0}
@@ -397,7 +398,7 @@ footer a,footer .f-contact{font-size:12px !important}
   </header>
   <section class="os hn" id="news" aria-labelledby="hnH">
     <div class="hn-head"><h2 class="os-h" id="hnH">Latest news</h2><a class="hn-all" href="feed/">Open the feed →</a></div>
-    <ul class="hn-list" id="hnList"><li><a href="https://industrialcyber.co/threats-attacks/white-house-issues-nspm-19-to-address-super-intelligence-enabled-cyber-threats-strengthen-critical-infrastructure-defenses/" target="_blank" rel="noopener"><span class="hn-t">White House issues NSPM-19 to address super intelligence-enabled cyber threats, strengthen critical infrastructure defenses</span><span class="hn-m"><time datetime="2026-12-14T14:41:14Z">Dec 14</time><span>Industrial Cyber</span></span></a></li><li><a href="https://industrialcyber.co/news/xage-security-raises-65-million-to-expand-identity-security-for-critical-infrastructure-and-ai/" target="_blank" rel="noopener"><span class="hn-t">Xage Security raises $65 million to expand identity security for critical infrastructure and AI</span><span class="hn-m"><time datetime="2026-12-14T14:37:33Z">Dec 14</time><span>Industrial Cyber</span></span></a></li><li><a href="https://www.pandct.com/news/mitsubishi-electric-and-nozomi-networks-team-up-to-deliver-advanced-cybersecurity-solutions-to-ot-and-iot-environments-across-europe" target="_blank" rel="noopener"><span class="hn-t">Mitsubishi Electric and Nozomi Networks team up to deliver Advanced Cybersecurity Solutions to OT and IoT Environments Across Europe</span><span class="hn-m"><time datetime="2026-12-14T05:03:25Z">Dec 14</time><span>Process and Control Today</span></span></a></li></ul>
+    <ul class="hn-list" id="hnList"><li><a href="feed/"><span class="hn-t">White House issues NSPM-19 to address super intelligence-enabled cyber threats, strengthen critical infrastructure defenses</span><span class="hn-m"><time datetime="2026-12-14T14:41:14Z">Dec 14</time><span class="hn-tag">Policy</span></span></a></li><li><a href="feed/"><span class="hn-t">Xage Security raises $65 million to expand identity security for critical infrastructure and AI</span><span class="hn-m"><time datetime="2026-12-14T14:37:33Z">Dec 14</time><span class="hn-tag">Technology</span></span></a></li><li><a href="feed/"><span class="hn-t">Mitsubishi Electric and Nozomi Networks team up to deliver Advanced Cybersecurity Solutions to OT and IoT Environments Across Europe</span><span class="hn-m"><time datetime="2026-12-14T05:03:25Z">Dec 14</time><span class="hn-tag">Technology</span></span></a></li></ul>
   </section>
 
   <section class="os" id="research">
@@ -510,7 +511,7 @@ footer a,footer .f-contact{font-size:12px !important}
   function draw(items){
     items=items.slice().sort(function(a,b){return new Date(b.published)-new Date(a.published);}).slice(0,3);
     if(items.length<3) return;
-    list.innerHTML=items.map(function(d){return '<li><a href="'+esc(d.url)+'" target="_blank" rel="noopener"><span class="hn-t">'+esc(d.title)+'</span><span class="hn-m"><time datetime="'+esc(d.published)+'">'+fmt.format(new Date(d.published))+'</time><span>'+esc(d.source)+'</span></span></a></li>';}).join('');
+    list.innerHTML=items.map(function(d){return '<li><a href="feed/"><span class="hn-t">'+esc(d.title)+'</span><span class="hn-m"><time datetime="'+esc(d.published)+'">'+fmt.format(new Date(d.published))+'</time><span class="hn-tag">'+esc(d.category)+'</span></span></a></li>';}).join('');
   }
   function load(i){ i=i||0; if(i>=SRC.length) return;
     fetch(SRC[i],{cache:'no-store'}).then(function(r){if(!r.ok) throw 0; return r.json();}).then(function(j){ if(Array.isArray(j)&&j.length) draw(j); else load(i+1); }).catch(function(){ load(i+1); });
