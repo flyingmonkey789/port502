@@ -366,29 +366,20 @@ footer a,footer .f-contact{font-size:12px !important}
 }
 .rr-d{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;font-size:15px;line-height:1.5;color:var(--muted)}
 @media (max-width:440px){.rr-d{font-size:14px}}
-/* Sources section: rows of sources and signals, joined by lines; boxes pulse in turn */
-.eng{position:relative;display:flex;flex-direction:column;gap:20px;padding:8px 0}
-.eng-bg{position:absolute;inset:-24px 0;width:100%;height:calc(100% + 48px);pointer-events:none}
-.eng-bg path{fill:none;stroke:#EDEDED;stroke-width:1;vector-effect:non-scaling-stroke}
-.eng-r{position:relative;height:42px;margin:0 8px}
-.eng-r::before{content:"";position:absolute;left:var(--x0,0);width:var(--w,100%);top:50%;height:1px;background:#D4D4D4}
-.eng-n{position:absolute;top:0;display:inline-flex;align-items:center;gap:10px;box-sizing:border-box;height:42px;padding:0 18px;background:#FFFFFF;border:1px solid #D4D4D4;color:var(--text);font-size:15px;font-weight:600;white-space:nowrap;transition:background .6s ease,border-color .6s ease,color .6s ease}
-.eng-n::before,.eng-n::after{content:"";position:absolute;top:50%;width:6px;height:6px;margin-top:-3px;background:#0B1F3A}
-.eng-n::before{left:-4px}.eng-n::after{right:-4px}
-.eng-n svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round;flex:none}
-.eng-s{background:var(--surface);border-color:#E5E5E5;color:var(--subtle);font-weight:400}
-.eng-n.on{background:#E6EFF8;border-color:#9CC3E6;color:#0B1F3A}
-.eng-n.on.hot{background:#FBE5E8;border-color:#D7263D}
-.eng-pk{position:absolute;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;background:#9CC3E6;z-index:1}
-.eng-pk.hot{background:#D7263D}
-@media (max-width:760px){
-  .eng{gap:14px}
-  .eng-n:nth-child(n+3){display:none}
-  .eng-n{height:38px;padding:0 12px;font-size:13px;gap:8px}
-  .eng-r{height:38px}
-  .eng-r .eng-n:nth-child(2){left:auto !important;right:0}
-  .eng-r .eng-n:nth-child(1){left:0 !important}
-}
+/* Sources section: rows of sources and signals joined by lines; signals glow in turn */
+.eng{display:flex;flex-direction:column;gap:16px;padding:0 3px}
+.eng-r{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;row-gap:12px}
+.eng-c{flex:1 1 16px;min-width:16px;height:1px;background:#D4D4D4}
+.eng-n{position:relative;display:inline-flex;align-items:center;gap:8px;box-sizing:border-box;height:42px;padding:0 16px;background:#FFFFFF;border:1px solid #D4D4D4;color:var(--text);font-size:15px;font-weight:500;white-space:nowrap}
+.eng-n::before,.eng-n::after{content:"";position:absolute;top:50%;width:5px;height:5px;margin-top:-2.5px;background:#0B1F3A}
+.eng-n::before{left:-3px}.eng-n::after{right:-3px}
+.eng-n svg{width:16px;height:16px;fill:none;stroke:var(--muted);stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.eng-s{background:var(--surface);border-color:#E5E5E5;color:var(--subtle);font-weight:400;animation:engSig 7s ease-in-out infinite}
+.eng-s.hot{animation-name:engHot}
+@keyframes engSig{0%,30%,100%{background:#FAFAFA;border-color:#E5E5E5;color:#737373}10%,18%{background:#E6EFF8;border-color:#9CC3E6;color:#0B1F3A}}
+@keyframes engHot{0%,30%,100%{background:#FAFAFA;border-color:#E5E5E5;color:#737373}10%,18%{background:#FBE5E8;border-color:#D7263D;color:#0B1F3A}}
+@media (prefers-reduced-motion:reduce){.eng-s{animation:none}}
+@media (max-width:600px){.eng-n{height:38px;padding:0 12px;font-size:13.5px}.eng{gap:12px}.eng-r{row-gap:0}.eng-r>.eng-c:nth-child(4){flex-basis:100%;height:12px;min-width:0;background:none}}
 *,*::before,*::after{border-radius:0 !important}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://port502.com/#org","name":"Port 502","url":"https://port502.com/","logo":{"@type":"ImageObject","url":"https://port502.com/assets/logo-502.png","width":800,"height":800},"sameAs":["https://www.linkedin.com/company/port-502"]},{"@type":"WebSite","@id":"https://port502.com/#website","url":"https://port502.com/","name":"Port 502","description":"Open research on operational technology security: data-driven reports and a daily feed for the people who protect, build, and fund critical infrastructure.","publisher":{"@id":"https://port502.com/#org"}}]}</script>
@@ -444,31 +435,42 @@ footer a,footer .f-contact{font-size:12px !important}
     </ul>
   </section>
   <section class="os" id="engine" aria-label="Sources">
-    <div class="eng" id="eng" role="img" aria-label="Sources such as policy, threat feeds, surveys, interviews, funding data, earnings calls, job postings, public records and conference talks, connected into signals like regulatory pressure, buyer priorities, market momentum and talent demand">
-      <svg class="eng-bg" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 20 L420 300M300 -10 L1020 260M-20 250 L1020 170M600 -10 L180 310M-20 120 L1020 140M820 -10 L1020 60M-20 300 L700 230"/></svg>
+    <div class="eng" role="img" aria-label="Sources such as policy, threat feeds, surveys, interviews, funding data, earnings calls, job postings, public records and conference talks, connected into signals like regulatory pressure, buyer priorities, market momentum and talent demand">
       <div class="eng-r">
-        <span class="eng-n eng-s" style="left:0%">Regulatory pressure</span>
-        <span class="eng-n" style="left:27%"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6.5 8.5h4M6.5 11h4"/></svg>Policy</span>
-        <span class="eng-n" style="left:51%"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 1.5 14h13z"/><path d="M8 6.5v3.5M8 12v.5"/></svg>Threat feeds</span>
-        <span class="eng-n eng-s" style="left:76%">Threat activity</span>
+        <span class="eng-n eng-s" style="animation-delay:0s">Regulatory pressure</span>
+        <span class="eng-c"></span>
+        <span class="eng-n"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6.5 8.5h4M6.5 11h4"/></svg>Policy</span>
+        <span class="eng-c"></span>
+        <span class="eng-n"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 1.5 14h13z"/><path d="M8 6.5v3.5M8 12v.5"/></svg>Threat feeds</span>
+        <span class="eng-c"></span>
+        <span class="eng-n eng-s" style="animation-delay:-2s">Threat activity</span>
       </div>
       <div class="eng-r">
-        <span class="eng-n" style="left:0%"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11"/><path d="m5 6 1 1 2-2M5 10.5l1 1 2-2M9.5 6.5h2M9.5 11h2"/></svg>Surveys</span>
-        <span class="eng-n eng-s" style="left:23%">Buyer priorities</span>
-        <span class="eng-n" style="left:47%"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5c3.3 0 6 2.2 6 5s-2.7 5-6 5c-.9 0-1.7-.2-2.4-.5L2.5 13l.9-2.6C2.5 9.6 2 8.6 2 7.5c0-2.8 2.7-5 6-5z"/></svg>Interviews</span>
-        <span class="eng-n eng-s" style="left:73%">Operator pain points</span>
+        <span class="eng-n"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11"/><path d="m5 6 1 1 2-2M5 10.5l1 1 2-2M9.5 6.5h2M9.5 11h2"/></svg>Surveys</span>
+        <span class="eng-c"></span>
+        <span class="eng-n eng-s" style="animation-delay:-4s">Buyer priorities</span>
+        <span class="eng-c"></span>
+        <span class="eng-n"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5c3.3 0 6 2.2 6 5s-2.7 5-6 5c-.9 0-1.7-.2-2.4-.5L2.5 13l.9-2.6C2.5 9.6 2 8.6 2 7.5c0-2.8 2.7-5 6-5z"/></svg>Interviews</span>
+        <span class="eng-c"></span>
+        <span class="eng-n eng-s hot" style="animation-delay:-6s">Operator pain points</span>
       </div>
       <div class="eng-r">
-        <span class="eng-n eng-s" style="left:0%">Market momentum</span>
-        <span class="eng-n" style="left:25%"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14h12M4 12V7M7 12V4M10 12V8M13 12V5"/></svg>Funding data</span>
-        <span class="eng-n" style="left:52%"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2 3 2.5C2.5 7.5 8.5 13.5 13.5 13l.5-2-3-1.5-1.5 1.5c-1.5-.7-3-2.2-3.7-3.7L7.5 6 6 3z"/></svg>Earnings calls</span>
-        <span class="eng-n eng-s" style="left:78%">Vendor strategy</span>
+        <span class="eng-n eng-s" style="animation-delay:-1s">Market momentum</span>
+        <span class="eng-c"></span>
+        <span class="eng-n"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14h12M4 12V7M7 12V4M10 12V8M13 12V5"/></svg>Funding data</span>
+        <span class="eng-c"></span>
+        <span class="eng-n"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2 3 2.5C2.5 7.5 8.5 13.5 13.5 13l.5-2-3-1.5-1.5 1.5c-1.5-.7-3-2.2-3.7-3.7L7.5 6 6 3z"/></svg>Earnings calls</span>
+        <span class="eng-c"></span>
+        <span class="eng-n eng-s" style="animation-delay:-3s">Vendor strategy</span>
       </div>
       <div class="eng-r">
-        <span class="eng-n" style="left:0%"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="5" width="12" height="8.5"/><path d="M5.5 5V3h5v2M2 9h12"/></svg>Job postings</span>
-        <span class="eng-n eng-s" style="left:24%">Talent demand</span>
-        <span class="eng-n" style="left:46%"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="3"/><path d="M3 6v7.5h10V6M6.5 8.5h3"/></svg>Public records</span>
-        <span class="eng-n" style="left:73%"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="6" y="1.5" width="4" height="8" rx="2"/><path d="M3.5 8a4.5 4.5 0 0 0 9 0M8 12.5v2"/></svg>Conference talks</span>
+        <span class="eng-n"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="5" width="12" height="8.5"/><path d="M5.5 5V3h5v2M2 9h12"/></svg>Job postings</span>
+        <span class="eng-c"></span>
+        <span class="eng-n eng-s" style="animation-delay:-5s">Talent demand</span>
+        <span class="eng-c"></span>
+        <span class="eng-n"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="3"/><path d="M3 6v7.5h10V6M6.5 8.5h3"/></svg>Public records</span>
+        <span class="eng-c"></span>
+        <span class="eng-n"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="6" y="1.5" width="4" height="8" rx="2"/><path d="M3.5 8a4.5 4.5 0 0 0 9 0M8 12.5v2"/></svg>Conference talks</span>
       </div>
     </div>
   </section>
@@ -574,33 +576,6 @@ footer a,footer .f-contact{font-size:12px !important}
   load(0);
   setInterval(function(){ if(!document.hidden) load(0); },300000);
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) load(0); });
-})();
-</script>
-<script>
-/* Sources section: a box lights up, a pulse runs along its row to the next box, which lights up in turn */
-(function(){
-  var eng=document.getElementById('eng'); if(!eng) return;
-  function vis(el){ return el.offsetParent!==null; }
-  function lines(){ [].forEach.call(eng.querySelectorAll('.eng-r'),function(r){ var b=[].slice.call(r.querySelectorAll('.eng-n')).filter(vis); if(!b.length) return;
-    var rr=r.getBoundingClientRect(), x0=b[0].getBoundingClientRect().left-rr.left, x1=b[b.length-1].getBoundingClientRect().right-rr.left;
-    r.style.setProperty('--x0',x0+'px'); r.style.setProperty('--w',(x1-x0)+'px'); }); }
-  lines(); window.addEventListener('resize',lines);
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  function glow(el,hot,ms){ el.classList.add('on'); el.classList.toggle('hot',hot); setTimeout(function(){ el.classList.remove('on','hot'); },ms); }
-  function pulse(){
-    var rows=[].slice.call(eng.querySelectorAll('.eng-r')), row=rows[Math.floor(Math.random()*rows.length)];
-    var boxes=[].slice.call(row.querySelectorAll('.eng-n')).filter(vis); if(boxes.length<2) return;
-    var i=Math.floor(Math.random()*(boxes.length-1)), dir=Math.random()<0.5?1:-1, a=boxes[i], b=boxes[i+1];
-    if(dir<0){ var t=a; a=b; b=t; }
-    var hot=Math.random()<0.25, rr=row.getBoundingClientRect(), ra=a.getBoundingClientRect(), rb=b.getBoundingClientRect();
-    var x0=(dir>0?ra.right:ra.left)-rr.left, x1=(dir>0?rb.left:rb.right)-rr.left;
-    glow(a,hot,1500);
-    var p=document.createElement('i'); p.className='eng-pk'+(hot?' hot':''); row.appendChild(p);
-    var t0=null, dur=Math.max(500,Math.abs(x1-x0)*2.2);
-    requestAnimationFrame(function f(ts){ if(!t0) t0=ts; var k=Math.min(1,(ts-t0)/dur); p.style.left=(x0+(x1-x0)*k)+'px';
-      if(k<1) return requestAnimationFrame(f); p.remove(); glow(b,hot,1300); });
-  }
-  (function loop(){ if(!document.hidden) pulse(); setTimeout(loop,900+Math.random()*600); })();
 })();
 </script>
 </body>
