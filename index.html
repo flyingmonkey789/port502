@@ -366,6 +366,23 @@ footer a,footer .f-contact{font-size:12px !important}
 }
 .rr-d{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;font-size:15px;line-height:1.5;color:var(--muted)}
 @media (max-width:440px){.rr-d{font-size:14px}}
+/* Port 502 Engine: connected sources */
+.eng{position:relative;height:300px;border:1px solid var(--line);background:#FFFFFF;background-image:radial-gradient(#E3ECF5 1.2px,transparent 1.3px);background-size:22px 22px;overflow:hidden}
+.eng-lines{position:absolute;inset:0;width:100%;height:100%}
+.eng-lines line{stroke:#C9D6E4;stroke-width:1.25;transition:stroke .5s ease}
+.eng-lines line.on{stroke:#9CC3E6;stroke-width:2}
+.eng-lines line.on.hot{stroke:#D7263D}
+.eng-lines .pk{fill:#0B1F3A}
+.eng-lines .pk.hot{fill:#D7263D}
+.eng-n{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;height:36px;padding:0 14px;background:#FFFFFF;border:1px solid #0B1F3A;color:#0B1F3A;font-size:13.5px;font-weight:500;white-space:nowrap;transition:background .5s ease,color .5s ease,border-color .5s ease}
+.eng-n.on{background:#E6EFF8;border-color:#9CC3E6}
+.eng-n.on.hot{background:#FBE5E8;border-color:#D7263D}
+.eng-hub{height:auto !important;padding:14px 18px;background:#0B1F3A;color:#FFFFFF;border-color:#0B1F3A;flex-direction:column;align-items:flex-start;gap:2px}
+.eng-hub b{font-family:var(--display);font-size:24px;font-weight:600;line-height:1}
+.eng-hub span{font-size:12px;color:#9CC3E6}
+.eng-hub.on{background:#0B1F3A;box-shadow:0 0 0 4px #E6EFF8}
+.eng-hub.on.hot{background:#0B1F3A;box-shadow:0 0 0 4px #FBE5E8}
+@media (max-width:760px){.eng{height:420px}.eng-n{height:32px;padding:0 10px;font-size:12px}.eng-hub b{font-size:20px}}
 *,*::before,*::after{border-radius:0 !important}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://port502.com/#org","name":"Port 502","url":"https://port502.com/","logo":{"@type":"ImageObject","url":"https://port502.com/assets/logo-502.png","width":800,"height":800},"sameAs":["https://www.linkedin.com/company/port-502"]},{"@type":"WebSite","@id":"https://port502.com/#website","url":"https://port502.com/","name":"Port 502","description":"Open research on operational technology security: data-driven reports and a daily feed for the people who protect, build, and fund critical infrastructure.","publisher":{"@id":"https://port502.com/#org"}}]}</script>
@@ -420,6 +437,13 @@ footer a,footer .f-contact{font-size:12px !important}
       <li><a href="research/open-weight-ai/"><span class="feat-img rr-img cov-ow" role="img" aria-label="42% of enterprises ran open-weight AI models in production by September 2026"></span><span class="rr-body"><span class="meta">November 9, 2026</span><span class="rr-t">Open-Weight AI Models in Critical Infrastructure</span><span class="rr-d">The opportunities and risks of open-weight AI in critical industries.</span></span></a></li>
     </ul>
   </section>
+  <section class="os" id="engine" aria-labelledby="engH">
+    <h2 class="os-h" id="engH">Port 502 Engine</h2>
+    <div class="eng" id="eng" role="img" aria-label="Public sources such as CISA ICS advisories, vendor advisories, threat research, filings, funding and job data connected to the Port 502 Engine">
+      <svg class="eng-lines" id="engLines" aria-hidden="true"></svg>
+    </div>
+  </section>
+
   <section class="os" id="about">
     <h2 class="os-h">About</h2>
     <p class="os-p">Port 502 provides open research around the security of operational technology. Our research is created based on aggregate findings across hundreds of public sources such as government advisories, threat research, regulatory filings, and funding data.</p>
@@ -521,6 +545,69 @@ footer a,footer .f-contact{font-size:12px !important}
   load(0);
   setInterval(function(){ if(!document.hidden) load(0); },300000);
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) load(0); });
+})();
+</script>
+<script>
+/* Port 502 Engine: sources connected to one another; a random source lights up and sends a pulse to the engine */
+(function(){
+  var box=document.getElementById('eng'), svg=document.getElementById('engLines'); if(!box) return;
+  var NS='http://www.w3.org/2000/svg';
+  var WIDE={nodes:[
+    ['CISA ICS advisories',8,17],['Vendor advisories',27,17],['CVE records',50,13],['Threat research',73,17],['Incident reports',92,17],
+    ['Regulatory filings',9,50],['Federal policy',28,50],['HUB',50,50],['Funding rounds',72,50],['M&A deals',91,50],
+    ['Job postings',8,83],['Industry news',27,83],['Standards bodies',50,87],['Earnings calls',73,83],['Conference talks',92,83]],
+    edges:[[0,1],[1,2],[2,3],[3,4],[5,6],[8,9],[10,11],[11,12],[12,13],[13,14],[0,5],[5,10],[4,9],[9,14],
+           [6,7],[7,8],[2,7],[12,7],[1,7],[3,7],[11,7],[13,7],[1,6],[3,8],[6,11],[8,13]]};
+  var NARROW={nodes:[
+    ['CISA ICS advisories',27,8],['Vendor advisories',73,8],['CVE records',27,24],['Threat research',73,24],
+    ['HUB',50,50],['Regulatory filings',27,76],['Funding rounds',73,76],['Job postings',27,92],['Industry news',73,92]],
+    edges:[[0,1],[2,3],[0,2],[1,3],[5,6],[7,8],[5,7],[6,8],[2,4],[3,4],[5,4],[6,4]]};
+  var L, els=[], lines=[], timer=null, reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function build(){
+    L=(box.clientWidth<760)?NARROW:WIDE;
+    els.forEach(function(e){e.remove();}); els=[]; svg.innerHTML=''; lines=[];
+    L.nodes.forEach(function(n){
+      var d=document.createElement('div');
+      if(n[0]==='HUB'){ d.className='eng-n eng-hub'; d.innerHTML='<b>502</b><span>Engine</span>'; }
+      else { d.className='eng-n'; d.textContent=n[0]; }
+      d.style.left=n[1]+'%'; d.style.top=n[2]+'%'; box.appendChild(d); els.push(d);
+    });
+    layout();
+  }
+  function c(i){ var r=els[i].getBoundingClientRect(), b=box.getBoundingClientRect(); return [r.left-b.left+r.width/2, r.top-b.top+r.height/2]; }
+  function layout(){
+    svg.setAttribute('viewBox','0 0 '+box.clientWidth+' '+box.clientHeight); svg.innerHTML=''; lines=[];
+    L.edges.forEach(function(e){ var a=c(e[0]), b=c(e[1]); var l=document.createElementNS(NS,'line');
+      l.setAttribute('x1',a[0]);l.setAttribute('y1',a[1]);l.setAttribute('x2',b[0]);l.setAttribute('y2',b[1]); svg.appendChild(l); lines.push({el:l,a:e[0],b:e[1]}); });
+  }
+  var hub=function(){ for(var i=0;i<L.nodes.length;i++) if(L.nodes[i][0]==='HUB') return i; };
+  function path(src){ /* breadth-first route from a source to the engine */
+    var H=hub(), prev={}, q=[src], seen={}; seen[src]=1;
+    while(q.length){ var n=q.shift(); if(n===H) break; lines.forEach(function(l,k){ var m=l.a===n?l.b:(l.b===n?l.a:-1); if(m>=0&&!seen[m]){seen[m]=1;prev[m]=[n,k];q.push(m);} }); }
+    var out=[], n=H; while(n!==src&&prev[n]){ out.unshift(prev[n][1]); n=prev[n][0]; } return out;
+  }
+  function pulse(){
+    var H=hub(), src; do{ src=Math.floor(Math.random()*L.nodes.length); }while(src===H);
+    var hot=Math.random()<0.25, route=path(src), node=src, step=0;
+    function mark(el,on){ el.classList.toggle('on',on); el.classList.toggle('hot',on&&hot); }
+    mark(els[src],true);
+    (function next(){
+      if(step>=route.length){ mark(els[H],true); setTimeout(function(){ mark(els[H],false); },700); return; }
+      var l=lines[route[step]], from=l.a===node?l.a:l.b, to=from===l.a?l.b:l.a;
+      mark(l.el,true);
+      var p=document.createElementNS(NS,'rect'); p.setAttribute('width',6); p.setAttribute('height',6); p.setAttribute('class','pk'+(hot?' hot':'')); svg.appendChild(p);
+      var A=c(from), B=c(to), t0=null, dur=520;
+      requestAnimationFrame(function f(ts){ if(!t0) t0=ts; var k=Math.min(1,(ts-t0)/dur);
+        p.setAttribute('x',A[0]+(B[0]-A[0])*k-3); p.setAttribute('y',A[1]+(B[1]-A[1])*k-3);
+        if(k<1) requestAnimationFrame(f); else { p.remove(); setTimeout(function(){ mark(l.el,false); },500); node=to; step++; next(); } });
+    })();
+    setTimeout(function(){ mark(els[src],false); },1600);
+  }
+  build();
+  var rt; window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(build,150); });
+  if(reduce) return;
+  function loop(){ if(!document.hidden) pulse(); timer=setTimeout(loop,900+Math.random()*600); }
+  setTimeout(loop,400);
 })();
 </script>
 </body>
