@@ -97,7 +97,7 @@ OT Wire stories in three columns split by thin lines (bold title clamped to 3 li
 category tag), heading row with "Open the feed →"; every story links to `feed/`, not the source.
 It ships with a snapshot and refreshes from the live feed on load, every 5 minutes and on tab
 return; stacks under 860px. Then "Latest research" (featured card
-side by side, other reports 3 across) → "About" → "Start reading" → footer.
+side by side, other reports 3 across with a two-line gray preview under each title) → "About" → "Start reading" → footer.
 
 ## News feed (`feed/`)
 
