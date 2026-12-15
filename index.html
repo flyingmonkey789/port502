@@ -374,15 +374,10 @@ footer a,footer .f-contact{font-size:12px !important}
 .eng-lines line.on.hot{stroke:#D7263D}
 .eng-lines .pk{fill:#0B1F3A}
 .eng-lines .pk.hot{fill:#D7263D}
-.eng-n{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;height:36px;padding:0 14px;background:#FFFFFF;border:1px solid #0B1F3A;color:#0B1F3A;font-size:13.5px;font-weight:500;white-space:nowrap;transition:background .5s ease,color .5s ease,border-color .5s ease}
+.eng-n{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;box-sizing:border-box;height:36px;padding:0 14px;background:#FFFFFF;border:1px solid #0B1F3A;color:#0B1F3A;font-size:13.5px;font-weight:500;white-space:nowrap;transition:background .5s ease,color .5s ease,border-color .5s ease}
 .eng-n.on{background:#E6EFF8;border-color:#9CC3E6}
 .eng-n.on.hot{background:#FBE5E8;border-color:#D7263D}
-.eng-hub{height:auto !important;padding:14px 18px;background:#0B1F3A;color:#FFFFFF;border-color:#0B1F3A;flex-direction:column;align-items:flex-start;gap:2px}
-.eng-hub b{font-family:var(--display);font-size:24px;font-weight:600;line-height:1}
-.eng-hub span{font-size:12px;color:#9CC3E6}
-.eng-hub.on{background:#0B1F3A;box-shadow:0 0 0 4px #E6EFF8}
-.eng-hub.on.hot{background:#0B1F3A;box-shadow:0 0 0 4px #FBE5E8}
-@media (max-width:760px){.eng{height:420px}.eng-n{height:32px;padding:0 10px;font-size:12px}.eng-hub b{font-size:20px}}
+@media (max-width:760px){.eng{height:400px}.eng-n{height:32px;padding:0 10px;font-size:12px}}
 *,*::before,*::after{border-radius:0 !important}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://port502.com/#org","name":"Port 502","url":"https://port502.com/","logo":{"@type":"ImageObject","url":"https://port502.com/assets/logo-502.png","width":800,"height":800},"sameAs":["https://www.linkedin.com/company/port-502"]},{"@type":"WebSite","@id":"https://port502.com/#website","url":"https://port502.com/","name":"Port 502","description":"Open research on operational technology security: data-driven reports and a daily feed for the people who protect, build, and fund critical infrastructure.","publisher":{"@id":"https://port502.com/#org"}}]}</script>
@@ -437,9 +432,8 @@ footer a,footer .f-contact{font-size:12px !important}
       <li><a href="research/open-weight-ai/"><span class="feat-img rr-img cov-ow" role="img" aria-label="42% of enterprises ran open-weight AI models in production by September 2026"></span><span class="rr-body"><span class="meta">November 9, 2026</span><span class="rr-t">Open-Weight AI Models in Critical Infrastructure</span><span class="rr-d">The opportunities and risks of open-weight AI in critical industries.</span></span></a></li>
     </ul>
   </section>
-  <section class="os" id="engine" aria-labelledby="engH">
-    <h2 class="os-h" id="engH">Port 502 Engine</h2>
-    <div class="eng" id="eng" role="img" aria-label="Public sources such as CISA ICS advisories, vendor advisories, threat research, filings, funding and job data connected to the Port 502 Engine">
+  <section class="os" id="engine" aria-label="Sources">
+    <div class="eng" id="eng" role="img" aria-label="Public sources such as CISA ICS advisories, vendor advisories, threat research, filings, funding and job data, connected to one another">
       <svg class="eng-lines" id="engLines" aria-hidden="true"></svg>
     </div>
   </section>
@@ -548,66 +542,60 @@ footer a,footer .f-contact{font-size:12px !important}
 })();
 </script>
 <script>
-/* Port 502 Engine: sources connected to one another; a random source lights up and sends a pulse to the engine */
+/* Sources section: staggered source boxes linked to their nearest neighbors; pulses hop between sources */
 (function(){
   var box=document.getElementById('eng'), svg=document.getElementById('engLines'); if(!box) return;
   var NS='http://www.w3.org/2000/svg';
-  var WIDE={nodes:[
-    ['CISA ICS advisories',8,17],['Vendor advisories',27,17],['CVE records',50,13],['Threat research',73,17],['Incident reports',92,17],
-    ['Regulatory filings',9,50],['Federal policy',28,50],['HUB',50,50],['Funding rounds',72,50],['M&A deals',91,50],
-    ['Job postings',8,83],['Industry news',27,83],['Standards bodies',50,87],['Earnings calls',73,83],['Conference talks',92,83]],
-    edges:[[0,1],[1,2],[2,3],[3,4],[5,6],[8,9],[10,11],[11,12],[12,13],[13,14],[0,5],[5,10],[4,9],[9,14],
-           [6,7],[7,8],[2,7],[12,7],[1,7],[3,7],[11,7],[13,7],[1,6],[3,8],[6,11],[8,13]]};
-  var NARROW={nodes:[
-    ['CISA ICS advisories',27,8],['Vendor advisories',73,8],['CVE records',27,24],['Threat research',73,24],
-    ['HUB',50,50],['Regulatory filings',27,76],['Funding rounds',73,76],['Job postings',27,92],['Industry news',73,92]],
-    edges:[[0,1],[2,3],[0,2],[1,3],[5,6],[7,8],[5,7],[6,8],[2,4],[3,4],[5,4],[6,4]]};
-  var L, els=[], lines=[], timer=null, reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var WIDE=[['CISA ICS advisories',11,16],['Vendor advisories',33,11],['CVE records',53,19],['Threat research',73,12],['Incident reports',90,21],
+    ['Patch releases',21,40],['Regulatory filings',44,44],['Federal policy',63,38],['Funding rounds',85,46],
+    ['Job postings',10,64],['Industry news',31,70],['M&A deals',55,66],['Research papers',75,62],['Standards bodies',90,72],
+    ['Earnings calls',22,89],['Conference talks',46,90],['Product launches',68,86]];
+  var NARROW=[['CISA ICS advisories',30,8],['Vendor advisories',72,15],['CVE records',25,26],['Threat research',68,33],
+    ['Regulatory filings',32,47],['Funding rounds',72,54],['Job postings',26,67],['Industry news',70,74],['M&A deals',33,88],['Federal policy',74,93]];
+  var N, els=[], lines=[], adj=[], reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function build(){
-    L=(box.clientWidth<760)?NARROW:WIDE;
-    els.forEach(function(e){e.remove();}); els=[]; svg.innerHTML=''; lines=[];
-    L.nodes.forEach(function(n){
-      var d=document.createElement('div');
-      if(n[0]==='HUB'){ d.className='eng-n eng-hub'; d.innerHTML='<b>502</b><span>Engine</span>'; }
-      else { d.className='eng-n'; d.textContent=n[0]; }
-      d.style.left=n[1]+'%'; d.style.top=n[2]+'%'; box.appendChild(d); els.push(d);
-    });
+    N=(box.clientWidth<760)?NARROW:WIDE;
+    els.forEach(function(e){e.remove();}); els=[];
+    N.forEach(function(n){ var d=document.createElement('div'); d.className='eng-n'; d.textContent=n[0]; d.style.left=n[1]+'%'; d.style.top=n[2]+'%'; box.appendChild(d); els.push(d); });
     layout();
   }
   function c(i){ var r=els[i].getBoundingClientRect(), b=box.getBoundingClientRect(); return [r.left-b.left+r.width/2, r.top-b.top+r.height/2]; }
+  function rect(i){ var r=els[i].getBoundingClientRect(), b=box.getBoundingClientRect(); return [r.left-b.left-6, r.top-b.top-6, r.right-b.left+6, r.bottom-b.top+6]; }
+  function hits(a,b,R){ /* does segment a-b cross rectangle R? sample along the segment */
+    for(var t=0.02;t<0.98;t+=0.02){ var x=a[0]+(b[0]-a[0])*t, y=a[1]+(b[1]-a[1])*t; if(x>R[0]&&x<R[2]&&y>R[1]&&y<R[3]) return true; } return false; }
+  function blocked(i,j,P){ for(var m=0;m<els.length;m++){ if(m===i||m===j) continue; if(hits(P[i],P[j],rect(m))) return true; } return false; }
   function layout(){
-    svg.setAttribute('viewBox','0 0 '+box.clientWidth+' '+box.clientHeight); svg.innerHTML=''; lines=[];
-    L.edges.forEach(function(e){ var a=c(e[0]), b=c(e[1]); var l=document.createElementNS(NS,'line');
-      l.setAttribute('x1',a[0]);l.setAttribute('y1',a[1]);l.setAttribute('x2',b[0]);l.setAttribute('y2',b[1]); svg.appendChild(l); lines.push({el:l,a:e[0],b:e[1]}); });
+    var W=box.clientWidth, H=box.clientHeight, P=N.map(function(n,i){return c(i);});
+    svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.innerHTML=''; lines=[]; adj=N.map(function(){return [];});
+    var seen={};
+    P.forEach(function(a,i){
+      var near=P.map(function(b,j){return [j,Math.hypot(a[0]-b[0],a[1]-b[1])];}).filter(function(x){return x[0]!==i;}).sort(function(x,y){return x[1]-y[1];}).slice(0,4);
+      near.forEach(function(x){ var j=x[0], k=i<j?i+'-'+j:j+'-'+i; if(seen[k]||blocked(i,j,P)) return; seen[k]=1;
+        var l=document.createElementNS(NS,'line'); l.setAttribute('x1',a[0]);l.setAttribute('y1',a[1]);l.setAttribute('x2',P[j][0]);l.setAttribute('y2',P[j][1]);
+        svg.appendChild(l); var o={el:l,a:i,b:j}; lines.push(o); adj[i].push(o); adj[j].push(o); });
+    });
   }
-  var hub=function(){ for(var i=0;i<L.nodes.length;i++) if(L.nodes[i][0]==='HUB') return i; };
-  function path(src){ /* breadth-first route from a source to the engine */
-    var H=hub(), prev={}, q=[src], seen={}; seen[src]=1;
-    while(q.length){ var n=q.shift(); if(n===H) break; lines.forEach(function(l,k){ var m=l.a===n?l.b:(l.b===n?l.a:-1); if(m>=0&&!seen[m]){seen[m]=1;prev[m]=[n,k];q.push(m);} }); }
-    var out=[], n=H; while(n!==src&&prev[n]){ out.unshift(prev[n][1]); n=prev[n][0]; } return out;
-  }
+  function mark(el,on,hot){ el.classList.toggle('on',on); el.classList.toggle('hot',on&&hot); }
   function pulse(){
-    var H=hub(), src; do{ src=Math.floor(Math.random()*L.nodes.length); }while(src===H);
-    var hot=Math.random()<0.25, route=path(src), node=src, step=0;
-    function mark(el,on){ el.classList.toggle('on',on); el.classList.toggle('hot',on&&hot); }
-    mark(els[src],true);
+    var hot=Math.random()<0.25, node=Math.floor(Math.random()*N.length), hops=2+Math.floor(Math.random()*3), visited={};
+    visited[node]=1; mark(els[node],true,hot); var lit=[node];
     (function next(){
-      if(step>=route.length){ mark(els[H],true); setTimeout(function(){ mark(els[H],false); },700); return; }
-      var l=lines[route[step]], from=l.a===node?l.a:l.b, to=from===l.a?l.b:l.a;
-      mark(l.el,true);
+      var opts=adj[node].filter(function(l){ return !visited[l.a===node?l.b:l.a]; });
+      if(!hops||!opts.length){ setTimeout(function(){ lit.forEach(function(i){ mark(els[i],false); }); },600); return; }
+      var l=opts[Math.floor(Math.random()*opts.length)], to=l.a===node?l.b:l.a; mark(l.el,true,hot);
       var p=document.createElementNS(NS,'rect'); p.setAttribute('width',6); p.setAttribute('height',6); p.setAttribute('class','pk'+(hot?' hot':'')); svg.appendChild(p);
-      var A=c(from), B=c(to), t0=null, dur=520;
+      var A=c(node), B=c(to), t0=null, dur=560;
       requestAnimationFrame(function f(ts){ if(!t0) t0=ts; var k=Math.min(1,(ts-t0)/dur);
         p.setAttribute('x',A[0]+(B[0]-A[0])*k-3); p.setAttribute('y',A[1]+(B[1]-A[1])*k-3);
-        if(k<1) requestAnimationFrame(f); else { p.remove(); setTimeout(function(){ mark(l.el,false); },500); node=to; step++; next(); } });
+        if(k<1) return requestAnimationFrame(f);
+        p.remove(); setTimeout(function(){ mark(l.el,false); },500);
+        node=to; visited[to]=1; lit.push(to); mark(els[to],true,hot); hops--; next(); });
     })();
-    setTimeout(function(){ mark(els[src],false); },1600);
   }
   build();
   var rt; window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(build,150); });
   if(reduce) return;
-  function loop(){ if(!document.hidden) pulse(); timer=setTimeout(loop,900+Math.random()*600); }
-  setTimeout(loop,400);
+  (function loop(){ if(!document.hidden) pulse(); setTimeout(loop,1100+Math.random()*700); })();
 })();
 </script>
 </body>
