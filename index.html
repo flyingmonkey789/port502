@@ -380,15 +380,14 @@ footer a,footer .f-contact{font-size:12px !important}
 @keyframes engHot{0%,30%,100%{background:#FAFAFA;border-color:#E5E5E5;color:#737373}10%,18%{background:#FBE5E8;border-color:#D7263D;color:#0B1F3A}}
 @media (prefers-reduced-motion:reduce){.eng-s{animation:none}}
 @media (max-width:600px){.eng{gap:10px}.eng-r{flex-wrap:nowrap}.eng-r>:nth-child(n+4){display:none}.eng-n{height:36px;padding:0 12px;gap:6px;font-size:13px}.eng-n svg{width:14px;height:14px}}
-/* About: Port 502 Engine box */
-.ab-box{margin:28px 0;padding:36px 40px;background:var(--fill)}
-.ab-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
-.ab-cols p+p{margin-top:0 !important}
-@media (max-width:860px){.ab-cols{grid-template-columns:minmax(0,1fr);gap:14px}}
-.ab-box h3{margin:0 0 14px;font-family:var(--display);font-size:20px;font-weight:500;line-height:1.3;color:var(--text)}
-.ab-box p{margin:0;font-size:16px;line-height:1.6;color:var(--ink)}
-.ab-box p+p{margin-top:14px}
-@media (max-width:520px){.ab-box{padding:22px 20px}}
+/* About: statement left, how we research right */
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;padding-top:32px;border-top:1px solid var(--line)}
+.ab-l .os-h{margin-bottom:16px !important}
+.ab-s{margin:0;font-family:var(--display);font-size:24px;line-height:1.35;font-weight:500;letter-spacing:-.01em;color:var(--text)}
+.ab-r{padding-top:6px}
+.ab-r p{margin:0;font-size:16px;line-height:1.6;color:var(--muted)}
+.ab-r p+p{margin-top:16px}
+@media (max-width:860px){.ab{grid-template-columns:minmax(0,1fr);gap:20px}.ab-r{padding-top:0}.ab-s{font-size:21px}}
 *,*::before,*::after{border-radius:0 !important}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://port502.com/#org","name":"Port 502","url":"https://port502.com/","logo":{"@type":"ImageObject","url":"https://port502.com/assets/logo-502.png","width":800,"height":800},"sameAs":["https://www.linkedin.com/company/port-502"]},{"@type":"WebSite","@id":"https://port502.com/#website","url":"https://port502.com/","name":"Port 502","description":"Open research on operational technology security: data-driven reports and a daily feed for the people who protect, build, and fund critical infrastructure.","publisher":{"@id":"https://port502.com/#org"}}]}</script>
@@ -485,16 +484,16 @@ footer a,footer .f-contact{font-size:12px !important}
   </section>
 
   <section class="os" id="about">
-    <h2 class="os-h">About</h2>
-    <p class="os-p">Port 502 Research is an independent research publication exploring the developments, threats, and trends shaping the future of operational technology security.</p>
-    <div class="ab-box">
-      <h3>Port 502 Engine</h3>
-      <div class="ab-cols">
-      <p>Powered by the Port 502 Engine, an OT-specific context and retrieval engine, we bring together information from hundreds of sources across the web to support deeper research into industrial cybersecurity, emerging threats, market intelligence, and industry developments.</p>
-      <p>Rather than relying on a single source or isolated survey results, Port 502 Research connects relevant information across multiple sources, giving readers a broader perspective on the developments, technologies, organizations, and risks shaping the OT security landscape.</p>
+    <div class="ab">
+      <div class="ab-l">
+        <h2 class="os-h">About</h2>
+        <p class="ab-s">Port 502 Research is an independent research publication exploring the developments, threats, and trends shaping the future of operational technology security.</p>
+      </div>
+      <div class="ab-r">
+        <p>Powered by the Port 502 Engine, an OT-specific context and retrieval engine, we bring together information from hundreds of sources across the web to support deeper research into industrial cybersecurity, emerging threats, market intelligence, and industry developments.</p>
+        <p>Rather than relying on a single source or isolated survey results, Port 502 Research connects relevant information across multiple sources, giving readers a broader perspective on the developments, technologies, organizations, and risks shaping the OT security landscape.</p>
       </div>
     </div>
-    <p class="os-p">Whether you're responsible for securing industrial environments, developing security products, evaluating the market, tracking emerging threats, or investing in the future of industrial cybersecurity, Port 502 Research provides a place to discover information, connect developments, and dig deeper.</p>
   </section>
   <section class="os oe">
     <h2 class="os-h">Start reading</h2>
