@@ -92,7 +92,11 @@ Formspree source "home / hero") → text links "Read the research" / "Read the n
 Data tiles (`.oh-viz`), each linking to its report, figures from published reports only:
 white line chart "CISA ICS advisories with a fix for every product" (82% → 65%, 50% baseline),
 signal-red "4% of OT security job postings are entry level", sky "$150M largest disclosed
-funding round of 2026" (keep tile labels to two lines). Then "Latest research" (featured card
+funding round of 2026" (keep tile labels to two lines). Then "Latest news" (`#news`): the 3 newest
+OT Wire stories in three columns split by thin lines (bold title clamped to 3 lines, date + gray
+category tag), heading row with "Open the feed →"; every story links to `feed/`, not the source.
+It ships with a snapshot and refreshes from the live feed on load, every 5 minutes and on tab
+return; stacks under 860px. Then "Latest research" (featured card
 side by side, other reports 3 across) → "About" → "Start reading" → footer.
 
 ## News feed (`feed/`)
