@@ -97,7 +97,14 @@ OT Wire stories in three columns split by thin lines (bold title clamped to 3 li
 category tag), heading row with "Open the feed →"; every story links to `feed/`, not the source.
 It ships with a snapshot and refreshes from the live feed on load, every 5 minutes and on tab
 return; stacks under 860px. Then "Latest research" (featured card
-side by side, other reports 3 across with a two-line gray preview under each title) → "About" → "Start reading" → footer.
+side by side, other reports 3 across with a two-line gray preview under each title) → sources
+section (`#engine`, no heading yet): 4 rows of 4 data-source boxes spread full width with a line
+between each pair (stagger comes from label lengths), all 42px tall with navy pins on each side.
+White boxes have a line icon; gray boxes (`.eng-s`) glow light sky in turn on a 7s CSS loop
+(staggered `animation-delay`), Conference Talks glows red (`.hot`). No script. Phones show the
+first two boxes of each row. Sources: Advisories, Frameworks, Threat Feeds, Incident Reports /
+Forums, Social Media, Surveys, Conference Talks / Funding Data, Vendor Strategy, Earnings Calls,
+Patent Filings / Job Boards, Public Filings, RFI, Government Contract → "About" → "Start reading" → footer.
 
 ## News feed (`feed/`)
 
