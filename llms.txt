@@ -14,7 +14,7 @@ Each report states its data source, period, and limits in a methodology section.
 ## News
 
 - [OT Security News Feed](https://port502.com/feed/): A daily, filterable feed of OT and ICS security news covering CISA advisories, incidents, regulation, research, and market moves.
-- [OT Security Weekly Recap](https://port502.com/weekly/): every Monday, the top three OT security stories of the past week and the top five in incidents, research, policy, technology and advisories, with links to the original sources. Past weeks live at https://port502.com/weekly/YYYY-MM-DD/.
+- [OT Security Weekly Recap](https://port502.com/weekly/): every Friday, the top three OT security stories of the past week and the top five in incidents, research, policy, technology and advisories, with links to the original sources. Past weeks live at https://port502.com/weekly/YYYY-MM-DD/.
 - [RSS feed](https://otnewswire.com/feed.xml): The same stories as RSS.
 - [JSON feed](https://otnewswire.com/feed.json): The same stories as JSON, with fields url, published, category, source, sector, title, and summary.
 

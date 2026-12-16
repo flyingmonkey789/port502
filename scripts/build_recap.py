@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """Build the OT Security Weekly Recap from the OT Wire feed.
 
-Weeks run Monday to Sunday. By default this builds the most recent finished week.
-Writes weekly/<monday>/index.html, refreshes weekly/index.html (latest week) and adds the
+Weeks run Friday to Thursday and publish Friday morning. By default this builds the most
+recent finished week. Writes weekly/<friday>/index.html, refreshes weekly/index.html (latest week) and adds the
 week to sitemap.xml.
 
     python3 scripts/build_recap.py                 # last finished week
-    python3 scripts/build_recap.py --week 2026-12-07
+    python3 scripts/build_recap.py --week 2026-12-04
     python3 scripts/build_recap.py --feed path/to/feed.json
 
-Editorial overrides live in weekly/picks.json, keyed by the Monday date:
-    {"2026-12-07": {"top": [url, url, url], "exclude": [url, ...]}}
+Editorial overrides live in weekly/picks.json, keyed by the week's first Friday:
+    {"2026-12-04": {"top": [url, url, url], "exclude": [url, ...]}}
 "top" fixes the top three (in order); "exclude" drops stories (e.g. duplicates of a top story).
 """
 from __future__ import annotations
@@ -63,9 +63,10 @@ def load_feed(path: str | None) -> list[dict]:
     raise SystemExit("could not load the feed")
 
 
-def last_finished_monday(today: dt.date) -> dt.date:
-    this_monday = today - dt.timedelta(days=today.weekday())
-    return this_monday - dt.timedelta(days=7)
+def last_finished_friday(today: dt.date) -> dt.date:
+    """First day of the most recent Friday–Thursday week that ended before today."""
+    end = today - dt.timedelta(days=(today.weekday() - 3) % 7 or 7)  # last Thursday before today
+    return end - dt.timedelta(days=6)
 
 
 def week_label(mon: dt.date) -> str:
@@ -199,7 +200,7 @@ def build(feed: list[dict], mon: dt.date) -> None:
     label = week_label(mon)
     body = f'''  <div class="wk-grid">
   <div class="wk-main">
-    <p class="crumbs"><a href="{R}">Home</a> / <a href="{R}weekly/">Weekly Recap</a></p>
+    <p class="crumbs"><a href="{R}">Home</a> / <a href="{R}weekly/">Recap</a></p>
     <h1>OT Security Weekly Recap</h1>
     <p class="dek">Making sense of the week's most important OT security developments.</p>
     <p class="wk-meta"><b>{label}</b><span>{len(week_all)} stories tracked</span></p>
@@ -248,12 +249,12 @@ def add_to_sitemap(url: str, lastmod: dt.date, priority: str, replace_lastmod: b
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--week", help="Monday of the week to build (YYYY-MM-DD)")
+    ap.add_argument("--week", help="Friday that starts the week to build (YYYY-MM-DD)")
     ap.add_argument("--feed", help="local feed.json instead of fetching")
     a = ap.parse_args()
-    mon = dt.date.fromisoformat(a.week) if a.week else last_finished_monday(dt.date.today())
-    if mon.weekday() != 0:
-        raise SystemExit("--week must be a Monday")
+    mon = dt.date.fromisoformat(a.week) if a.week else last_finished_friday(dt.date.today())
+    if mon.weekday() != 4:
+        raise SystemExit("--week must be a Friday")
     build(load_feed(a.feed), mon)
 
 

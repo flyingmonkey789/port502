@@ -1,14 +1,14 @@
 name: Weekly Recap
 
-# Builds the OT Security Weekly Recap for the week that just ended (Monday–Sunday)
+# Builds the OT Security Weekly Recap for the week that just ended (Friday–Thursday)
 # from the OT Wire feed, then commits it so GitHub Pages publishes it.
 on:
   schedule:
-    - cron: "17 11 * * 1"   # Mondays 11:17 UTC (6:17 am ET)
+    - cron: "17 14 * * 5"   # Fridays 14:17 UTC (9:17 am ET)
   workflow_dispatch:
     inputs:
       week:
-        description: "Monday of the week to build (YYYY-MM-DD). Leave blank for last week."
+        description: "Friday that starts the week to build (YYYY-MM-DD). Leave blank for the week just ended."
         required: false
 
 permissions:
