@@ -71,11 +71,11 @@ The look is minimal, single-column, editorial. Follow these unless asked otherwi
   never dark text on a dark background. Watch the global `button:hover` rule.
 - **Spacing:** sections are ~64px apart; related items inside a block use even
   gaps (e.g. heading → field → note at 16px). Left edges align exactly.
-- **Nav (top bar, every page):** "Port 502 Research" left; right: Live Feed, Weekly Recap,
+- **Nav (top bar, every page):** "Port 502 Research" left; right: Weekly Recap, Live Feed,
   Research, and a black **Subscribe** button that opens a centered modal.
   The current page link gets `aria-current="page"`. Under 640px the text links
   hide and a square menu button (`#menuBtn`) opens an accordion (`#mnav`) with
-  Home, Live Feed, Weekly Recap, Research. Update the menu on every page (and
+  Home, Weekly Recap, Live Feed, Research. Update the menu on every page (and
   `weekly/_template.html`) when adding pages.
 - **Footer:** "© 2026 Port 502" left; Research, News, LinkedIn, Contact right
   (Contact is a `<button>` styled exactly like the footer links). Contact opens a modal form (`#contactModal`).
