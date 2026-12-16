@@ -102,7 +102,7 @@ each Friday): date range, "Read the full recap →", then two equal-height boxes
 display font, red; each exactly two lines on desktop; from `brief` in `weekly/picks.json`, falling back to
 the top three summaries). Then "Research" (featured card side by side, other reports 3 across with a
 two-line gray preview under each title) → "Insights" (`#insights`, "All research →"): stat reel of 3
-bordered cards (2 on phones; big navy number, two-line label, short report name), each linking to its report.
+bordered cards (2 on phones; big navy number with its unit (K, M, B, %) at full size, two-line label, short report name), each linking to its report.
 16 stats (4 per report) live in the `var S=[...]` array in the page script; it starts from a random set
 (no two from the same report) and swaps one card every 4s, paused on hover and for reduced motion.
 Only use findings that are in a published report → sources section (`#engine`, no heading yet): 4 rows of 4
