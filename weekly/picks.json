@@ -23,6 +23,11 @@
     "exclude": [
       "https://www.thecooldown.com/green-business/lg-energy-solution-cyberattack-production-halt/",
       "https://www.asiae.co.kr/en/article/enterprise-CEO/2026120710471246816"
+    ],
+    "brief": [
+      "Manufacturers took most of the damage, with 7 of 13 incidents, led by LG Energy Solution halting production worldwide for 87 hours.",
+      "Dragos tied simple, likely AI-assisted malware to US water utility intrusions, while the FBI warned of autonomous attack frameworks.",
+      "The UK moved to ban ransomware payments by the public sector and critical infrastructure, and blamed Iran for July's industrial attack."
     ]
   }
 }

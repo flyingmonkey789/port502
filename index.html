@@ -384,6 +384,25 @@ footer a,footer .f-contact{font-size:12px !important}
 #about .os-p+.os-p{margin-top:16px}
 #about .os-p{max-width:760px;text-wrap:pretty}
 *,*::before,*::after{border-radius:0 !important}
+/* Weekly Intelligence (written by scripts/build_recap.py) */
+.hr-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.hr-head .os-h{margin-bottom:6px !important}
+.hr-sub{margin:0 0 28px;font-size:15px;color:var(--subtle)}
+.hr-sub b{color:var(--text);font-weight:600;margin-right:12px}
+.hrE{display:grid;grid-template-columns:360px minmax(0,1fr);gap:24px;align-items:stretch}
+.hr-box{border:1px solid var(--line);padding:24px;display:flex;flex-direction:column}
+.hr-bh{margin:0 0 18px;font-size:14px;font-weight:600;color:var(--text)}
+.hr-bars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.hr-bars li{display:grid;grid-template-columns:86px minmax(0,1fr) 24px;gap:12px;align-items:center;font-size:14px}
+.hr-bars span{color:var(--muted)}.hr-bars b{text-align:right;font-weight:600}
+.hr-bt{height:10px;background:#E6EFF8}.hr-bt i{display:block;height:100%;background:#0B1F3A}
+.hr-bars li:first-child .hr-bt i{background:#D7263D}
+.hr-note{margin:auto 0 0;padding-top:18px;font-size:12.5px;color:var(--subtle)}
+.hr-br{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:18px}
+.hr-br li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;font-size:15px;line-height:1.5;color:var(--ink)}
+.hr-br b{color:var(--text);font-weight:600}
+.hr-n{font-family:var(--display);font-size:15px;line-height:1.5;font-weight:600;color:#D7263D;font-variant-numeric:tabular-nums}
+@media (max-width:960px){.hrE{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://port502.com/#org","name":"Port 502","url":"https://port502.com/","logo":{"@type":"ImageObject","url":"https://port502.com/assets/logo-502.png","width":800,"height":800},"sameAs":["https://www.linkedin.com/company/port-502"]},{"@type":"WebSite","@id":"https://port502.com/#website","url":"https://port502.com/","name":"Port 502","description":"Open research on operational technology security: data-driven reports and a daily feed for the people who protect, build, and fund critical infrastructure.","publisher":{"@id":"https://port502.com/#org"}}]}</script>
 </head>
@@ -416,13 +435,16 @@ footer a,footer .f-contact{font-size:12px !important}
       <a class="hv-stat hv-sky" href="research/ot-security-capital-ma-2026/"><span class="hv-n">$150<small>M</small></span><span class="hv-l">largest disclosed funding round of 2026</span></a>
     </div>
   </header>
-  <section class="os hn" id="news" aria-labelledby="hnH">
-    <div class="hn-head"><h2 class="os-h" id="hnH">Latest news</h2><a class="hn-all" href="feed/">Open the feed →</a></div>
-    <ul class="hn-list" id="hnList"><li><a href="feed/"><span class="hn-t">White House issues NSPM-19 to address super intelligence-enabled cyber threats, strengthen critical infrastructure defenses</span><span class="hn-m"><time datetime="2026-12-14T14:41:14Z">Dec 14</time><span class="hn-tag">Policy</span></span></a></li><li><a href="feed/"><span class="hn-t">Xage Security raises $65 million to expand identity security for critical infrastructure and AI</span><span class="hn-m"><time datetime="2026-12-14T14:37:33Z">Dec 14</time><span class="hn-tag">Technology</span></span></a></li><li><a href="feed/"><span class="hn-t">Mitsubishi Electric and Nozomi Networks team up to deliver Advanced Cybersecurity Solutions to OT and IoT Environments Across Europe</span><span class="hn-m"><time datetime="2026-12-14T05:03:25Z">Dec 14</time><span class="hn-tag">Technology</span></span></a></li></ul>
+  <!--intel-->
+  <section class="os hr" id="recap" aria-labelledby="hrH">
+    <div class="hr-head"><h2 class="os-h" id="hrH">Weekly Intelligence</h2><a class="hn-all" href="weekly/">Read the full recap →</a></div>
+    <p class="hr-sub"><b>December 4–10, 2026</b>42 stories tracked</p>
+    <div class="hrE"><div class="hr-box"><h3 class="hr-bh">This week in numbers</h3><ul class="hr-bars"><li><span>Incidents</span><span class="hr-bt"><i style="width:100%"></i></span><b>13</b></li><li><span>Research</span><span class="hr-bt"><i style="width:92%"></i></span><b>12</b></li><li><span>Policy</span><span class="hr-bt"><i style="width:77%"></i></span><b>10</b></li><li><span>Technology</span><span class="hr-bt"><i style="width:38%"></i></span><b>5</b></li><li><span>Advisory</span><span class="hr-bt"><i style="width:15%"></i></span><b>2</b></li></ul><p class="hr-note">Stories tracked by the Live Feed, by category.</p></div><div class="hr-box"><h3 class="hr-bh">The week in brief</h3><ol class="hr-br"><li><span class="hr-n">01</span><span>Manufacturers took most of the damage, with 7 of 13 incidents, led by LG Energy Solution halting production worldwide for 87 hours.</span></li><li><span class="hr-n">02</span><span>Dragos tied simple, likely AI-assisted malware to US water utility intrusions, while the FBI warned of autonomous attack frameworks.</span></li><li><span class="hr-n">03</span><span>The UK moved to ban ransomware payments by the public sector and critical infrastructure, and blamed Iran for July&#x27;s industrial attack.</span></li></ol></div></div>
   </section>
+  <!--/intel-->
 
   <section class="os" id="research">
-    <h2 class="os-h">Latest research</h2>
+    <h2 class="os-h">Research</h2>
     <a class="feat" href="research/cisa-ics-fix-availability/">
       <span class="feat-img cov-fix" role="img" aria-label="71.7% of CISA ICS advisories include a vendor fix for every affected product"></span>
       <span class="feat-body">
@@ -485,8 +507,12 @@ footer a,footer .f-contact{font-size:12px !important}
     <p class="os-p">Powered by the Port 502 Engine, an OT-specific context and retrieval engine, we draw on hundreds of sources across the web to connect information and surface insights across industrial cybersecurity, emerging threats, market intelligence, and industry developments.</p>
     <p class="os-p">By bringing together information from across the OT security ecosystem, Port 502 Research gives readers a broader perspective on the technologies, organizations, risks, and developments shaping the industry.</p>
   </section>
+  <section class="os hn" id="news" aria-labelledby="hnH">
+    <div class="hn-head"><h2 class="os-h" id="hnH">News</h2><a class="hn-all" href="feed/">Open the feed →</a></div>
+    <ul class="hn-list" id="hnList"><li><a href="feed/"><span class="hn-t">White House issues NSPM-19 to address super intelligence-enabled cyber threats, strengthen critical infrastructure defenses</span><span class="hn-m"><time datetime="2026-12-14T14:41:14Z">Dec 14</time><span class="hn-tag">Policy</span></span></a></li><li><a href="feed/"><span class="hn-t">Xage Security raises $65 million to expand identity security for critical infrastructure and AI</span><span class="hn-m"><time datetime="2026-12-14T14:37:33Z">Dec 14</time><span class="hn-tag">Technology</span></span></a></li><li><a href="feed/"><span class="hn-t">Mitsubishi Electric and Nozomi Networks team up to deliver Advanced Cybersecurity Solutions to OT and IoT Environments Across Europe</span><span class="hn-m"><time datetime="2026-12-14T05:03:25Z">Dec 14</time><span class="hn-tag">Technology</span></span></a></li></ul>
+  </section>
   <section class="os oe">
-    <h2 class="os-h">Start reading</h2>
+    <h2 class="os-h">Start Reading</h2>
     <p class="os-p">In-depth reports on OT security risk and investment, and a daily feed of advisories, incidents and regulation.</p>
     <p class="oe-b"><a class="oe-btn" href="research/">Browse research</a><a class="oe-link" href="feed/">Open the feed →</a></p>
   </section>

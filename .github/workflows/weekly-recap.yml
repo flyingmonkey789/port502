@@ -37,7 +37,7 @@ jobs:
         run: |
           git config user.name "port502-bot"
           git config user.email "port502-bot@users.noreply.github.com"
-          git add weekly sitemap.xml
+          git add weekly sitemap.xml index.html
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "Weekly Recap: $(date -u +%Y-%m-%d)"
           git push

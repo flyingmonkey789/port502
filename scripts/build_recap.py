@@ -226,6 +226,7 @@ def build(feed: list[dict], mon: dt.date) -> None:
     if key == newest:
         # The landing page is the newest week; its canonical points at the dated page.
         (WEEKLY / "index.html").write_text(render("../", f"{SITE}/weekly/{key}/"))
+        update_home(label, len(week_all), counts, picks.get("brief") or [i.get("summary") or i["title"] for i in top])
     add_to_sitemap(f"{SITE}/weekly/{key}/", sun, "0.6")
     add_to_sitemap(f"{SITE}/weekly/", sun, "0.8", replace_lastmod=(key == newest))
     refresh_past()
@@ -259,6 +260,26 @@ def refresh_past() -> None:
         s2 = re.sub(r"<!--past-->.*?<!--/past-->", lambda m: f"<!--past-->{past_block(k, prefix)}<!--/past-->", s, flags=re.S)
         if s2 != s:
             path.write_text(s2)
+
+
+def update_home(label: str, total: int, counts: Counter, brief: list[str]) -> None:
+    """Write the Weekly Intelligence block on the homepage (between <!--intel--> markers).
+    The brief comes from picks.json "brief" (three sentences, two lines each on desktop);
+    without one it falls back to the top three stories' summaries."""
+    mx = max(counts.values())
+    bars = "".join(f'<li><span>{c}</span><span class="hr-bt"><i style="width:{counts[c] / mx * 100:.0f}%"></i></span><b>{counts[c]}</b></li>'
+                   for c in CATEGORIES if counts[c])
+    items = "".join(f'<li><span class="hr-n">0{n}</span><span>{E(t)}</span></li>' for n, t in enumerate(brief[:3], 1))
+    block = f'''<!--intel-->
+  <section class="os hr" id="recap" aria-labelledby="hrH">
+    <div class="hr-head"><h2 class="os-h" id="hrH">Weekly Intelligence</h2><a class="hn-all" href="weekly/">Read the full recap →</a></div>
+    <p class="hr-sub"><b>{label}</b>{total} stories tracked</p>
+    <div class="hrE"><div class="hr-box"><h3 class="hr-bh">This week in numbers</h3><ul class="hr-bars">{bars}</ul><p class="hr-note">Stories tracked by the Live Feed, by category.</p></div><div class="hr-box"><h3 class="hr-bh">The week in brief</h3><ol class="hr-br">{items}</ol></div></div>
+  </section>
+  <!--/intel-->'''
+    home = ROOT / "index.html"
+    s = home.read_text()
+    home.write_text(re.sub(r"<!--intel-->.*?<!--/intel-->", lambda m: block, s, count=1, flags=re.S))
 
 
 def add_to_sitemap(url: str, lastmod: dt.date, priority: str, replace_lastmod: bool = False) -> None:

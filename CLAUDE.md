@@ -94,19 +94,24 @@ Formspree source "home / hero") → text links "Read the research" / "Read the n
 Data tiles (`.oh-viz`), each linking to its report, figures from published reports only:
 white line chart "CISA ICS advisories with a fix for every product" (82% → 65%, 50% baseline),
 signal-red "4% of OT security job postings are entry level", sky "$150M largest disclosed
-funding round of 2026" (keep tile labels to two lines). Then "Latest news" (`#news`): the 3 newest
+funding round of 2026" (keep tile labels to two lines).
+H2s in order: Weekly Intelligence, Research, About, News, Start Reading.
+"Weekly Intelligence" (`#recap`, between `<!--intel-->` markers, rewritten by `scripts/build_recap.py`
+each Friday): date range + stories tracked, "Read the full recap →", then two equal-height boxes:
+"This week in numbers" (bars by category) and "The week in brief" (three sentences numbered 01–03 in the
+display font, red; each exactly two lines on desktop; from `brief` in `weekly/picks.json`, falling back to
+the top three summaries). Then "Research" (featured card side by side, other reports 3 across with a
+two-line gray preview under each title) → sources section (`#engine`, no heading yet): 4 rows of 4
+data-source boxes spread full width with a line between each pair (stagger comes from label lengths),
+all 42px tall with navy pins on each side. White boxes have a line icon; gray boxes (`.eng-s`) glow light
+sky in turn on a 7s CSS loop (staggered `animation-delay`), Conference Talks glows red (`.hot`). No script.
+Phones show the first two boxes of each row. Sources: Advisories, Frameworks, Threat Feeds, Incident Reports /
+Forums, Social Media, Surveys, Conference Talks / Funding Data, Vendor Strategy, Earnings Calls,
+Patent Filings / Job Boards, Public Filings, RFI, Government Contract → "About" → "News" (`#news`): the 3 newest
 OT Wire stories in three columns split by thin lines (bold title clamped to 3 lines, date + gray
 category tag), heading row with "Open the feed →"; every story links to `feed/`, not the source.
 It ships with a snapshot and refreshes from the live feed on load, every 5 minutes and on tab
-return; stacks under 860px. Then "Latest research" (featured card
-side by side, other reports 3 across with a two-line gray preview under each title) → sources
-section (`#engine`, no heading yet): 4 rows of 4 data-source boxes spread full width with a line
-between each pair (stagger comes from label lengths), all 42px tall with navy pins on each side.
-White boxes have a line icon; gray boxes (`.eng-s`) glow light sky in turn on a 7s CSS loop
-(staggered `animation-delay`), Conference Talks glows red (`.hot`). No script. Phones show the
-first two boxes of each row. Sources: Advisories, Frameworks, Threat Feeds, Incident Reports /
-Forums, Social Media, Surveys, Conference Talks / Funding Data, Vendor Strategy, Earnings Calls,
-Patent Filings / Job Boards, Public Filings, RFI, Government Contract → "About" → "Start reading" → footer.
+return; stacks under 860px → "Start Reading" → footer.
 
 ## News feed (`feed/`)
 
@@ -164,7 +169,7 @@ Patent Filings / Job Boards, Public Filings, RFI, Government Contract → "About
   1. Copy `research/open-weight-ai/` to `research/<slug>/`, replace content.
   2. Make the big-number cover (next color in the rotation) and save it to `assets/covers/<slug>.jpg`.
   3. Move the topic from "In progress" to "Published" on `research/index.html`.
-  4. Update the "Latest research" card on `index.html`.
+  4. Update the "Research" featured card on `index.html`.
   5. In the report, set `CANONICAL` in the "Summarize with AI" script to
      `https://port502.com/research/<slug>/`.
   6. Add the report's URL to `sitemap.xml` (with today's `lastmod`) and a line to `llms.txt`.
