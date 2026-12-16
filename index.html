@@ -413,6 +413,7 @@ footer a,footer .f-contact{font-size:12px !important}
 .in-c.fade{opacity:0}
 .in-n{font-family:var(--display);font-size:48px;font-weight:600;line-height:1;letter-spacing:-.02em;color:#0B1F3A}
 .in-n small{font-size:.5em;font-weight:600;margin-left:2px}
+.in-n small.u{font-size:.8em;margin-left:2px}
 .in-l{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3em;margin-top:16px;font-size:15px;line-height:1.5;color:var(--ink)}
 .in-r{margin-top:auto;padding-top:20px;font-size:13px;color:var(--subtle)}
 .in-c:hover{border-color:#000}.in-c:hover .in-r{color:var(--text)}
@@ -477,7 +478,7 @@ footer a,footer .f-contact{font-size:12px !important}
   </section>
   <section class="os" id="insights" aria-labelledby="inH">
     <div class="in-head"><h2 class="os-h" id="inH">Insights</h2><a class="hn-all" href="research/">All research →</a></div>
-    <ul class="in-list" id="inList"><li><a class="in-c" href="research/cisa-ics-fix-availability/"><span class="in-n">71.7<small>%</small></span><span class="in-l">of CISA ICS advisories include a fix for every affected product</span><span class="in-r">CISA ICS Fix Availability →</span></a></li><li><a class="in-c" href="research/ot-security-capital-ma-2026/"><span class="in-n">$7.75<small>B</small></span><span class="in-l">ServiceNow’s acquisition of Armis, the largest OT security deal of 2026</span><span class="in-r">OT Security Capital &amp; M&amp;A →</span></a></li><li><a class="in-c" href="research/ot-security-skills-2026/"><span class="in-n">4<small>%</small></span><span class="in-l">of OT security job postings are entry level</span><span class="in-r">OT Security Job Market →</span></a></li></ul>
+    <ul class="in-list" id="inList"><li><a class="in-c" href="research/cisa-ics-fix-availability/"><span class="in-n">71.7<small>%</small></span><span class="in-l">of CISA ICS advisories include a fix for every affected product</span><span class="in-r">CISA ICS Fix Availability →</span></a></li><li><a class="in-c" href="research/ot-security-capital-ma-2026/"><span class="in-n">$7.75<small class="u">B</small></span><span class="in-l">ServiceNow’s acquisition of Armis, the largest OT security deal of 2026</span><span class="in-r">OT Security Capital &amp; M&amp;A →</span></a></li><li><a class="in-c" href="research/ot-security-skills-2026/"><span class="in-n">4<small>%</small></span><span class="in-l">of OT security job postings are entry level</span><span class="in-r">OT Security Job Market →</span></a></li></ul>
   </section>
   <section class="os" id="engine" aria-label="Sources">
     <div class="eng" role="img" aria-label="Data sources: advisories, frameworks, threat feeds, incident reports, forums, social media, surveys, conference talks, funding data, vendor strategy, earnings calls, patent filings, job boards, public filings, RFIs and government contracts">
@@ -638,7 +639,7 @@ footer a,footer .f-contact{font-size:12px !important}
   var order=S.map(function(_,i){return i}).sort(function(){return Math.random()-.5});
   var shown=[], next=0;
   function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
-  function fill(c,i){var d=S[i];c.href=d.href;c.innerHTML='<span class="in-n">'+esc(d.n)+'<small>'+esc(d.u)+'</small></span><span class="in-l">'+esc(d.l)+'</span><span class="in-r">'+esc(d.r)+' →</span>'}
+  function fill(c,i){var d=S[i];c.href=d.href;c.innerHTML='<span class="in-n">'+esc(d.n)+'<small'+(/[A-Z]/.test(d.u)?' class="u"':'')+'>'+esc(d.u)+'</small></span><span class="in-l">'+esc(d.l)+'</span><span class="in-r">'+esc(d.r)+' →</span>'}
   function pick(){ // next stat not on screen, avoiding two from the same report where possible
     for(var k=0;k<S.length;k++){var i=order[next++%S.length];if(shown.indexOf(i)<0&&!shown.some(function(j){return j>=0&&S[j].href===S[i].href}))return i}
     for(k=0;k<S.length;k++){i=order[next++%S.length];if(shown.indexOf(i)<0)return i}
