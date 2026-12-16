@@ -404,6 +404,20 @@ footer a,footer .f-contact{font-size:12px !important}
 .hr-n{font-family:var(--display);font-size:15px;line-height:1.5;font-weight:600;color:#D7263D;font-variant-numeric:tabular-nums}
 @media (max-width:960px){.hrE{grid-template-columns:minmax(0,1fr)}}
 #research .rr .rr-img{border:1px solid var(--line)}
+
+/* Insights stat reel */
+.in-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.in-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.in-list li{min-width:0}
+.in-c{display:flex;flex-direction:column;height:100%;padding:28px 24px 22px;border:1px solid var(--line);text-decoration:none;color:inherit;transition:opacity .45s ease}
+.in-c.fade{opacity:0}
+.in-n{font-family:var(--display);font-size:48px;font-weight:600;line-height:1;letter-spacing:-.02em;color:#0B1F3A}
+.in-n small{font-size:.5em;font-weight:600;margin-left:2px}
+.in-l{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3em;margin-top:16px;font-size:15px;line-height:1.5;color:var(--ink)}
+.in-r{margin-top:auto;padding-top:20px;font-size:13px;color:var(--subtle)}
+.in-c:hover{border-color:#000}.in-c:hover .in-r{color:var(--text)}
+@media (max-width:860px){.in-list{grid-template-columns:minmax(0,1fr);gap:12px}.in-list li:nth-child(n+3){display:none}}
+@media (prefers-reduced-motion:reduce){.in-c{transition:none}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://port502.com/#org","name":"Port 502","url":"https://port502.com/","logo":{"@type":"ImageObject","url":"https://port502.com/assets/logo-502.png","width":800,"height":800},"sameAs":["https://www.linkedin.com/company/port-502"]},{"@type":"WebSite","@id":"https://port502.com/#website","url":"https://port502.com/","name":"Port 502","description":"Open research on operational technology security: data-driven reports and a daily feed for the people who protect, build, and fund critical infrastructure.","publisher":{"@id":"https://port502.com/#org"}}]}</script>
 </head>
@@ -460,6 +474,10 @@ footer a,footer .f-contact{font-size:12px !important}
       <li><a href="research/ot-security-skills-2026/"><span class="feat-img rr-img cov-skills" role="img" aria-label="4% of OT security job postings are entry level"></span><span class="rr-body"><span class="meta">November 25, 2026</span><span class="rr-t">OT Security Job Market Analysis Q4 2026</span><span class="rr-d">What 500 U.S. OT security job postings show about hiring, pay and skills.</span></span></a></li>
       <li><a href="research/open-weight-ai/"><span class="feat-img rr-img cov-ow" role="img" aria-label="42% of enterprises ran open-weight AI models in production by September 2026"></span><span class="rr-body"><span class="meta">November 9, 2026</span><span class="rr-t">Open-Weight AI Models in Critical Infrastructure</span><span class="rr-d">The opportunities and risks of open-weight AI in critical industries.</span></span></a></li>
     </ul>
+  </section>
+  <section class="os" id="insights" aria-labelledby="inH">
+    <div class="in-head"><h2 class="os-h" id="inH">Insights</h2><a class="hn-all" href="research/">All research →</a></div>
+    <ul class="in-list" id="inList"><li><a class="in-c" href="research/cisa-ics-fix-availability/"><span class="in-n">71.7<small>%</small></span><span class="in-l">of CISA ICS advisories include a fix for every affected product</span><span class="in-r">CISA ICS Fix Availability →</span></a></li><li><a class="in-c" href="research/ot-security-capital-ma-2026/"><span class="in-n">$7.75<small>B</small></span><span class="in-l">ServiceNow’s acquisition of Armis, the largest OT security deal of 2026</span><span class="in-r">OT Security Capital &amp; M&amp;A →</span></a></li><li><a class="in-c" href="research/ot-security-skills-2026/"><span class="in-n">4<small>%</small></span><span class="in-l">of OT security job postings are entry level</span><span class="in-r">OT Security Job Market →</span></a></li></ul>
   </section>
   <section class="os" id="engine" aria-label="Sources">
     <div class="eng" role="img" aria-label="Data sources: advisories, frameworks, threat feeds, incident reports, forums, social media, surveys, conference talks, funding data, vendor strategy, earnings calls, patent filings, job boards, public filings, RFIs and government contracts">
@@ -609,6 +627,33 @@ footer a,footer .f-contact{font-size:12px !important}
   load(0);
   setInterval(function(){ if(!document.hidden) load(0); },300000);
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) load(0); });
+})();
+</script>
+<script>
+/* Insights: start from a random set, then swap one card every 4s (paused on hover or when hidden). */
+(function(){
+  var S=[{"n": "71.7", "u": "%", "l": "of CISA ICS advisories include a fix for every affected product", "href": "research/cisa-ics-fix-availability/", "r": "CISA ICS Fix Availability"}, {"n": "14.2", "u": "%", "l": "of CISA ICS advisories offer no vendor fix at all", "href": "research/cisa-ics-fix-availability/", "r": "CISA ICS Fix Availability"}, {"n": "25.1", "u": "%", "l": "of advisories from the smallest vendors include no vendor fix", "href": "research/cisa-ics-fix-availability/", "r": "CISA ICS Fix Availability"}, {"n": "29", "u": "%", "l": "of all CISA ICS advisories involve Siemens products", "href": "research/cisa-ics-fix-availability/", "r": "CISA ICS Fix Availability"}, {"n": "42", "u": "%", "l": "of enterprises ran open-weight AI models in production by September 2026", "href": "research/open-weight-ai/", "r": "Open-Weight AI"}, {"n": "5", "u": "%", "l": "of OT security teams report agentic AI in production", "href": "research/open-weight-ai/", "r": "Open-Weight AI"}, {"n": "45", "u": "%", "l": "of popular Hugging Face models still use pickle, a format that can run code", "href": "research/open-weight-ai/", "r": "Open-Weight AI"}, {"n": "7.9", "u": "%", "l": "of OT security teams have deployed AI across multiple functions", "href": "research/open-weight-ai/", "r": "Open-Weight AI"}, {"n": "$7.75", "u": "B", "l": "ServiceNow’s acquisition of Armis, the largest OT security deal of 2026", "href": "research/ot-security-capital-ma-2026/", "r": "OT Security Capital & M&A"}, {"n": "4", "u": "", "l": "OT security deals valued at $1 billion or more in 2026", "href": "research/ot-security-capital-ma-2026/", "r": "OT Security Capital & M&A"}, {"n": "$150", "u": "M", "l": "Claroty’s Series F, the largest funding round of 2026", "href": "research/ot-security-capital-ma-2026/", "r": "OT Security Capital & M&A"}, {"n": "15", "u": "%", "l": "of industrial organizations could run manually for more than two days", "href": "research/ot-security-capital-ma-2026/", "r": "OT Security Capital & M&A"}, {"n": "4", "u": "%", "l": "of OT security job postings are entry level", "href": "research/ot-security-skills-2026/", "r": "OT Security Job Market"}, {"n": "$157", "u": "K", "l": "median advertised salary for OT security roles", "href": "research/ot-security-skills-2026/", "r": "OT Security Job Market"}, {"n": "37", "u": "%", "l": "of OT security job postings don’t mention OT or ICS in the title", "href": "research/ot-security-skills-2026/", "r": "OT Security Job Market"}, {"n": "$30", "u": "K", "l": "median pay jump from senior to lead, principal and architect roles", "href": "research/ot-security-skills-2026/", "r": "OT Security Job Market"}];
+  var list=document.getElementById('inList'); if(!list) return;
+  var cards=[].slice.call(list.querySelectorAll('.in-c'));
+  var order=S.map(function(_,i){return i}).sort(function(){return Math.random()-.5});
+  var shown=[], next=0;
+  function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+  function fill(c,i){var d=S[i];c.href=d.href;c.innerHTML='<span class="in-n">'+esc(d.n)+'<small>'+esc(d.u)+'</small></span><span class="in-l">'+esc(d.l)+'</span><span class="in-r">'+esc(d.r)+' →</span>'}
+  function pick(){ // next stat not on screen, avoiding two from the same report where possible
+    for(var k=0;k<S.length;k++){var i=order[next++%S.length];if(shown.indexOf(i)<0&&!shown.some(function(j){return j>=0&&S[j].href===S[i].href}))return i}
+    for(k=0;k<S.length;k++){i=order[next++%S.length];if(shown.indexOf(i)<0)return i}
+  }
+  cards.forEach(function(c,ci){shown[ci]=-1}); cards.forEach(function(c,ci){var i=pick();shown[ci]=i;fill(c,i)});
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var slot=0, paused=false;
+  list.addEventListener('mouseenter',function(){paused=true}); list.addEventListener('mouseleave',function(){paused=false});
+  setInterval(function(){
+    if(paused||document.hidden) return;
+    var vis=cards.filter(function(c){return c.offsetParent!==null}); if(!vis.length) return;
+    var c=vis[slot%vis.length], ci=cards.indexOf(c); slot++;
+    shown[ci]=-1; var i=pick();
+    c.classList.add('fade'); setTimeout(function(){shown[ci]=i;fill(c,i);c.classList.remove('fade')},450);
+  },4000);
 })();
 </script>
 </body>
