@@ -1,0 +1,13 @@
+{
+  "2026-12-07": {
+    "top": [
+      "https://www.newsworks.co.kr/en/articleView.html?idxno=906255",
+      "https://wisevoter.com/world/2026/12/09/hackers-compromise-industrial-devices-dragos-research",
+      "https://www.escudodigital.com/en/cybersecurity/uk-to-ban-public-sector-and-critical-infrastructure-from-paying-ransomware-demands.html"
+    ],
+    "exclude": [
+      "https://www.thecooldown.com/green-business/lg-energy-solution-cyberattack-production-halt/",
+      "https://www.asiae.co.kr/en/article/enterprise-CEO/2026120710471246816"
+    ]
+  }
+}

@@ -13,6 +13,7 @@ copy options only, without commentary.
 |---|---|
 | `index.html` | Home |
 | `feed/index.html` | OT security news (nav label: "Live Feed") |
+| `weekly/index.html` | OT Security Weekly Recap, newest week (nav label: "Weekly Recap"); past weeks in `weekly/YYYY-MM-DD/` |
 | `research/index.html` | Research index (H1: "OT Security Reports") |
 | `research/open-weight-ai/index.html` | Report: Open-Weight AI Models in Critical Infrastructure |
 | `research/ot-security-skills-2026/index.html` | Report: OT Security Job Market Analysis Q4 2026 (charts built in HTML/CSS) |
@@ -70,11 +71,12 @@ The look is minimal, single-column, editorial. Follow these unless asked otherwi
   never dark text on a dark background. Watch the global `button:hover` rule.
 - **Spacing:** sections are ~64px apart; related items inside a block use even
   gaps (e.g. heading → field → note at 16px). Left edges align exactly.
-- **Nav (top bar, every page):** "Port 502 Research" left; right: Live Feed,
+- **Nav (top bar, every page):** "Port 502 Research" left; right: Live Feed, Weekly Recap,
   Research, and a black **Subscribe** button that opens a centered modal.
-  The current page link gets `aria-current="page"`. Under 440px the text links
+  The current page link gets `aria-current="page"`. Under 640px the text links
   hide and a square menu button (`#menuBtn`) opens an accordion (`#mnav`) with
-  Home, Live Feed, Research. Update the menu on every page when adding pages.
+  Home, Live Feed, Weekly Recap, Research. Update the menu on every page (and
+  `weekly/_template.html`) when adding pages.
 - **Footer:** "© 2026 Port 502" left; Research, News, LinkedIn, Contact right
   (Contact is a `<button>` styled exactly like the footer links). Contact opens a modal form (`#contactModal`).
 - Keep things simple: Kamden prefers fewer elements, plain copy, no busy meta lines.
@@ -129,6 +131,24 @@ Patent Filings / Job Boards, Public Filings, RFI, Government Contract → "About
 - "Take it with you" uses the RSS feed `https://otnewswire.com/feed.xml`.
 - "How it works" modal: Aggregate Agent, Correlation Agent, Publishing Agent.
   Do not mention "502 Engine" on this page.
+
+## Weekly Recap (`weekly/`)
+
+- Built by `scripts/build_recap.py` from the OT Wire feed. Weeks run Monday–Sunday; the
+  GitHub Action `.github/workflows/weekly-recap.yml` builds last week every Monday at 11:17 UTC
+  (6:17 am ET) and commits it. Run it by hand from the Actions tab ("Run workflow", optional week).
+- Output: `weekly/<monday>/index.html` (permanent) and `weekly/index.html` (newest week), both
+  rendered from `weekly/_template.html` (`{{R}}` = relative root). Adds the week to `sitemap.xml`.
+  Edit the template, not the generated pages.
+- Page: H1 "OT Security Weekly Recap", dek "Making sense of the week's most important OT security
+  developments.", date range + stories tracked → "Top three this week" (numbered 01–03) → one H2 per
+  category (Incidents, Research, Policy, Technology, Advisory), max 5 stories each, no counts, with
+  "See all in the Live Feed →" when trimmed → "From Port 502" (newest report on the research index)
+  → subscribe. Right rail: "This week in numbers" (bars by category, Incidents red) then "Past recaps".
+- Ranking: impact words, primary sources and named sectors score higher; near-duplicate titles
+  of the same event are skipped. Overrides in `weekly/picks.json` keyed by the Monday date:
+  `top` (three urls, in order) and `exclude` (urls to drop, e.g. other coverage of a top story).
+  To change a week: edit picks.json, then run the workflow for that week.
 
 ## Research
 
