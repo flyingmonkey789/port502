@@ -208,7 +208,7 @@ def build(feed: list[dict], mon: dt.date) -> None:
 
 {cats}{research_html}  </div>
   <aside class="wk-rail">
-    <div class="wk-box"><h2 class="wk-bh">This week in numbers</h2><ul class="wk-bars">{bars}</ul><p class="wk-note">Stories tracked by the Live Feed, by category.</p></div>
+    <div class="wk-box"><h2 class="wk-bh">This week in numbers</h2><ul class="wk-bars">{bars}</ul><p class="wk-note">Source: Port 502 Live Feed</p></div>
 {past_html}  </aside>
   </div>
 '''
@@ -274,7 +274,7 @@ def update_home(label: str, total: int, counts: Counter, brief: list[str]) -> No
   <section class="os hr" id="recap" aria-labelledby="hrH">
     <div class="hr-head"><h2 class="os-h" id="hrH">Weekly Intelligence</h2><a class="hn-all" href="weekly/">Read the full recap →</a></div>
     <p class="hr-sub"><b>{label}</b>{total} stories tracked</p>
-    <div class="hrE"><div class="hr-box"><h3 class="hr-bh">This week in numbers</h3><ul class="hr-bars">{bars}</ul><p class="hr-note">Stories tracked by the Live Feed, by category.</p></div><div class="hr-box"><h3 class="hr-bh">The week in brief</h3><ol class="hr-br">{items}</ol></div></div>
+    <div class="hrE"><div class="hr-box"><h3 class="hr-bh">This week in numbers</h3><ul class="hr-bars">{bars}</ul><p class="hr-note">Source: Port 502 Live Feed</p></div><div class="hr-box"><h3 class="hr-bh">The week in brief</h3><ol class="hr-br">{items}</ol></div></div>
   </section>
   <!--/intel-->'''
     home = ROOT / "index.html"
