@@ -63,6 +63,9 @@ The look is minimal, single-column, editorial. Follow these unless asked otherwi
   H1s, card titles and section titles; `--sans` (Inter/system) for body;
   `--mono` only for small metadata (chapter numbers, counts, CVSS, sources).
   Weights 400–600 only.
+- **Stat suffixes:** every stat shows its suffix (K, M, B, %, decimals, fractions) at the same size as the
+  number, e.g. "$30K", "65%", "$7.75B". Never shrink or superscript the unit, on the site, covers,
+  share images or social graphics.
 - **H1:** `clamp(30px,5vw,40px)`, weight 500, line-height 1.12,
   letter-spacing −0.01em. All page H1s must match exactly.
 - **Section labels (h2):** small, gray, sentence case (e.g. "Research").
