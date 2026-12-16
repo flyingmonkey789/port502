@@ -95,13 +95,17 @@ Data tiles (`.oh-viz`), each linking to its report, figures from published repor
 white line chart "CISA ICS advisories with a fix for every product" (82% → 65%, 50% baseline),
 signal-red "4% of OT security job postings are entry level", sky "$150M largest disclosed
 funding round of 2026" (keep tile labels to two lines).
-H2s in order: Weekly Intelligence, Research, About, News, Start Reading.
+H2s in order: Weekly Intelligence, Research, Insights, About, News, Start Reading.
 "Weekly Intelligence" (`#recap`, between `<!--intel-->` markers, rewritten by `scripts/build_recap.py`
 each Friday): date range, "Read the full recap →", then two equal-height boxes:
 "This week in numbers" (bars by category) and "The week in brief" (three sentences numbered 01–03 in the
 display font, red; each exactly two lines on desktop; from `brief` in `weekly/picks.json`, falling back to
 the top three summaries). Then "Research" (featured card side by side, other reports 3 across with a
-two-line gray preview under each title) → sources section (`#engine`, no heading yet): 4 rows of 4
+two-line gray preview under each title) → "Insights" (`#insights`, "All research →"): stat reel of 3
+bordered cards (2 on phones; big navy number, two-line label, short report name), each linking to its report.
+16 stats (4 per report) live in the `var S=[...]` array in the page script; it starts from a random set
+(no two from the same report) and swaps one card every 4s, paused on hover and for reduced motion.
+Only use findings that are in a published report → sources section (`#engine`, no heading yet): 4 rows of 4
 data-source boxes spread full width with a line between each pair (stagger comes from label lengths),
 all 42px tall with navy pins on each side. White boxes have a line icon; gray boxes (`.eng-s`) glow light
 sky in turn on a 7s CSS loop (staggered `animation-delay`), Conference Talks glows red (`.hot`). No script.
