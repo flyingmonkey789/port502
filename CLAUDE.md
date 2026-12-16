@@ -186,7 +186,7 @@ return; stacks under 860px → "Start Reading" → footer.
 
 ## Copy and claims
 
-- Home About section: plain "About" heading + three gray paragraphs (`.os-p`, 760px, `text-wrap:pretty`), nothing else:
+- Home About section: plain "About" heading + three gray paragraphs (`.os-p`, 820px so the last paragraph is two lines, `text-wrap:pretty`), nothing else:
   "Port 502 Research is an independent research publication exploring the developments, threats,
   and trends shaping the operational technology security landscape." / "Powered by the Port 502
   Engine, an OT-specific context and retrieval engine, we draw on hundreds of sources across the web
