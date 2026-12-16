@@ -273,7 +273,7 @@ def update_home(label: str, total: int, counts: Counter, brief: list[str]) -> No
     block = f'''<!--intel-->
   <section class="os hr" id="recap" aria-labelledby="hrH">
     <div class="hr-head"><h2 class="os-h" id="hrH">Weekly Intelligence</h2><a class="hn-all" href="weekly/">Read the full recap →</a></div>
-    <p class="hr-sub"><b>{label}</b>{total} stories tracked</p>
+    <p class="hr-sub"><b>{label}</b></p>
     <div class="hrE"><div class="hr-box"><h3 class="hr-bh">This week in numbers</h3><ul class="hr-bars">{bars}</ul><p class="hr-note">Source: Port 502 Live Feed</p></div><div class="hr-box"><h3 class="hr-bh">The week in brief</h3><ol class="hr-br">{items}</ol></div></div>
   </section>
   <!--/intel-->'''

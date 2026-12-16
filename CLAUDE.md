@@ -97,7 +97,7 @@ signal-red "4% of OT security job postings are entry level", sky "$150M largest 
 funding round of 2026" (keep tile labels to two lines).
 H2s in order: Weekly Intelligence, Research, About, News, Start Reading.
 "Weekly Intelligence" (`#recap`, between `<!--intel-->` markers, rewritten by `scripts/build_recap.py`
-each Friday): date range + stories tracked, "Read the full recap →", then two equal-height boxes:
+each Friday): date range, "Read the full recap →", then two equal-height boxes:
 "This week in numbers" (bars by category) and "The week in brief" (three sentences numbered 01–03 in the
 display font, red; each exactly two lines on desktop; from `brief` in `weekly/picks.json`, falling back to
 the top three summaries). Then "Research" (featured card side by side, other reports 3 across with a
