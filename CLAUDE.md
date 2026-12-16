@@ -65,7 +65,7 @@ The look is minimal, single-column, editorial. Follow these unless asked otherwi
   Weights 400–600 only.
 - **H1:** `clamp(30px,5vw,40px)`, weight 500, line-height 1.12,
   letter-spacing −0.01em. All page H1s must match exactly.
-- **Section labels (h2):** small, gray, sentence case (e.g. "Latest research").
+- **Section labels (h2):** small, gray, sentence case (e.g. "Research").
 - **Buttons:** primary = black fill, white text; secondary = light gray fill or
   1px outline. On hover a white/outline button turns **black with white text**;
   never dark text on a dark background. Watch the global `button:hover` rule.
