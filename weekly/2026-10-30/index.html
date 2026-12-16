@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/icons/favicon-16.png">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0B1F3A">
+<title>OT Security Weekly Recap: October 30 – November 5, 2026 | Port 502</title>
+<meta name="description" content="The most important OT security developments of October 30 – November 5, 2026: the top three stories and the top five in incidents, research, policy, technology and advisories.">
+<link rel="canonical" href="https://port502.com/weekly/2026-10-30/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Port 502">
+<meta property="og:title" content="OT Security Weekly Recap: October 30 – November 5, 2026 | Port 502">
+<meta property="og:description" content="The most important OT security developments of October 30 – November 5, 2026: the top three stories and the top five in incidents, research, policy, technology and advisories.">
+<meta property="og:image" content="https://port502.com/assets/og/og-site-v2.jpg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Port 502: open research on the security of operational technology">
+<meta property="og:url" content="https://port502.com/weekly/2026-10-30/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://port502.com/assets/og/og-site-v2.jpg">
+<meta name="twitter:title" content="OT Security Weekly Recap: October 30 – November 5, 2026 | Port 502">
+<meta name="twitter:description" content="The most important OT security developments of October 30 – November 5, 2026: the top three stories and the top five in incidents, research, policy, technology and advisories.">
+<style>
+:root{--text:#000;--ink:#262626;--muted:#525252;--subtle:#737373;--line:#E5E5E5;--fill:#F2F2F2;--surface:#FAFAFA;--r-md:12px;--r-full:999px;
+  --display:"SF Pro Rounded",ui-rounded,system-ui,-apple-system,sans-serif;
+  --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#FFFFFF;color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:72px 24px 64px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.top-links{display:flex;gap:4px}
+.top-links a{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:var(--r-full);font-size:14px;font-weight:500;color:var(--muted);text-decoration:none}
+.top-links a:hover{background:var(--fill);color:var(--text)}
+.brand,.top-links a{white-space:nowrap}
+.top-links a.cta{margin-left:6px;background:#000;color:#FFFFFF}
+.top-links a.cta:hover{background:var(--ink);color:#FFFFFF}
+html{scroll-behavior:smooth}
+section{scroll-margin-top:24px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-size:18px;font-weight:500;text-decoration:none}
+.badge{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--muted);border:1px solid var(--line);border-radius:var(--r-full);padding:1px 8px}
+h1{margin:56px 0 0;font-family:var(--display);font-size:clamp(30px,5vw,40px);line-height:1.12;font-weight:500;letter-spacing:-.01em}
+.dek{margin:18px 0 0;font-size:18px;line-height:1.6;color:var(--muted)}
+.dek a{text-underline-offset:3px;text-decoration-color:#D4D4D4}
+.dek a:hover{text-decoration-color:currentColor}
+.byline{margin:14px 0 0;font-size:15px;color:var(--subtle)}
+.byline a{color:var(--ink);text-underline-offset:3px;text-decoration-color:#D4D4D4}
+.byline a:hover{text-decoration-color:currentColor}
+.hero-btns{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
+.hb{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;border-radius:var(--r-full);font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap}
+.hb-1{background:#000;color:#FFFFFF}
+.hb-1:hover{background:var(--ink)}
+.hb-2{background:var(--fill);color:var(--text)}
+.hb-2:hover{background:#E5E5E5}
+section{margin-top:64px}
+h2{margin:0 0 16px;font-size:14px;font-weight:500;color:var(--subtle)}
+.feat{display:block;text-decoration:none;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.feat:hover{border-color:#D4D4D4}
+.feat-img{display:block;aspect-ratio:16/9;background:#7BA7D4 center 60%/cover no-repeat;background-image:url("../../assets/open-weight-ai-cover.jpg");border-bottom:1px solid var(--line)}
+.feat-body{display:block;padding:20px 22px 22px}
+.meta{font-size:13px;color:var(--subtle)}
+.feat-t{display:block;margin-top:6px;font-family:var(--display);font-size:22px;line-height:1.25;font-weight:500}
+.feat-d{display:block;margin-top:8px;color:var(--muted);font-size:15px}
+.feat-cta{display:inline-block;margin-top:14px;font-size:15px;font-weight:500}
+.feat:hover .feat-cta{text-decoration:underline;text-underline-offset:3px}
+.rcs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rc{display:flex;flex-direction:column}
+.rc-art{position:relative;display:block;aspect-ratio:4/5;border-radius:var(--r-md);overflow:hidden;isolation:isolate}
+.rc-art::before{content:"";position:absolute;inset:-25%;z-index:0;filter:blur(30px);transform:rotate(-8deg)}
+.rc-art::after{content:"";position:absolute;inset:0;z-index:1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:160px 160px;opacity:.18;mix-blend-mode:overlay}
+.rc-tag,.rc-st{position:absolute;z-index:2;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:var(--r-full);font-size:12px;font-weight:500}
+.rc-tag{left:12px;top:12px;background:rgba(255,255,255,.9);color:var(--ink)}
+.rc-st{left:12px;bottom:12px;background:rgba(0,0,0,.72);color:#FFFFFF}
+.rc-t{margin-top:12px;font-size:15px;font-weight:500;line-height:1.4;color:var(--ink)}
+.g-dusk{background:#B9C3EE}
+.g-dusk::before{background:radial-gradient(50% 50% at 80% 25%, #F6F1FB 0%, rgba(246,241,251,0) 70%), radial-gradient(60% 60% at 20% 80%, #8FB9EE 0%, rgba(143,185,238,0) 70%), conic-gradient(from 120deg at 50% 50%, #CFC6F3, #9FC4F2, #B5E3D8, #CFC6F3)}
+.g-lav{background:#C7D2F6}
+.g-lav::before{background:radial-gradient(60% 55% at 18% 18%, #EEE6FA 0%, rgba(238,230,250,0) 70%), radial-gradient(70% 60% at 85% 75%, #9CCBF5 0%, rgba(156,203,245,0) 70%), linear-gradient(135deg, #DCD6F7 0%, #BBC8F5 50%, #A6CDF4 100%)}
+.g-green{background:#7FB8C8}
+.g-green::before{background:conic-gradient(from 210deg at 55% 45%, #8FCB6A 0deg, #A7D07A 60deg, #7EC4B4 130deg, #5FA8D8 200deg, #3E73D8 260deg, #6C9FE6 320deg, #8FCB6A 360deg)}
+.g-cyan{background:#4F8FD0}
+.g-cyan::before{background:radial-gradient(28% 70% at 80% 55%, #F4FBFB 0%, rgba(244,251,251,0) 70%), radial-gradient(35% 45% at 10% 45%, #9CEBEB 0%, rgba(156,235,235,0) 70%), linear-gradient(120deg, #6FD3E3 0%, #4E8FD3 45%, #3D6DBF 65%, #7FD6E6 100%)}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.list .t{color:var(--ink)}
+.list .s{flex:none;font-size:13px;color:var(--subtle)}
+.tools{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.tools a{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:15px}
+.tools a span:last-child{color:var(--subtle)}
+.tools a:hover span:first-child{text-decoration:underline;text-underline-offset:3px}
+form{display:flex;gap:8px}
+input[type=email]{flex:1;min-width:0;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;background:#FFFFFF}
+input[type=email]:focus{outline:2px solid #4E8FD3;outline-offset:1px;border-color:transparent}
+button{height:44px;padding:0 20px;border:0;border-radius:10px;background:#000;color:#FFFFFF;font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+button:hover{background:var(--ink)}
+.sec-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.sec-head h2{margin:0}
+.ghost{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-full);background:#FFFFFF;color:var(--ink);font-size:13px;font-weight:500}
+.ghost:hover{background:var(--surface);border-color:#D4D4D4}
+.news{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.nw{display:block;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.nw-meta{display:block;font-size:13px;color:var(--subtle)}
+.cat,.cvss{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:var(--r-full);font-size:12px;font-weight:500}
+.cvss{background:#000;color:#FFFFFF}
+.nw-t{display:block;margin-top:4px;font-size:16px;font-weight:500;line-height:1.45;color:var(--text)}
+.nw:hover .nw-t{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.more{display:inline-block;margin-top:16px;font-size:15px;font-weight:500;text-decoration:none}
+.more:hover{text-decoration:underline;text-underline-offset:3px}
+dialog{width:min(520px,calc(100% - 32px));padding:28px;border:1px solid var(--line);border-radius:var(--r-md);color:var(--text)}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+dialog{margin:auto}
+dialog .sub-f{margin-top:20px}
+.dl-head h3{margin:0;font-family:var(--display);font-size:22px;line-height:1.25;font-weight:500}
+.x{border-radius:var(--r-full)}
+.dl-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dl-head h3{margin:0;font-family:var(--display);font-size:22px;line-height:1.25;font-weight:500}
+.x{width:36px;height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center;background:var(--fill);color:var(--ink)}
+.x:hover{background:#E5E5E5}
+.dl-sub{margin:6px 0 0;color:var(--subtle);font-size:15px}
+.opt{margin-top:20px;padding:18px;border:1px solid var(--line);border-radius:var(--r-md)}
+.opt h4{margin:0;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500}
+.opt p{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.feed{margin-top:12px;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:var(--r-full);background:var(--surface)}
+.feed code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--mono);font-size:12px;color:var(--ink)}
+.feed button{height:30px;padding:0 14px;font-size:13px}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.path{display:flex;flex-direction:column;padding:22px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);text-decoration:none}
+.path:hover{border-color:#D4D4D4;background:#FFFFFF}
+.path-t{font-family:var(--display);font-size:20px;font-weight:500;line-height:1.25}
+.path-d{margin-top:8px;font-size:15px;line-height:1.55;color:var(--muted)}
+.path-go{margin-top:auto;padding-top:18px;font-size:14px;font-weight:500;color:var(--text)}
+.path:hover .path-go{text-decoration:underline;text-underline-offset:3px}
+.sub-t{margin:0;font-family:var(--display);font-size:20px;line-height:1.25;font-weight:500;color:var(--text)}
+.sub-n{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--subtle)}
+.sub-f{margin-top:16px;display:flex;align-items:center;gap:8px}
+.sub-f input[type=email]{flex:1;min-width:0;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:#FFFFFF;font-size:15px}
+.sub-f input[type=email]:focus{outline:none;border-color:#A3A3A3}
+.sub-f button{flex:none;height:44px;padding:0 20px;border-radius:10px}
+.note{color:#A3A3A3;margin:16px 0 0;line-height:1.2}
+.note{margin:10px 0 0;font-size:13px;color:var(--subtle)}
+.about p{margin:0 0 14px;color:var(--muted);font-size:15px}
+.about p:last-child{margin-bottom:0}
+footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--subtle)}
+footer a{text-decoration:none}
+.f-links{display:flex;gap:20px}
+footer > span{white-space:nowrap}
+footer a:hover{text-decoration:underline}
+@media (max-width:520px){
+  .paths{grid-template-columns:1fr}
+  .rcs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}
+  .rcs::-webkit-scrollbar{display:none}
+  .rc{scroll-snap-align:start}
+}
+@media (max-width:370px){
+  .rp{grid-template-columns:80px minmax(0,1fr)}
+  .rp-t{font-size:15px}
+}
+@media (max-width:440px){
+  footer{flex-direction:column;gap:10px}
+  .hb{flex:1 1 0;padding:0 12px}
+  .top-links a:not(.cta){display:none}
+}
+@media (max-width:520px){
+  .top-links a{padding:0 10px}
+  .top-links a.cta{margin-left:2px}
+  .wrap{padding:48px 20px 48px}
+  h1{margin-top:40px}
+  .dek{font-size:17px}
+  section{margin-top:52px}
+  form{flex-direction:column}
+  button{width:100%}
+  .sub-f{flex-direction:row}
+  .sub-f button{width:auto;padding:0 14px}
+  .sub-f input[type=email]{padding:0 12px;font-size:14px}
+  .list li{flex-direction:column;gap:2px}
+  .feed button{width:auto}
+  .x{width:36px}
+}
+
+/* research page */
+.top-links a[aria-current="page"]{color:var(--text)}
+.fl{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px}
+.fl-c{height:36px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r-full);background:#FFFFFF;color:var(--muted);font-size:14px;font-weight:500}
+.fl-c:hover{border-color:#D4D4D4;color:var(--text)}
+.fl-c[aria-pressed="true"]{background:#000;border-color:#000;color:#FFFFFF}
+.rps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
+.rp{display:flex;flex-direction:column}
+.rp[hidden]{display:none}
+.rp-art{position:relative;display:block;aspect-ratio:4/3;border-radius:var(--r-md);overflow:hidden;isolation:isolate}
+.rp-art::before{content:"";position:absolute;inset:-25%;z-index:0;filter:blur(30px);transform:rotate(-8deg)}
+.rp-art::after{content:"";position:absolute;inset:0;z-index:1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:160px 160px;opacity:.18;mix-blend-mode:overlay}
+.rp-tag{position:absolute;left:12px;top:12px;z-index:2;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:var(--r-full);background:rgba(255,255,255,.9);color:var(--ink);font-size:12px;font-weight:500}
+.rp-body{display:flex;flex-direction:column}
+.rp .meta{margin-top:14px}
+.rp-t{margin-top:6px;font-family:var(--display);font-size:18px;line-height:1.3;font-weight:500}
+.rp-d{margin-top:6px;font-size:14px;line-height:1.55;color:var(--muted)}
+.empty{margin:0;font-size:15px;color:var(--subtle)}
+.grp[hidden]{display:none}
+.g-lav{background:#C7D2F6}
+.g-lav::before{background:radial-gradient(60% 55% at 18% 18%, #EEE6FA 0%, rgba(238,230,250,0) 70%), radial-gradient(70% 60% at 85% 75%, #9CCBF5 0%, rgba(156,203,245,0) 70%), linear-gradient(135deg, #DCD6F7 0%, #BBC8F5 50%, #A6CDF4 100%)}
+.g-green{background:#7FB8C8}
+.g-green::before{background:conic-gradient(from 210deg at 55% 45%, #8FCB6A 0deg, #A7D07A 60deg, #7EC4B4 130deg, #5FA8D8 200deg, #3E73D8 260deg, #6C9FE6 320deg, #8FCB6A 360deg)}
+.g-cyan{background:#4F8FD0}
+.g-cyan::before{background:radial-gradient(28% 70% at 80% 55%, #F4FBFB 0%, rgba(244,251,251,0) 70%), radial-gradient(35% 45% at 10% 45%, #9CEBEB 0%, rgba(156,235,235,0) 70%), linear-gradient(120deg, #6FD3E3 0%, #4E8FD3 45%, #3D6DBF 65%, #7FD6E6 100%)}
+.g-mint{background:#A9DDD0}
+.g-mint::before{background:radial-gradient(55% 60% at 80% 20%, #E9FBF3 0%, rgba(233,251,243,0) 70%), radial-gradient(60% 55% at 15% 85%, #7FC9C0 0%, rgba(127,201,192,0) 70%), linear-gradient(150deg, #CFEFE2 0%, #9ED8CC 55%, #7BB8E0 100%)}
+.g-cobalt{background:#3E5FB8}
+.g-cobalt::before{background:radial-gradient(40% 50% at 25% 30%, #8FB4F5 0%, rgba(143,180,245,0) 70%), radial-gradient(45% 55% at 80% 80%, #6FD0C8 0%, rgba(111,208,200,0) 70%), linear-gradient(140deg, #2F4FA6 0%, #4C72D6 55%, #5FB7D4 100%)}
+@media (max-width:520px){
+  .rps{grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+  .rp{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .rp-art{aspect-ratio:1/1;border-radius:10px}
+  .rp-tag{display:none}
+  .rp .meta{margin-top:0}
+  .rp-t{font-size:16px}
+  .rp-d{display:none}
+}
+
+/* square variant */
+*,*::before,*::after{border-radius:0 !important}
+
+@media (max-width:360px){
+  .brand{font-size:15px}
+  .top-links a.cta{padding:0 10px;margin-left:0}
+  .top-links{gap:5px}
+}
+/* mobile menu (collapses under 640px now that the nav has three links) */
+.menu-btn{display:none}
+.mnav{display:none}
+@media (max-width:640px){.top-links a:not(.cta){display:none}}
+@media (max-width:640px){
+  .top-links{gap:6px;align-items:center}
+  .menu-btn{display:inline-flex;align-items:center;justify-content:center;width:34px !important;height:34px;padding:0;border:1px solid var(--line);background:#FFFFFF;color:var(--text);cursor:pointer}
+  .menu-btn:hover{background:#FFFFFF;border-color:#A3A3A3}
+  .menu-btn[aria-expanded="true"]{background:#000;border-color:#000;color:#FFFFFF}
+  .menu-btn[aria-expanded="true"] .m-l2{opacity:0}
+  .menu-btn[aria-expanded="true"] .m-l1{transform:translateY(5px) rotate(45deg);transform-origin:12px 7px}
+  .menu-btn[aria-expanded="true"] .m-l3{transform:translateY(-5px) rotate(-45deg);transform-origin:12px 17px}
+  .menu-btn path{transition:transform .2s,opacity .2s}
+  .mnav{display:block;overflow:hidden;max-height:0;transition:max-height .25s ease}
+  .mnav.open{max-height:240px}
+  .mnav ul{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
+  .mnav a{display:flex;justify-content:space-between;align-items:center;height:48px;border-bottom:1px solid var(--line);font-size:16px;font-weight:500;color:var(--ink);text-decoration:none}
+  .mnav a::after{content:"→";color:var(--subtle)}
+  .mnav a[aria-current="page"]{color:var(--text)}
+  .mnav a[aria-current="page"]::after{content:"•"}
+}
+
+/* contact */
+.f-contact{height:auto !important;padding:0 !important;border:0 !important;background:none !important;color:inherit !important;font:inherit;font-size:13px;font-weight:400;line-height:inherit;cursor:pointer;width:auto !important}
+.f-contact:hover{background:none !important;color:inherit !important;text-decoration:underline}
+footer{align-items:center}
+.f-links{align-items:center}
+.cf{margin-top:20px;display:flex;flex-direction:column;gap:14px}
+.cf label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:var(--muted)}
+.cf input,.cf textarea{width:100%;padding:10px 12px;border:1px solid var(--line);background:#FFFFFF;font:inherit;font-size:16px;color:var(--text)}
+.cf input{height:44px}
+.cf textarea{resize:vertical;min-height:110px;line-height:1.5}
+.cf input:focus,.cf textarea:focus{outline:none;border-color:#A3A3A3}
+.cf button{align-self:flex-start;height:44px;padding:0 20px;border:0;background:#000;color:#FFFFFF;font-size:15px;font-weight:500;cursor:pointer;width:auto !important}
+.cf button:hover{background:var(--ink)}
+.cf-done{margin:0;font-size:15px;color:var(--ink)}
+@media (max-width:440px){ footer{align-items:flex-start} .cf button{width:100% !important;align-self:stretch} }
+
+.feat-img.cov-fix{background:radial-gradient(55% 60% at 80% 20%, #FBF3D5 0%, rgba(251,243,213,0) 70%), radial-gradient(60% 55% at 15% 85%, #7F9DBF 0%, rgba(127,157,191,0) 70%), linear-gradient(150deg, #F2E6BE 0%, #C3D2C0 55%, #7D98B8 100%) !important}
+.feat-img.cov-capital{background:radial-gradient(55% 60% at 80% 20%, #FFF1E6 0%, rgba(255,241,230,0) 70%), radial-gradient(60% 55% at 15% 85%, #9AA8E8 0%, rgba(154,168,232,0) 70%), linear-gradient(150deg, #F7DCCB 0%, #DDBBD6 55%, #8FA0DD 100%) !important}
+.feat-img.cov-skills{background:radial-gradient(55% 60% at 80% 20%, #E9FBF3 0%, rgba(233,251,243,0) 70%), radial-gradient(60% 55% at 15% 85%, #7FC9C0 0%, rgba(127,201,192,0) 70%), linear-gradient(150deg, #CFEFE2 0%, #9ED8CC 55%, #7BB8E0 100%) !important}
+.feat[hidden]{display:none}
+#published .feat + .feat{margin-top:28px}
+.sub-ok{margin:16px 0 0;font-size:15px;font-weight:600;color:var(--text)}
+/* report covers (palette: ink, white, signal red, sky) */
+.feat-img.cov-fix{background:#0B1F3A url("../../assets/covers/cisa-ics-fix-availability.jpg") center/cover no-repeat !important}
+.feat-img.cov-capital{background:#FFFFFF url("../../assets/covers/ot-security-capital-ma-2026.jpg") center/cover no-repeat !important}
+.feat-img.cov-skills{background:#D7263D url("../../assets/covers/ot-security-skills-2026.jpg") center/cover no-repeat !important}
+.feat-img.cov-ow{background:#9CC3E6 url("../../assets/covers/open-weight-ai.jpg") center/cover no-repeat !important}
+/* match homepage width */
+.wrap{max-width:720px}
+/* site width (Dec 2026): 1100px on every page */
+.wrap{max-width:1100px}
+.sub .sub-f{max-width:560px}
+.dek{max-width:720px}
+#published{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+#published h2,#published .empty{grid-column:1/-1}
+#published h2{margin-bottom:-12px}
+#published .feat + .feat{margin-top:0}
+#published .feat{display:flex;flex-direction:column}
+#published .feat[hidden]{display:none}
+.rps{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:960px){.rps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.rps{grid-template-columns:1fr}}
+@media (max-width:720px){#published{grid-template-columns:minmax(0,1fr)}}
+/* in-progress placeholders: brand palette, cover-style */
+.rp-art::before{display:none !important}
+.rp-art::after{background-image:radial-gradient(currentColor 1.2px,transparent 1.3px) !important;background-size:16px 16px !important;opacity:.28 !important;mix-blend-mode:normal !important;filter:none !important}
+.b-ink{background:#0B1F3A;color:#9CC3E6}
+.b-white{background:#FFFFFF;color:#9CC3E6;box-shadow:inset 0 0 0 1px var(--line)}
+.b-red{background:#D7263D;color:#FFFFFF}
+.b-sky{background:#9CC3E6;color:#0B1F3A}
+.b-white::after{opacity:.6 !important}
+.rp-tag{background:#FFFFFF !important;color:#0B1F3A !important;box-shadow:none}
+.b-white .rp-tag{background:#0B1F3A !important;color:#FFFFFF !important}
+/* Weekly recap */
+.wk-rs{display:block;margin-top:4px;font-size:15px;line-height:1.55;color:var(--muted)}
+.wk-top{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.wk-top li{border-bottom:1px solid var(--line)}
+.wk-top a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:20px 0;color:inherit;text-decoration:none}
+.wk-n{font-family:var(--mono);font-size:14px;font-weight:500;color:#D7263D;padding-top:4px}
+.wk-top .wk-rt{font-family:var(--display);font-size:20px;font-weight:500;line-height:1.3}
+.wk-top a:hover .wk-rt{text-decoration:underline;text-underline-offset:3px}
+.wk-more{display:inline-block;margin-top:14px;font-size:15px;font-weight:500;color:var(--text);text-decoration:none}
+.wk-more:hover{text-decoration:underline;text-underline-offset:3px}
+.wk-cnt{font-weight:400;color:var(--subtle);margin-left:6px}
+.wk-cs{margin-top:0 !important}
+.wk-cs+.wk-cs{margin-top:32px !important}
+.wk-ch{margin:0 0 4px;font-family:var(--display);font-size:17px;font-weight:600;color:var(--text)}
+.wk-ch span{font-weight:400;color:var(--subtle);margin-left:6px}
+.wk-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:64px;align-items:start}
+.wk-main{min-width:0}
+.crumbs{margin:56px 0 0;font-size:14px;color:var(--subtle)}.crumbs a{color:var(--subtle);text-decoration:none}.crumbs a:hover{color:var(--text)}
+.wk-main h1{margin-top:14px}
+.wk-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 0;font-size:14px;color:var(--subtle)}.wk-meta b{color:var(--text);font-weight:600}
+.wk-sec{margin-top:56px}
+.wk-h{margin:0 0 18px !important;font-family:var(--display);font-size:22px !important;font-weight:500;color:var(--text) !important;text-transform:none;letter-spacing:0}
+.wk-b{padding:18px 0;border-top:1px solid var(--line)}.wk-b:last-child{border-bottom:1px solid var(--line)}
+.wk-b h3{margin:0 0 6px;font-family:var(--display);font-size:17px;font-weight:600;color:var(--text)}
+.wk-b p{margin:0;font-size:16px;line-height:1.6;color:var(--ink)}
+.wk-b a{color:var(--text);text-decoration:underline;text-decoration-color:#BDBDBD;text-underline-offset:3px}.wk-b a:hover{text-decoration-color:var(--text)}
+.wk-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.wk-list li{border-bottom:1px solid var(--line)}
+.wk-list a{display:block;padding:14px 0;color:inherit;text-decoration:none}
+.wk-rt{display:block;font-size:16px;font-weight:500;line-height:1.4;color:var(--text)}
+.wk-list a:hover .wk-rt{text-decoration:underline;text-underline-offset:3px}
+.wk-rm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:6px;font-size:13px;color:var(--subtle)}
+.wk-rm time{font-weight:600;color:var(--text)}
+.wk-tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;background:var(--fill);color:var(--muted);font-size:12.5px;font-weight:500}
+.wk-top .wk-rt{font-size:18px}
+.wk-cat{border-top:1px solid var(--line)}.wk-cat:last-of-type{border-bottom:1px solid var(--line)}
+.wk-cat summary{display:flex;justify-content:space-between;align-items:center;padding:14px 0;cursor:pointer;list-style:none;font-size:16px;font-weight:600;color:var(--text)}
+.wk-cat summary::-webkit-details-marker{display:none}
+.wk-cat summary span{font-weight:400;color:var(--subtle)}
+.wk-cat summary::after{content:"+";margin-left:12px;color:var(--subtle)}.wk-cat[open] summary::after{content:"–"}
+.wk-cat .wk-list{border-top:0;padding-left:0}
+.wk-cat .wk-list li:last-child{border-bottom:0}
+.wk-r{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:center;color:inherit;text-decoration:none}
+.wk-rc{display:block;aspect-ratio:16/9;background-size:cover;background-position:center;border:1px solid var(--line)}
+.wk-rk{display:block;font-size:13px;color:var(--subtle)}.wk-rtt{display:block;margin-top:4px;font-family:var(--display);font-size:19px;font-weight:500;color:var(--text)}
+.wk-r:hover .wk-rtt{text-decoration:underline;text-underline-offset:3px}
+.wk-rd{display:block;margin-top:4px;font-size:15px;line-height:1.5;color:var(--muted)}
+.wk-rail{position:sticky;top:24px;margin-top:56px;display:flex;flex-direction:column;gap:20px}
+.wk-box{border:1px solid var(--line);padding:20px 22px}
+.wk-bh{margin:0 0 14px !important;font-family:var(--display);font-size:16px !important;font-weight:500;color:var(--text) !important;text-transform:none;letter-spacing:0}
+.wk-bars{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.wk-bars li{display:grid;grid-template-columns:82px minmax(0,1fr) 24px;gap:10px;align-items:center;font-size:13px}
+.wk-bl{color:var(--muted)}.wk-bars b{text-align:right;font-weight:600}
+.wk-bt{height:8px;background:#E6EFF8}.wk-bt i{display:block;height:100%;background:#0B1F3A}
+.wk-bars li:first-child .wk-bt i{background:#D7263D}
+.wk-note{margin:12px 0 0;font-size:12.5px;color:var(--subtle)}
+.wk-ev,.wk-past{list-style:none;margin:0;padding:0}
+.wk-ev li{display:flex;flex-direction:column;padding:10px 0;border-top:1px solid var(--line);font-size:14px}.wk-ev li:first-child{border-top:0;padding-top:0}
+.wk-ev b{font-weight:600;color:var(--text);font-feature-settings:"calt" 0}.wk-ev span{color:var(--subtle);font-size:13px;margin-top:2px}
+.wk-past li{padding:8px 0;border-top:1px solid var(--line)}.wk-past li:first-child{border-top:0;padding-top:0}
+.wk-past a{font-size:14px;color:var(--text);text-decoration:none}.wk-past a:hover{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:960px){.wk-grid{grid-template-columns:minmax(0,1fr);gap:0}.wk-rail{position:static;margin-top:48px}}
+@media (max-width:520px){.crumbs{margin-top:40px}.wk-r{grid-template-columns:1fr}.wk-sec{margin-top:44px}}
+*,*::before,*::after{border-radius:0 !important}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"OT Security Research & Reports","url":"https://port502.com/weekly/","isPartOf":{"@id":"https://port502.com/#website"},"publisher":{"@type":"Organization","@id":"https://port502.com/#org","name":"Port 502","url":"https://port502.com/","logo":{"@type":"ImageObject","url":"https://port502.com/assets/logo-502.png","width":800,"height":800},"sameAs":["https://www.linkedin.com/company/port-502"]}}</script>
+</head>
+<body>
+<main class="wrap">
+  <nav class="top">
+    <a class="brand" href="../../">Port 502 Research</a>
+    <div class="top-links"><a href="../../weekly/" aria-current="page">Recap</a><a href="../../feed/">Live Feed</a><a href="../../research/">Research</a><a class="cta" href="#subscribe" id="openSub" aria-haspopup="dialog">Subscribe</a><button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="m-l1" d="M4 7h16"/><path class="m-l2" d="M4 12h16"/><path class="m-l3" d="M4 17h16"/></svg></button></div>
+  </nav>
+  <div class="mnav" id="mnav" aria-hidden="true"><ul>
+    <li><a href="../../">Home</a></li>
+    <li><a href="../../weekly/" aria-current="page">Recap</a></li>
+    <li><a href="../../feed/">Live Feed</a></li>
+    <li><a href="../../research/">Research</a></li>
+  </ul></div>
+
+  <div class="wk-grid">
+  <div class="wk-main">
+    <p class="crumbs"><a href="../../">Home</a> / <a href="../../weekly/">Recap</a></p>
+    <h1>OT Security Weekly Recap</h1>
+    <p class="dek">Making sense of the week's most important OT security developments.</p>
+    <p class="wk-meta"><b>October 30 – November 5, 2026</b><span>23 stories tracked</span></p>
+
+    <section class="wk-sec">
+      <h2 class="wk-h">Top three this week</h2>
+      <ol class="wk-top"><li><a href="https://securityaffairs.com/202248/security/hackers-send-fake-nuclear-threat-alerts-to-ukrainian-and-russian-citizens.html" target="_blank" rel="noopener"><span class="wk-n">01</span><span class="wk-tb"><span class="wk-rt">Hackers Send Fake Nuclear Threat Alerts to Ukrainian and Russian Citizens</span><span class="wk-rs">Hackers reportedly compromised Ukrainian and Russian emergency alert apps to push fake air raid and nuclear warnings to citizens, a public safety disruption affecting government warning systems.</span><span class="wk-rm"><time>Nov 2</time><span>Security Affairs</span><span class="wk-tag">Incidents</span><span class="wk-tag">Government</span></span></span></a></li><li><a href="https://www.greenbuildingafrica.co.za/chilean-cyberattack-keeps-103-mw-solar-plant-and-battery-system-offline-raising-alarm-for-south-african-operators/" target="_blank" rel="noopener"><span class="wk-n">02</span><span class="wk-tb"><span class="wk-rt">Chilean cyberattack keeps 103 MW solar plant and battery system offline, raising alarm for South African operators</span><span class="wk-rs">A cyberattack in Chile has kept a 103 MW solar plant and battery storage system offline, prompting warnings for South African renewable energy operators.</span><span class="wk-rm"><time>Oct 30</time><span>Green Building Africa</span><span class="wk-tag">Incidents</span><span class="wk-tag">Electric</span></span></span></a></li><li><a href="https://www.rapid7.com/blog/post/etr-additional-ivanti-connect-secure-zero-days-exploited-in-the-wild-cve-2026-111357-cve-2026-118527" target="_blank" rel="noopener"><span class="wk-n">03</span><span class="wk-tb"><span class="wk-rt">Additional Ivanti Connect Secure zero-days exploited in the wild (CVE-2026-111357, CVE-2026-118527)</span><span class="wk-rs">Ivanti released patches for two more Connect Secure remote access gateway zero-days chained in attacks since October 1, expanding exposure for widely deployed edge devices used by industrial and critical infrastructure networks.</span><span class="wk-rm"><time>Nov 2</time><span>Rapid7</span><span class="wk-tag">Advisory</span></span></span></a></li></ol>
+    </section>
+
+    <section class="wk-sec">
+      <h2 class="wk-h">Incidents</h2>
+      <ul class="wk-list"><li><a href="https://english.nv.ua/business/pro-russian-saboteurs-hack-western-plants-50655390.html" target="_blank" rel="noopener"><span class="wk-rt">Low-skill pro-Russian hackers sabotage Western plants, water utilities — Bloomberg</span><span class="wk-rs">Bloomberg reports low-skill pro-Russian hacktivists have sabotaged Western industrial plants and water utilities, raising operational disruption risk for OT defenders.</span><span class="wk-rm"><time>Nov 2</time><span>The New Voice of Ukraine</span></span></a></li><li><a href="https://www.forescout.com/blog/from-supermarkets-to-military-bases-the-cold-chain-cyber-risk-is-heating-up/" target="_blank" rel="noopener"><span class="wk-rt">From Supermarkets to Military Bases: the Cold Chain Cyber Risk Is Heating Up</span><span class="wk-rs">Attackers repeatedly manipulated connected refrigeration controls at European supermarket chains, altering freezer temperatures and exposing weaknesses in networked OT systems.</span><span class="wk-rm"><time>Nov 2</time><span>Forescout Vedere Labs</span><span class="wk-tag">Manufacturing</span></span></a></li></ul>
+    </section>
+
+    <section class="wk-sec">
+      <h2 class="wk-h">Research</h2>
+      <ul class="wk-list"><li><a href="https://industrialcyber.co/ransomware/eset-uncovers-gorbag-cyberespionage-campaign-targeting-ukraines-administrations-defense-sector-transportation-hub/" target="_blank" rel="noopener"><span class="wk-rt">ESET uncovers Gorbag cyberespionage campaign targeting Ukraine’s administrations, defense sector, transportation hub</span><span class="wk-rs">ESET research describes Gorbag, a previously underreported Russia-aligned cyberespionage actor targeting Ukrainian administrations, defense, and a transportation hub.</span><span class="wk-rm"><time>Nov 4</time><span>Industrial Cyber</span><span class="wk-tag">Government</span></span></a></li><li><a href="https://en.sedaily.com/technology/2026/11/01/korea-ranks-5th-globally-in-internet-exposed-industrial" target="_blank" rel="noopener"><span class="wk-rt">Korea Ranks 5th Globally in Exposed Industrial Control Systems</span><span class="wk-rs">A report ranks South Korea fifth globally for internet-exposed industrial control systems, highlighting real-world exposure of national OT assets to remote attack.</span><span class="wk-rm"><time>Nov 1</time><span>Seoul Economic Daily</span></span></a></li></ul>
+    </section>
+
+    <section class="wk-sec">
+      <h2 class="wk-h">Policy</h2>
+      <ul class="wk-list"><li><a href="https://www.cisa.gov/news-events/news/cisa-fbi-hhs-usda-and-dot-urge-critical-infrastructure-strengthen-industrial-refrigeration-and-cold" target="_blank" rel="noopener"><span class="wk-rt">CISA, FBI, HHS, USDA, and DOT Urge Critical Infrastructure To Strengthen Industrial Refrigeration and Cold Chain Monitoring Systems Cybersecurity</span><span class="wk-rs">U.S. government urges critical infrastructure operators to harden cooling systems after attacks disrupted European supermarkets, raising risk for OT-connected refrigeration and HVAC.</span><span class="wk-rm"><time>Nov 5</time><span>CISA</span></span></a></li><li><a href="https://www.utilitydive.com/news/electric-utilities-join-industries-urging-renewal-of-cybersecurity-informat/873703/" target="_blank" rel="noopener"><span class="wk-rt">Electric utilities join industries urging renewal of cybersecurity information-sharing law</span><span class="wk-rs">Electric utilities and other industries are urging Congress to renew the expiring CISA 2015 law that provides liability protections for cyber threat information sharing.</span><span class="wk-rm"><time>Nov 4</time><span>Utility Dive</span><span class="wk-tag">Electric</span></span></a></li><li><a href="https://industrialcyber.co/cisa/cisa-urges-critical-infrastructure-owners-to-prioritize-ot-security-operational-continuity-recovery-planning-in-2026-campaign/" target="_blank" rel="noopener"><span class="wk-rt">CISA urges critical infrastructure owners to prioritize OT security, operational continuity, recovery planning in 2026 campaign</span><span class="wk-rs">CISA launched its 2026 Critical Infrastructure Security and Resilience campaign, urging owners to prioritize OT security, operational continuity and recovery planning.</span><span class="wk-rm"><time>Nov 3</time><span>Industrial Cyber</span><span class="wk-tag">Government</span></span></a></li><li><a href="https://www.infosecurity-magazine.com/news/ncsc-ai-ransomware-threat-uk-cni/" target="_blank" rel="noopener"><span class="wk-rt">NCSC Chief Warns of Imminent AI Ransomware Threat to UK Critical Infrastructure</span><span class="wk-rs">UK NCSC chief warns that AI-enabled ransomware could imminently threaten UK critical infrastructure, urging operators to prepare for accelerated attacks.</span><span class="wk-rm"><time>Nov 3</time><span>Infosecurity Magazine</span></span></a></li><li><a href="https://industrialcyber.co/critical-infrastructure/australias-cisc-sharpens-critical-infrastructure-risk-guidance-urges-stronger-cyber-and-supply-chain-controls/" target="_blank" rel="noopener"><span class="wk-rt">Australia’s CISC sharpens critical infrastructure risk guidance, urges stronger cyber and supply chain controls</span><span class="wk-rs">Australia&#x27;s Critical Infrastructure Security Centre has published updated Critical Infrastructure Risk Management Program guidance calling for stronger cyber and supply chain controls by operators.</span><span class="wk-rm"><time>Nov 4</time><span>Industrial Cyber</span></span></a></li></ul><a class="wk-more" href="../../feed/">See all in the Live Feed →</a>
+    </section>
+
+    <section class="wk-sec">
+      <h2 class="wk-h">Technology</h2>
+      <ul class="wk-list"><li><a href="https://industrialcyber.co/news/rockwell-automation-expands-secureot-capabilities-to-help-oems-address-emerging-cybersecurity-regulations/" target="_blank" rel="noopener"><span class="wk-rt">Rockwell Automation expands SecureOT capabilities to help OEMs address emerging cybersecurity regulations</span><span class="wk-rs">Rockwell Automation added SecureOT capabilities aimed at helping OEMs meet emerging cybersecurity regulations for industrial equipment.</span><span class="wk-rm"><time>Nov 2</time><span>Industrial Cyber</span><span class="wk-tag">Manufacturing</span></span></a></li><li><a href="https://industrialcyber.co/news/axonius-expands-asset-intelligence-platform-to-iot-and-ot-devices-addressing-cyber-physical-security-visibility-gaps/" target="_blank" rel="noopener"><span class="wk-rt">Axonius expands asset intelligence platform to IoT and OT devices, addressing cyber-physical security visibility gaps</span><span class="wk-rs">Axonius made general availability of its Cyber-Physical platform extending asset visibility to IoT and OT devices.</span><span class="wk-rm"><time>Nov 2</time><span>Industrial Cyber</span></span></a></li><li><a href="https://www.prnewswire.com/news-releases/industrial-defender-adds-network-security-monitoring-and-risk-signal-to-strengthen-ot-cybersecurity-posture-across-europe-africa-and-the-middle-east-302931184.html" target="_blank" rel="noopener"><span class="wk-rt">Industrial Defender Adds Network Security Monitoring and Risk Signal™ to Strengthen OT Cybersecurity Posture Across Europe, Africa and the Middle East</span><span class="wk-rs">Industrial Defender adds network security monitoring and a Risk Signal capability to its OT security platform for Europe, Africa and the Middle East, giving asset owners new visibility options in those regions.</span><span class="wk-rm"><time>Nov 5</time><span>PR Newswire</span></span></a></li><li><a href="https://www.accessnewswire.com/newsroom/en/clean-technology/industrial-defender-introduces-a-unified-approach-to-nis2-compliance-and-cyber-res-1245399" target="_blank" rel="noopener"><span class="wk-rt">Industrial Defender Introduces a Unified Approach to NIS2 Compliance and Cyber Resilience Across Industrial Environments</span><span class="wk-rs">Industrial Defender introduces a unified approach to NIS2 compliance and cyber resilience for industrial environments, combining OT security and regulatory readiness capabilities.</span><span class="wk-rm"><time>Nov 2</time><span>ACCESS Newswire</span></span></a></li><li><a href="https://www.privateequityinternational.com/partners-group-acquires-minority-stake-in-software-provider-nozomi-networks/" target="_blank" rel="noopener"><span class="wk-rt">Partners Group acquires minority stake in software provider Nozomi Networks</span><span class="wk-rs">Private equity firm Partners Group has acquired a minority stake in Nozomi Networks, a leading OT and IoT security vendor, signaling continued investor interest in industrial cybersecurity.</span><span class="wk-rm"><time>Oct 31</time><span>PEI Private Equity</span></span></a></li></ul><a class="wk-more" href="../../feed/">See all in the Live Feed →</a>
+    </section>
+
+    <section class="wk-sec">
+      <h2 class="wk-h">Advisory</h2>
+      <ul class="wk-list"><li><a href="https://www.helpnetsecurity.com/2026/11/03/node-red-cve-2026-58115-exploitation/" target="_blank" rel="noopener"><span class="wk-rt">Attackers exploit critical Node-RED flaw to deploy Linux bot and backdoors (CVE-2026-58115)</span><span class="wk-rs">Attackers are actively exploiting critical authentication flaw CVE-2026-58115 in Node-RED, a tool built into some industrial control products, to deploy Linux bots and backdoors.</span><span class="wk-rm"><time>Nov 3</time><span>Help Net Security</span><span class="wk-tag">Manufacturing</span></span></a></li></ul><a class="wk-more" href="../../feed/">See all in the Live Feed →</a>
+    </section>
+
+    <section class="wk-sec">
+      <h2 class="wk-h">From Port 502</h2>
+      <a class="wk-r" href="../../research/cisa-ics-fix-availability/"><span class="wk-rc" style="background-image:url('../../assets/covers/cisa-ics-fix-availability.jpg')"></span><span><span class="wk-rk">Latest research</span><span class="wk-rtt">Fix Availability in CISA ICS Advisories</span><span class="wk-rd">Most CISA ICS advisories arrive with a vendor fix, but that share has declined since 2018 as advisories increasingly cover products that will not be fixed.</span></span></a>
+    </section>
+  </div>
+  <aside class="wk-rail">
+    <div class="wk-box"><h2 class="wk-bh">This week in numbers</h2><ul class="wk-bars"><li><span class="wk-bl">Incidents</span><span class="wk-bt"><i style="width:57%"></i></span><b>4</b></li><li><span class="wk-bl">Research</span><span class="wk-bt"><i style="width:43%"></i></span><b>3</b></li><li><span class="wk-bl">Policy</span><span class="wk-bt"><i style="width:86%"></i></span><b>6</b></li><li><span class="wk-bl">Technology</span><span class="wk-bt"><i style="width:100%"></i></span><b>7</b></li><li><span class="wk-bl">Advisory</span><span class="wk-bt"><i style="width:43%"></i></span><b>3</b></li></ul><p class="wk-note">Stories tracked by the Live Feed, by category.</p></div>
+    <!--past--><div class="wk-box"><h2 class="wk-bh">Past recaps</h2><ul class="wk-past"><li><a href="../../weekly/2026-12-04/">Dec 4 – 10, 2026</a></li><li><a href="../../weekly/2026-11-27/">Nov 27 – Dec 3, 2026</a></li><li><a href="../../weekly/2026-11-20/">Nov 20 – 26, 2026</a></li><li><a href="../../weekly/2026-11-13/">Nov 13 – 19, 2026</a></li><li><a href="../../weekly/2026-11-06/">Nov 6 – 12, 2026</a></li><li><a href="../../weekly/2026-10-23/">Oct 23 – 29, 2026</a></li></ul></div><!--/past-->
+  </aside>
+  </div>
+
+  <section id="subscribe" class="sub">
+    <h2 class="sub-t">Get the Weekly Recap by email</h2>
+    <form class="sub-f" action="https://formspree.io/f/maejnrgr" method="POST">
+      <input type="email" name="email" required placeholder="you@company.com" aria-label="Email address" autocomplete="email"><input type="hidden" name="source" value="weekly / section"><input type="hidden" name="_subject" value="New Port 502 subscriber"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+      <button type="submit">Subscribe</button>
+    </form>
+    <p class="sub-n">One email every Friday with the week in OT security. Unsubscribe anytime.</p>
+  </section>
+
+  <footer>
+    <span>© 2026 Port 502</span>
+    <nav class="f-links"><a href="../../research/">Research</a><a href="../../feed/">News</a><a href="https://www.linkedin.com/company/port-502">LinkedIn</a><button type="button" class="f-contact" id="openContact" aria-haspopup="dialog">Contact</button></nav>
+  </footer>
+</main>
+<dialog id="subModal" aria-labelledby="subTitle">
+  <div class="dl-head"><h3 id="subTitle">Get new research by email</h3><button type="button" class="x" id="closeSub" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <form class="sub-f" action="https://formspree.io/f/maejnrgr" method="POST">
+    <input type="email" name="email" required placeholder="you@company.com" aria-label="Email address" autocomplete="email"><input type="hidden" name="source" value="weekly / popup"><input type="hidden" name="_subject" value="New Port 502 subscriber"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+    <button type="submit">Subscribe</button>
+  </form>
+  <p class="sub-n">One email when new research is published. Unsubscribe anytime.</p>
+</dialog>
+<script>
+(function(){
+  var chips=[].slice.call(document.querySelectorAll('.fl-c')), cards=[].slice.call(document.querySelectorAll('.rp')), pub=document.getElementById('published'), empty=document.querySelector('.empty');
+  chips.forEach(function(c){ c.addEventListener('click',function(){
+    var f=c.getAttribute('data-f'), n=0;
+    chips.forEach(function(x){ x.setAttribute('aria-pressed', x===c?'true':'false'); });
+    cards.forEach(function(el){ var on=f==='All'||el.getAttribute('data-area')===f; el.hidden=!on; if(on) n++; });
+    var pv=0; [].forEach.call(pub.querySelectorAll('.feat'),function(el){ var on=f==='All'||el.getAttribute('data-area')===f; el.hidden=!on; if(on) pv++; }); pub.hidden=pv===0;
+    empty.hidden=n>0;
+  }); });
+})();
+</script>
+<script>
+(function(){
+  var d=document.getElementById('subModal');
+  document.getElementById('openSub').addEventListener('click',function(e){ if(!d.showModal) return; e.preventDefault(); d.showModal(); setTimeout(function(){ d.querySelector('input').focus(); },30); });
+  document.getElementById('closeSub').onclick=function(){ d.close(); };
+  d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
+})();
+</script>
+<script>
+(function(){
+  var b=document.getElementById('menuBtn'), m=document.getElementById('mnav'); if(!b||!m) return;
+  b.addEventListener('click',function(){ var o=b.getAttribute('aria-expanded')!=='true'; b.setAttribute('aria-expanded',o); m.classList.toggle('open',o); m.setAttribute('aria-hidden',!o); });
+  m.addEventListener('click',function(e){ if(e.target.closest('a')){ b.setAttribute('aria-expanded','false'); m.classList.remove('open'); } });
+})();
+</script>
+<dialog id="contactModal" aria-labelledby="contactTitle">
+  <div class="dl-head"><h3 id="contactTitle">Contact</h3><button type="button" class="x" id="closeContact" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p class="dl-sub">Questions, research ideas, or corrections. We read everything.</p>
+  <form class="cf" id="contactForm" action="https://formspree.io/f/xyejzrrz" method="POST">
+    <input type="hidden" name="source" value="research"><input type="hidden" name="_subject" value="New Port 502 contact message"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+    <label>Name<input type="text" name="name" required autocomplete="name"></label>
+    <label>Email<input type="email" name="email" required autocomplete="email"></label>
+    <label>Message<textarea name="message" rows="5" required></textarea></label>
+    <button type="submit">Send message</button>
+  </form>
+</dialog>
+<script>
+(function(){
+  var d=document.getElementById('contactModal'), o=document.getElementById('openContact'), f=document.getElementById('contactForm');
+  if(!d||!o) return;
+  o.addEventListener('click',function(){ d.showModal(); setTimeout(function(){ f.querySelector('input[name=name]').focus(); },30); });
+  document.getElementById('closeContact').onclick=function(){ d.close(); };
+  d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var url=f.getAttribute('action'); if(!url) return;
+    var btn=f.querySelector('button'); btn.disabled=true; btn.textContent='Sending…';
+    fetch(url,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){
+      if(!r.ok) throw 0; f.innerHTML='<p class="cf-done">Thanks. Your message was sent.</p>';
+    }).catch(function(){ btn.disabled=false; btn.textContent='Try again'; });
+  });
+})();
+</script>
+<script>
+/* Email signup: posts to Formspree and shows a thank-you in place */
+(function(){
+  document.querySelectorAll('form.sub-f').forEach(function(f){
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var btn=f.querySelector('button'), label=btn.textContent;
+      btn.disabled=true; btn.textContent='Subscribing…';
+      fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){
+        if(!r.ok) throw 0;
+        f.outerHTML='<p class="sub-ok" role="status">Thanks. You’re subscribed.</p>';
+      }).catch(function(){ btn.disabled=false; btn.textContent='Try again'; });
+    });
+  });
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e6fac18c877b445e9441591702596c9d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

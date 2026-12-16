@@ -184,12 +184,8 @@ def build(feed: list[dict], mon: dt.date) -> None:
     bars = "".join(f'<li><span class="wk-bl">{c}</span><span class="wk-bt"><i style="width:{counts[c] / mx * 100:.0f}%"></i></span><b>{counts[c]}</b></li>'
                    for c in CATEGORIES if counts[c])
 
-    past = sorted((p.name for p in WEEKLY.iterdir() if p.is_dir() and re.fullmatch(r"\d{4}-\d{2}-\d{2}", p.name) and p.name != key), reverse=True)[:8]
-    past_html = ""
-    if past:
-        items = "".join(f'<li><a href="{R}weekly/{p}/">{short_label(dt.date.fromisoformat(p))}</a></li>' for p in past)
-        past_html = f'    <div class="wk-box"><h2 class="wk-bh">Past recaps</h2><ul class="wk-past">{items}</ul></div>\n'
-
+    past = week_keys(exclude=key)
+    past_html = "    <!--past-->{{PAST}}<!--/past-->\n"
     rr = latest_research()
     research_html = ""
     if rr:
@@ -231,8 +227,38 @@ def build(feed: list[dict], mon: dt.date) -> None:
         # The landing page is the newest week; its canonical points at the dated page.
         (WEEKLY / "index.html").write_text(render("../", f"{SITE}/weekly/{key}/"))
     add_to_sitemap(f"{SITE}/weekly/{key}/", sun, "0.6")
-    add_to_sitemap(f"{SITE}/weekly/", sun, "0.8", replace_lastmod=True)
+    add_to_sitemap(f"{SITE}/weekly/", sun, "0.8", replace_lastmod=(key == newest))
+    refresh_past()
     print(f"built weekly/{key}/ ({len(wk)} stories; top: {', '.join(i['title'][:40] for i in top)})")
+
+
+def week_keys(exclude: str | None = None) -> list[str]:
+    """Dated recap folders, newest first."""
+    return sorted((p.name for p in WEEKLY.iterdir() if p.is_dir() and re.fullmatch(r"\d{4}-\d{2}-\d{2}", p.name)
+                   and p.name != exclude), reverse=True)
+
+
+def past_block(current: str, prefix: str) -> str:
+    others = week_keys(exclude=current)
+    if not others:
+        return ""
+    items = "".join(f'<li><a href="{prefix}weekly/{k}/">{short_label(dt.date.fromisoformat(k))}</a></li>' for k in others)
+    return f'<div class="wk-box"><h2 class="wk-bh">Past recaps</h2><ul class="wk-past">{items}</ul></div>'
+
+
+def refresh_past() -> None:
+    """Rewrite the "Past recaps" list on every recap page so each links to all the others."""
+    pages = [(WEEKLY / k / "index.html", k, "../../") for k in week_keys()]
+    keys = week_keys()
+    if keys:
+        pages.append((WEEKLY / "index.html", keys[0], "../"))
+    for path, k, prefix in pages:
+        if not path.exists():
+            continue
+        s = path.read_text()
+        s2 = re.sub(r"<!--past-->.*?<!--/past-->", lambda m: f"<!--past-->{past_block(k, prefix)}<!--/past-->", s, flags=re.S)
+        if s2 != s:
+            path.write_text(s2)
 
 
 def add_to_sitemap(url: str, lastmod: dt.date, priority: str, replace_lastmod: bool = False) -> None:

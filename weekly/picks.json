@@ -1,4 +1,19 @@
 {
+  "2026-10-30": {
+    "exclude": [
+      "https://industrialcyber.co/critical-infrastructure/lumen-details-volt-typhoons-silent-train-framework-exploiting-zero-days-to-target-us-critical-infrastructure-sites/"
+    ]
+  },
+  "2026-11-20": {
+    "exclude": [
+      "https://finance.biggo.com/news/db4145b7-bcef-4f84-af4f-bdb481f1c80d"
+    ]
+  },
+  "2026-11-27": {
+    "exclude": [
+      "https://industrialcyber.co/critical-infrastructure/peninsula-energy-cyber-incident-disrupts-wyoming-uranium-operations-as-osaki-electric-prepares-staged-production-restart/"
+    ]
+  },
   "2026-12-04": {
     "top": [
       "https://www.newsworks.co.kr/en/articleView.html?idxno=906255",

@@ -144,7 +144,9 @@ Patent Filings / Job Boards, Public Filings, RFI, Government Contract → "About
   developments.", date range + stories tracked → "Top three this week" (numbered 01–03) → one H2 per
   category (Incidents, Research, Policy, Technology, Advisory), max 5 stories each, no counts, with
   "See all in the Live Feed →" when trimmed → "From Port 502" (newest report on the research index)
-  → subscribe. Right rail: "This week in numbers" (bars by category, Incidents red) then "Past recaps".
+  → subscribe. Right rail: "This week in numbers" (bars by category, Incidents red) then "Past recaps"
+  (every other week, newest first; rewritten on all recap pages each build between `<!--past-->` markers).
+  Archive starts with Oct 23–29, 2026 (the feed has no earlier weeks).
 - Ranking: impact words, primary sources and named sectors score higher; near-duplicate titles
   of the same event are skipped. Overrides in `weekly/picks.json` keyed by the week's first Friday:
   `top` (three urls, in order) and `exclude` (urls to drop, e.g. other coverage of a top story).
