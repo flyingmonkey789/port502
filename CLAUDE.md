@@ -86,39 +86,25 @@ The look is minimal, single-column, editorial. Follow these unless asked otherwi
 
 ## Home page (top to bottom)
 
-Layout follows the Ollama design system (spacing, type scale, structure) but keeps Port 502's
-colors and square corners, and everything is left-aligned. 88px between sections.
+Simple homepage (replaced the long version on Dec 22, 2026). Nav on this page: Research, News
+(links to `feed/`), Subscribe; phone menu: Home, Research, News.
+Sizes are deliberately smaller than other pages (H1 `clamp(30px,4vw,42px)`, weight 600).
 
-Hero: text left, data tiles right (stacked under 1100px; tiles hidden at 600px and below).
-H1 "Open research on the security <br>of operational technology." (break hidden on phones) →
-description "Port 502 helps the people who protect, build, and fund critical infrastructure
-stay ahead of what's next." → email signup (bordered input + separate black Subscribe button;
-Formspree source "home / hero") → text links "Read the research" / "Read the news →".
-Data tiles (`.oh-viz`), each linking to its report, figures from published reports only:
-white line chart "CISA ICS advisories with a fix for every product" (82% → 65%, 50% baseline),
-signal-red "4% of OT security job postings are entry level", sky "$150M largest disclosed
-funding round of 2026" (keep tile labels to two lines).
-H2s in order: Weekly Intelligence, Research, Insights, About, News, Start Reading.
-"Weekly Intelligence" (`#recap`, between `<!--intel-->` markers, rewritten by `scripts/build_recap.py`
-each Friday): date range, "Read the full recap →", then two equal-height boxes:
-"This week in numbers" (bars by category) and "The week in brief" (three sentences numbered 01–03 in the
-display font, red; each exactly two lines on desktop; from `brief` in `weekly/picks.json`, falling back to
-the top three summaries). Then "Research" (featured card side by side, other reports 3 across with a
-two-line gray preview under each title) → "Insights" (`#insights`, "All research →"): stat reel of 3
-bordered cards (2 on phones; big navy number with its unit (K, M, B, %) at full size, two-line label, short report name), each linking to its report.
-16 stats (4 per report) live in the `var S=[...]` array in the page script; it starts from a random set
-(no two from the same report) and swaps one card every 20s, paused on hover and for reduced motion.
-Only use findings that are in a published report → sources section (`#engine`, no heading yet): 4 rows of 4
-data-source boxes spread full width with a line between each pair (stagger comes from label lengths),
-all 42px tall with navy pins on each side. White boxes have a line icon; gray boxes (`.eng-s`) glow light
-sky in turn on a 7s CSS loop (staggered `animation-delay`), Conference Talks glows red (`.hot`). No script.
-Phones show the first two boxes of each row. Sources: Advisories, Frameworks, Threat Feeds, Incident Reports /
-Forums, Social Media, Surveys, Conference Talks / Funding Data, Vendor Strategy, Earnings Calls,
-Patent Filings / Job Boards, Public Filings, RFI, Government Contract → "About" → "News" (`#news`): the 3 newest
-OT Wire stories in three columns split by thin lines (bold title clamped to 3 lines, date + gray
-category tag), heading row with "Open the feed →"; every story links to `feed/`, not the source.
-It ships with a snapshot and refreshes from the live feed on load, every 5 minutes and on tab
-return; stacks under 860px → "Start Reading" → footer.
+- Hero: text left (H1 "Open research on the security of operational technology.", dek, black
+  "Read the research" + outlined "Read the news", then "Published by Kamden Schewitz" linking to
+  https://kamden.io). Right: sources graphic `.h-net`, stretched to the exact height of the text
+  column (top of H1 to bottom of byline). Three aligned columns (4 / 3 staggered / 4) of equal-width
+  boxes, every box with a line icon; two vertical bus lines between columns, each box taps the bus
+  with a short horizontal line and a navy pin at the box edge (drawn by the page script, redrawn on
+  resize). Gray boxes glow in turn (Conference Talks red). Hidden at 640px and below.
+- Offerings: two stacked full-width gray cards, staggered: Research (text left, navy dot-grid panel
+  right with a "Fix availability" chart card + 65% chip) and News (sky panel left with a Live Feed
+  card + "Updated hourly" chip, text right). Each: title →, description, 4 checkmarks. 28px apart.
+- About: two gray paragraphs (first two of the About copy below).
+- Footer: © 2026 Port 502; Research, News, LinkedIn, Contact (modal).
+- Subscribe and Contact modals, Cloudflare beacon as on other pages.
+- The Weekly Intelligence block, Insights reel and Latest news strip were removed from the
+  homepage; `build_recap.py`'s homepage update finds no `<!--intel-->` markers and changes nothing.
 
 ## News feed (`feed/`)
 
