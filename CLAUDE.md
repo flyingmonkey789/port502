@@ -88,7 +88,7 @@ The look is minimal, single-column, editorial. Follow these unless asked otherwi
 
 Simple homepage (replaced the long version on Dec 22, 2026). Nav on this page: Research, News
 (links to `feed/`), Subscribe; phone menu: Home, Research, News.
-Sizes are deliberately smaller than other pages (H1 `clamp(30px,4vw,42px)`, weight 600).
+H1 matches every other page; the rest of the page uses deliberately smaller sizes.
 
 - Hero: text left (H1 "Open research on the security of operational technology.", dek, black
   "Read the research" + outlined "Read the news", then "Published by Kamden Schewitz" linking to
