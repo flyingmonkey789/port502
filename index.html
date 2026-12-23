@@ -93,24 +93,27 @@ h2{margin:0 0 14px;font-family:var(--display);font-size:24px;font-weight:600;lin
 .c-h{display:flex;justify-content:space-between;align-items:center;font-family:var(--display);font-size:15px;font-weight:600}
 .c-sub{font-size:11.5px;font-weight:500;color:var(--subtle);display:inline-flex;align-items:center;gap:6px}
 .c-sub i{width:8px;height:8px;background:#D7263D}
+/* panel art: one card per panel, a chip tucked over its empty bottom-right corner */
+.card{left:30%;top:11%;width:56%}
+.chip{position:absolute;right:-22px;bottom:-10px;padding:10px 14px;background:#fff;color:#000;box-shadow:0 10px 30px rgba(11,31,58,.18),0 2px 6px rgba(11,31,58,.10)}
 /* research art */
-.r-main{left:12%;top:13%;width:54%;padding:18px 20px 16px}
-.r-bars{display:flex;align-items:flex-end;gap:7px;height:92px;margin-top:16px;border-bottom:1px solid var(--line)}
+.r-main{padding:14px 16px 58px}
+.r-bars{display:flex;align-items:flex-end;gap:6px;height:48px;margin-top:12px;border-bottom:1px solid var(--line)}
 .r-bars span{flex:1;background:#B9CCE0}
 .r-bars span.hi{background:#D7263D}
 .r-x{display:flex;justify-content:space-between;margin-top:6px;font-size:10px;color:var(--subtle)}
-.r-chip{right:8%;top:60%;padding:14px 18px}
-.chip-l{display:block;font-size:11.5px;color:var(--subtle)}
-.chip-n{display:flex;align-items:baseline;gap:8px;margin-top:2px;font-family:var(--display);font-size:30px;font-weight:600;line-height:1.1;color:#0B1F3A}
-.chip-n em{font-style:normal;font-family:var(--sans);font-size:11px;font-weight:600;color:#D7263D;background:#FBE5E8;padding:2px 6px}
+.chip-l{display:block;font-size:11px;color:var(--subtle);white-space:nowrap}
+.chip-n{display:flex;align-items:baseline;gap:8px;margin-top:2px;font-family:var(--display);font-size:24px;font-weight:600;line-height:1.1;color:#0B1F3A}
+.chip-n em{font-style:normal;font-family:var(--sans);font-size:10.5px;font-weight:600;color:#D7263D;background:#FBE5E8;padding:2px 6px}
 /* news art */
-.n-main{left:18%;top:13%;width:56%;padding:18px 20px 8px}
-.n-row{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:center;padding:9px 0}
-.n-row b{width:26px;height:26px;background:var(--c)}
+.n-main{padding:14px 16px 34px}
+.n-row{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;align-items:center;padding:6px 0}
+.n-row b{width:20px;height:20px;background:var(--c)}
 .n-row span{display:flex;flex-direction:column;gap:6px}
-.n-row span i{display:block;height:7px;background:#E5E5E5}
+.n-row span i{display:block;height:6px;background:#E5E5E5}
 .n-row span i+i{width:60%;background:#F0F0F0}
-.n-chip{right:10%;bottom:24%;padding:11px 16px;font-size:13px;font-weight:500}
+.n-row:nth-child(n+5){display:none}
+.n-chip{font-size:12.5px;font-weight:500;white-space:nowrap}
 .offer h3{margin:0;font-family:var(--display);font-size:20px;font-weight:600;line-height:1.2}
 .offer h3 span{display:inline-block;transition:transform .2s ease}
 .offer:hover h3 span{transform:translateX(4px)}
@@ -159,16 +162,9 @@ h2{margin:0 0 14px;font-family:var(--display);font-size:24px;font-weight:600;lin
   .top-links a:not(.cta){display:none}
   .panel{aspect-ratio:4/3}
   .tag{left:14px;bottom:14px;height:28px;padding:0 12px;font-size:13px}
-  .c-h{font-size:13px}.c-sub{display:none}
-  .r-main{left:8%;top:9%;width:70%;padding:14px 16px 12px}
-  .r-bars{height:46px;gap:5px;margin-top:10px}
-  .r-chip{right:6%;top:40%;padding:10px 14px}
-  .chip-l{font-size:10.5px}.chip-n{font-size:24px}
-  .n-main{left:8%;top:9%;width:72%;padding:14px 16px 6px}
-  .n-row{grid-template-columns:22px minmax(0,1fr);gap:10px;padding:7px 0}
-  .n-row b{width:22px;height:22px}
-  .n-row:nth-child(n+4){display:none}
-  .n-chip{right:6%;bottom:30%;padding:9px 12px;font-size:12px}
+  .card{left:33%;top:11%;width:56%}
+  .chip{right:-12px}
+  .c-sub{display:none}
   section{padding-bottom:72px}
 }
 
@@ -218,6 +214,8 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 .cf-done{margin:0;font-size:15px;color:var(--ink)}
 @media (max-width:440px){.cf button{align-self:stretch}}
 @media (max-width:360px){.brand{font-size:15px}.top-links a.cta{margin-left:0;padding:0 10px}.menu-btn{margin-left:4px}}
+@media (max-width:440px){.chip{display:none}.card{left:34%;top:12%;width:58%}.r-main{padding-bottom:14px}.r-bars{height:36px}.n-main{padding-bottom:10px}.n-row:nth-child(n+4){display:none}}
+@media (max-width:360px){.card{top:8%}.r-bars{height:26px}}
 *,*::before,*::after{border-radius:0 !important}
 </style>
 </head>
@@ -265,8 +263,7 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
           <ul class="checks"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>Vulnerability and advisory analysis</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>Funding and M&amp;A tracking</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>Workforce and job market data</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>AI in critical infrastructure</li></ul>
           </span>
           <span class="panel p-ink" aria-hidden="true">
-            <span class="card r-main"><span class="c-h">Fix availability<span class="c-sub">2018–2026</span></span><span class="r-bars"><span style="height:82%"></span><span style="height:71%"></span><span style="height:62%"></span><span style="height:66%"></span><span style="height:55%"></span><span style="height:64%"></span><span style="height:58%"></span><span style="height:46%"></span><span class="hi" style="height:50%"></span></span><span class="r-x"><span>2018</span><span>2026</span></span></span>
-            <span class="card r-chip"><span class="chip-l">Advisories with a full fix</span><span class="chip-n">65%<em>−17 pts</em></span></span>
+            <span class="card r-main"><span class="c-h">Fix availability<span class="c-sub">2018–2026</span></span><span class="r-bars"><span style="height:82%"></span><span style="height:71%"></span><span style="height:62%"></span><span style="height:66%"></span><span style="height:55%"></span><span style="height:64%"></span><span style="height:58%"></span><span style="height:46%"></span><span class="hi" style="height:50%"></span></span><span class="r-x"><span>2018</span><span>2026</span></span><span class="chip r-chip"><span class="chip-l">Advisories with a full fix</span><span class="chip-n">65%<em>−17 pts</em></span></span></span>
             <span class="tag">Research</span>
           </span>
         </a>
@@ -277,8 +274,7 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
           <ul class="checks"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>Live Feed, updated every hour</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>Weekly Recap every Friday morning</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>Filter by category and sector</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>RSS for your own reader</li></ul>
           </span>
           <span class="panel p-sky" aria-hidden="true">
-            <span class="card n-main"><span class="c-h">Live Feed<span class="c-sub">Live <i></i></span></span><span class="n-row"><b style="--c:#0B1F3A"></b><span><i style="width:92%"></i><i></i></span></span><span class="n-row"><b style="--c:#D7263D"></b><span><i style="width:78%"></i><i></i></span></span><span class="n-row"><b style="--c:#9CC3E6"></b><span><i style="width:86%"></i><i></i></span></span><span class="n-row"><b style="--c:#525252"></b><span><i style="width:70%"></i><i></i></span></span></span>
-            <span class="card n-chip">Updated hourly</span>
+            <span class="card n-main"><span class="c-h">Live Feed<span class="c-sub">Live <i></i></span></span><span class="n-row"><b style="--c:#0B1F3A"></b><span><i style="width:92%"></i><i></i></span></span><span class="n-row"><b style="--c:#D7263D"></b><span><i style="width:78%"></i><i></i></span></span><span class="n-row"><b style="--c:#9CC3E6"></b><span><i style="width:86%"></i><i></i></span></span><span class="n-row"><b style="--c:#525252"></b><span><i style="width:70%"></i><i></i></span></span><span class="chip n-chip">Updated hourly</span></span>
             <span class="tag">News</span>
           </span>
         </a>
