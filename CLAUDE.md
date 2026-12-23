@@ -12,8 +12,8 @@ copy options only, without commentary.
 | Path | Page |
 |---|---|
 | `index.html` | Home |
-| `feed/index.html` | OT security news (nav label: "Live Feed") |
-| `weekly/index.html` | OT Security Weekly Recap, newest week (nav label: "Recap"); past weeks in `weekly/YYYY-MM-DD/` |
+| `feed/index.html` | OT security news (nav label: "News") |
+| `weekly/index.html` | OT Security Weekly Recap, newest week (not in the nav); past weeks in `weekly/YYYY-MM-DD/` |
 | `research/index.html` | Research index (H1: "OT Security Reports") |
 | `research/open-weight-ai/index.html` | Report: Open-Weight AI Models in Critical Infrastructure |
 | `research/ot-security-skills-2026/index.html` | Report: OT Security Job Market Analysis Q4 2026 (charts built in HTML/CSS) |
@@ -74,12 +74,14 @@ The look is minimal, single-column, editorial. Follow these unless asked otherwi
   never dark text on a dark background. Watch the global `button:hover` rule.
 - **Spacing:** sections are ~64px apart; related items inside a block use even
   gaps (e.g. heading → field → note at 16px). Left edges align exactly.
-- **Nav (top bar, every page):** "Port 502 Research" left; right: Recap, Live Feed,
-  Research, and a black **Subscribe** button that opens a centered modal.
-  The current page link gets `aria-current="page"`. Under 640px the text links
-  hide and a square menu button (`#menuBtn`) opens an accordion (`#mnav`) with
-  Home, Recap, Live Feed, Research. Update the menu on every page (and
-  `weekly/_template.html`) when adding pages.
+- **Nav (top bar, every page, identical to the homepage):** "Port 502 Research" left (18px display);
+  right: Research, News (links to `feed/`), and a black **Subscribe** button that opens a centered modal.
+  The bar sits 24px from the top (`.top{padding:24px 0}`, `.wrap{padding-top:0}`); links 34px tall,
+  14px, 4px apart. The current page link gets `aria-current="page"` (Research on research pages,
+  News on the feed; none on Recap pages). Under 640px the text links hide and a square menu button
+  (`#menuBtn`) opens an accordion (`#mnav`) with Home, Research, News. The shared nav CSS is the
+  "nav: mirrors the homepage exactly" block at the end of each page's last `<style>`; keep it in sync
+  on every page (and `weekly/_template.html`). The Recap is no longer in the nav.
 - **Footer:** "© 2026 Port 502" left; Research, News, LinkedIn, Contact right
   (Contact is a `<button>` styled exactly like the footer links). Contact opens a modal form (`#contactModal`).
 - Keep things simple: Kamden prefers fewer elements, plain copy, no busy meta lines.
