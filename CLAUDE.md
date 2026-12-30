@@ -60,13 +60,12 @@ The look is minimal, single-column, editorial. Follow these unless asked otherwi
   Report charts use `--c1` forest `#0B332C` (primary), `--acc` `#1FAF78` (highlight/negative fills),
   `--acct` `#0E7A57` (text in the highlight color), `--mut` `#C4D3CE` (muted fills).
 - **Report covers:** flat illustration of the report's topic (e.g. controller rack + shield, merging
-  buildings + coins, ID badge + résumés, server rack + chip + power tower), centered in the top part, with the
-  report title centered below it (never more than two lines; no other text). 2000×1125 JPG in `assets/covers/<slug>.jpg` (used as the report's own cover); an untitled
-  1200×675 thumbnail in `assets/covers/thumb/<slug>.jpg` (render without `title=1`) is used in the homepage
-  research list and "More research" cards; share image (titled) is the same art at 2400×1260 in
-  `assets/og/og-<slug>-v6.jpg`. Backgrounds rotate in publish order: forest → mint → midnight → forest…
+  buildings + coins, ID badge + résumés, server rack + chip + power tower), centered. Never any title or
+  text on the image. Cover: 2000×1125 JPG in `assets/covers/<slug>.jpg`; thumbnail (homepage list, "More
+  research" cards): 1200×675 in `assets/covers/thumb/<slug>.jpg`; share image: 2400×1260 in
+  `assets/og/og-<slug>-v7.jpg`. Backgrounds rotate in publish order: forest → mint → midnight → forest…
   (CISA = forest, Capital = mint, Job market = midnight, Open-weight = forest; the next report is mint).
-  Rendered from `/home/claude/covers/alt/topic.html?title=1&i=<n>` (add `&h=840` for the share image); add a new
+  Rendered from `/home/claude/covers/alt/topic.html?i=<n>` (add `&h=840` for the share image); add a new
   drawing to its `ART` list for each new report.
 - **Type:** display font `--display` ("SF Pro Rounded", system fallback) for
   H1s, card titles and section titles; `--sans` (Inter/system) for body;
@@ -122,15 +121,14 @@ H1 matches every other page; the rest of the page uses deliberately smaller size
 
 - **Adding a report:**
   1. Copy `research/open-weight-ai/` to `research/<slug>/`, replace content.
-  2. Make the big-number cover (next color in the rotation) and save it to `assets/covers/<slug>.jpg`.
+  2. Draw the topic illustration (next color in the rotation) and render the cover, thumbnail and share image.
   3. Add a row for it at the top of the homepage research list (`#research` in `index.html`):
      date, title, two-line summary, cover thumbnail. The first row is treated as the newest report.
   4. (Reports' breadcrumb "Research" links to `../../#research`.)
   5. In the report, set `CANONICAL` in the "Summarize with AI" script to
      `https://port502.com/research/<slug>/`.
   6. Add the report's URL to `sitemap.xml` (with today's `lastmod`) and a line to `llms.txt`.
-  7. Add a share image to `assets/og/og-<slug>.jpg` (2400×1260, rendered at 2x) (white left half with title,
-     cover on the right) and the `og:`/`twitter:` tags in the page head, copied from another report.
+  7. Add the `og:`/`twitter:` tags for the share image in the page head, copied from another report.
   8. Use the title format `<Report title> | Port 502` for `<title>`, `og:title` and `twitter:title`.
   9. Copy the `application/ld+json` block (Article + breadcrumbs) from another report into the
      head and update headline, description, url, image and dates.
