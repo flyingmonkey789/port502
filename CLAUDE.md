@@ -60,11 +60,11 @@ The look is minimal, single-column, editorial. Follow these unless asked otherwi
   Report charts use `--c1` forest `#0B332C` (primary), `--acc` `#1FAF78` (highlight/negative fills),
   `--acct` `#0E7A57` (text in the highlight color), `--mut` `#C4D3CE` (muted fills).
 - **Report covers:** flat illustration of the report's topic (e.g. controller rack + shield, merging
-  buildings + coins, ID badge + résumés, server rack + chip + power tower), centered, no title or text on
-  the image. 2000×1125 JPG in `assets/covers/<slug>.jpg`; share image is the same art at 2400×1260 in
+  buildings + coins, ID badge + résumés, server rack + chip + power tower), centered in the top part, with the
+  report title centered below it (never more than two lines; no other text). 2000×1125 JPG in `assets/covers/<slug>.jpg`; share image is the same art at 2400×1260 in
   `assets/og/og-<slug>-v6.jpg`. Backgrounds rotate in publish order: forest → mint → midnight → forest…
   (CISA = forest, Capital = mint, Job market = midnight, Open-weight = forest; the next report is mint).
-  Rendered from `/home/claude/covers/alt/topic.html?i=<n>` (add `&h=840` for the share image); add a new
+  Rendered from `/home/claude/covers/alt/topic.html?title=1&i=<n>` (add `&h=840` for the share image); add a new
   drawing to its `ART` list for each new report.
 - **Type:** display font `--display` ("SF Pro Rounded", system fallback) for
   H1s, card titles and section titles; `--sans` (Inter/system) for body;
