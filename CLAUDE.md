@@ -76,8 +76,8 @@ The look is minimal, single-column, editorial. Follow these unless asked otherwi
   letter-spacing −0.01em. All page H1s must match exactly.
 - **Section labels (h2):** small, gray, sentence case (e.g. "Research").
 - **Buttons:** pill-shaped. Primary = dark green `#0B332C` with white text (hover `#14493F`): nav
-  Subscribe, "Read the latest", every submit button. Secondary = white with a 1px `--line` border and
-  black text (hover: `--fill` gray): hero Subscribe, the "Summarize with AI" buttons. The dark green is
+  Subscribe, "Read the latest", every submit button. Secondary: hero Subscribe is Mist `#E4EFF0` with black text (hover `#D3E4E6`); the "Summarize with AI"
+  buttons are white with a 1px `--line` border (hover: `--fill` gray). Subscribe and Contact modals have 20px corners. The dark green is
   the only colored UI element; everything else stays black, white and gray.
 - **Spacing:** sections are ~64px apart; related items inside a block use even
   gaps (e.g. heading → field → note at 16px). Left edges align exactly.
