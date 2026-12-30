@@ -52,15 +52,17 @@ The look is minimal, single-column, editorial. Follow these unless asked otherwi
   `--text:#000` `--ink:#262626` `--muted:#525252` `--subtle:#737373`
   `--line:#E5E5E5` `--fill:#F2F2F2` `--surface:#FAFAFA`.
   No colored category pills or accent colors. (Report cover art may be in color.)
-- **Brand palette (covers, charts, share images, social graphics):**
-  ink `#0B1F3A`, signal red `#D7263D`, white `#FFFFFF`, sky `#9CC3E6`.
-  Charts: main series `--c1:#0B1F3A`, highlight `--acc:#D7263D`, everything else
-  `--mut:#B9CCE0`, light fill `--c1t:#E6EFF8`.
+- **Image palette (covers, share images, social graphics):** Deep Forest `#0B332C`, Electric Mint
+  `#4FE8A8`, Midnight Blue `#0B1D3A` (white for text). Covers: forest bg with mint number and near-white
+  label; mint bg with forest number and label; midnight bg with white number and pale-mint label.
+  (The older navy/red/sky palette, ink `#0B1F3A`, red `#D7263D`, sky `#9CC3E6`, is still used by the
+  charts inside the reports.)
 - **Report covers:** big-number style: only a headline stat and a one-line label (no eyebrow,
   source line or accent bar), 2000×1125 JPG in `assets/covers/<slug>.jpg`. The share image
   uses the same design at 2400×1260.
-  Backgrounds rotate in publish order: ink → white → signal red → sky → ink…
-  (CISA = ink, Capital = white, Job market = red, Open-weight = sky; the next report is ink).
+  Backgrounds rotate in publish order: forest → mint → midnight → forest…
+  (CISA = forest, Capital = mint, Job market = midnight, Open-weight = forest; the next report is mint).
+  Covers are rendered from `/home/claude/covers/big4.html` (themes `f1` forest, `f2` mint, `f3` midnight).
 - **Type:** display font `--display` ("SF Pro Rounded", system fallback) for
   H1s, card titles and section titles; `--sans` (Inter/system) for body;
   `--mono` only for small metadata (chapter numbers, counts, CVSS, sources).
