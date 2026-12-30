@@ -44,8 +44,10 @@ The look is minimal, single-column, editorial. Follow these unless asked otherwi
   - Reports: article (left) + sticky Contents rail (280px, right). Under 960px the rail hides and
     an inline copy of Contents (`.toc-inline`) shows above the article; keep both in sync.
     "More research" is 3 cards across (rows on phones).
-- **Corners: square everywhere.** Each page ends its CSS with
-  `*,*::before,*::after{border-radius:0 !important}`. Keep it.
+- **Corners:** square everywhere except images and buttons. Each page ends its CSS with
+  `*,*::before,*::after{border-radius:0 !important}`, then a "rounded images + pill buttons" block that
+  rounds images (hero photo and report covers 14px; cover thumbnails 8px) and makes buttons pills (999px).
+  Keep both, in that order, on every page and `weekly/_template.html`.
 - **Color:** black, white and grays only.
   `--text:#000` `--ink:#262626` `--muted:#525252` `--subtle:#737373`
   `--line:#E5E5E5` `--fill:#F2F2F2` `--surface:#FAFAFA`.
@@ -69,9 +71,10 @@ The look is minimal, single-column, editorial. Follow these unless asked otherwi
 - **H1:** `clamp(30px,5vw,40px)`, weight 500, line-height 1.12,
   letter-spacing −0.01em. All page H1s must match exactly.
 - **Section labels (h2):** small, gray, sentence case (e.g. "Research").
-- **Buttons:** primary = black fill, white text; secondary = light gray fill or
-  1px outline. On hover a white/outline button turns **black with white text**;
-  never dark text on a dark background. Watch the global `button:hover` rule.
+- **Buttons:** pill-shaped. Primary = dark green `#0B332C` with white text (hover `#14493F`): nav
+  Subscribe, "Read the latest", every submit button. Secondary = mint `#4FE8A8` with `#0B332C` text
+  (hover `#3DD996`): hero Subscribe, the "Summarize with AI" buttons. These two colors are the only
+  colored UI elements; everything else stays black, white and gray.
 - **Spacing:** sections are ~64px apart; related items inside a block use even
   gaps (e.g. heading → field → note at 16px). Left edges align exactly.
 - **Nav (top bar, every page, identical to the homepage):** "Port 502 Research" left (18px display),
