@@ -13,7 +13,7 @@ copy options only, without commentary.
 |---|---|
 | `index.html` | Home |
 | `feed/index.html` | Redirect to the homepage (the News page was removed Dec 30, 2026) |
-| `weekly/index.html` | OT Security Weekly Recap, newest week (linked from the bottom of the homepage); past weeks in `weekly/YYYY-MM-DD/` |
+| `weekly/index.html` | OT Security Weekly Recap, newest week (not linked from the homepage); past weeks in `weekly/YYYY-MM-DD/` |
 | `research/index.html` | Redirect to the homepage research list (`../#research`); the Research index page was removed Dec 30, 2026 |
 | `research/open-weight-ai/index.html` | Report: Open-Weight AI Models in Critical Infrastructure |
 | `research/ot-security-skills-2026/index.html` | Report: OT Security Job Market Analysis Q4 2026 (charts built in HTML/CSS) |
@@ -100,9 +100,8 @@ H1 matches every other page; the rest of the page uses deliberately smaller size
   two-line summary, cover thumbnail right, thin dividers). Each row is `<a data-report href="research/<slug>/">`.
   The first row is the newest report: "Read the latest" and the recap's "From Port 502" both read it.
 - About: two gray paragraphs.
-- "Weekly Recap" (`#recap`, between `<!--recap-->` markers, rewritten by `scripts/build_recap.py` each
-  Friday): dates, "Read the full recap →", and the week's top three stories in three columns (red
-  display numbers, title, source · date), each linking to `weekly/`.
+- The homepage does not show or link to the Weekly Recap (removed Dec 30, 2026); `build_recap.py` finds
+  no `<!--recap-->` markers there and leaves the homepage alone.
 - Footer: © 2026 Port 502; LinkedIn, Contact (modal). Subscribe and Contact modals, Cloudflare beacon.
 
 ## News feed
