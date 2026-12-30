@@ -106,6 +106,7 @@ H1 matches every other page; the rest of the page uses deliberately smaller size
   two-line summary, cover thumbnail right, thin dividers). Each row is `<a data-report href="research/<slug>/">`.
   The first row is the newest report: "Read the latest" reads it.
 - About: two gray paragraphs.
+- Subscribe panel (`.home-sub`): Mist `#E4EFF0` rounded panel, "Get new research by email", pill email field, source "home / section".
 - Footer: © 2026 Port 502; LinkedIn, Contact (modal). Subscribe and Contact modals, Cloudflare beacon.
 
 ## News feed
