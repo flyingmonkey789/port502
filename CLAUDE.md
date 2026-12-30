@@ -91,11 +91,10 @@ H1 matches every other page; the rest of the page uses deliberately smaller size
 - Hero: text left (H1 "Open research on the security of operational technology.", dek, black
   "Read the latest" (`#readLatest`, the page script points it at the first report in the research list,
   so it always opens the newest report) + outlined "Subscribe" button (`#heroSub`, opens the subscribe
-  modal), then "Published by Kamden Schewitz" linking to https://kamden.io). Right: sources graphic
-  `.h-net`, stretched to the exact height of the text column. Three aligned columns (4 / 3 staggered / 4)
-  of equal-width boxes, every box with a line icon; two vertical bus lines between columns, each box taps
-  the bus with a short horizontal line and a navy pin at the box edge (drawn by the page script, redrawn
-  on resize). Gray boxes glow in turn (Conference Talks red). Hidden at 640px and below.
+  modal), then "Published by Kamden Schewitz" linking to https://kamden.io). Right: photo `.h-img` (`assets/hero/powerline.jpg`, transmission tower
+  on a green hill under blue sky), square corners, `object-fit:cover`, stretched to the exact height of
+  the text column (top of H1 to bottom of byline; `contain:size;aspect-ratio:auto` keeps the photo from
+  setting the row height). Under 960px it drops below the text at 16:10; hidden at 640px and below.
 - "Research" (`#research`): every published report, newest first, as list rows (date left, title +
   two-line summary, cover thumbnail right, thin dividers). Each row is `<a data-report href="research/<slug>/">`.
   The first row is the newest report: "Read the latest" and the recap's "From Port 502" both read it.
