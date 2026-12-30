@@ -61,7 +61,9 @@ The look is minimal, single-column, editorial. Follow these unless asked otherwi
   `--acct` `#0E7A57` (text in the highlight color), `--mut` `#C4D3CE` (muted fills).
 - **Report covers:** flat illustration of the report's topic (e.g. controller rack + shield, merging
   buildings + coins, ID badge + résumés, server rack + chip + power tower), centered in the top part, with the
-  report title centered below it (never more than two lines; no other text). 2000×1125 JPG in `assets/covers/<slug>.jpg`; share image is the same art at 2400×1260 in
+  report title centered below it (never more than two lines; no other text). 2000×1125 JPG in `assets/covers/<slug>.jpg` (used as the report's own cover); an untitled
+  1200×675 thumbnail in `assets/covers/thumb/<slug>.jpg` (render without `title=1`) is used in the homepage
+  research list and "More research" cards; share image (titled) is the same art at 2400×1260 in
   `assets/og/og-<slug>-v6.jpg`. Backgrounds rotate in publish order: forest → mint → midnight → forest…
   (CISA = forest, Capital = mint, Job market = midnight, Open-weight = forest; the next report is mint).
   Rendered from `/home/claude/covers/alt/topic.html?title=1&i=<n>` (add `&h=840` for the share image); add a new
