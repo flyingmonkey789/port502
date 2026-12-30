@@ -41,10 +41,12 @@ The look is minimal, single-column, editorial. Follow these unless asked otherwi
   `960px` (sidebars drop below or hide), `520px` and `440px`. No horizontal page scroll at 320px+.
   - Home: featured report as a side-by-side card, the other reports as 3 cards across.
   - Research index: Published in 2 columns, In progress 4 across (2 under 960px, list on phones).
-  - Reports: article (left) + sticky Contents rail (280px, right). Under 960px the rail hides and
-    an inline copy of Contents (`.toc-inline`) shows above the article; keep both in sync.
-    "More research" is 3 cards across (rows on phones).
-- **Corners:** square everywhere except images and buttons. Each page ends its CSS with
+  - Reports (case-study layout): "← All research" back link, centered header (category pill, H1, dek,
+    4-cell meta grid: Category / Published / Read time / Data, centered "Summarize with AI"), wide cover,
+    then one centered 660px column: Contents card (`.toc-inline`), body, chart cards, takeaway cards,
+    source pills. No side rail. "More research" is 3 rounded cards across; subscribe is a rounded gray panel.
+    Styles are the "report redesign (case-study style)" block at the end of each report's last `<style>`.
+- **Corners:** square everywhere except images, buttons and the report pages' cards/panels. Each page ends its CSS with
   `*,*::before,*::after{border-radius:0 !important}`, then a "rounded images + pill buttons" block that
   rounds images (hero photo and report covers 14px; cover thumbnails 8px) and makes buttons pills (999px).
   Keep both, in that order, on every page and `weekly/_template.html`.

@@ -555,6 +555,47 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sa
 .top-links a.cta:hover,.btn-1:hover,button[type=submit]:hover{background:#14493F !important;border-color:#14493F !important;color:#fff !important}
 .btn-2,.btns button.btn-2,.ai-btn{background:#fff !important;color:#000 !important;border:1px solid var(--line) !important}
 .btn-2:hover,.btns button.btn-2:hover,.ai-btn:hover{background:var(--fill) !important;border-color:#D4D4D4 !important;color:#000 !important}
+
+/* ===== report redesign (case-study style) ===== */
+.r-grid{display:block !important;margin-top:28px}
+.r-main{max-width:none}
+.cs-back{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--subtle);text-decoration:none}
+.cs-back:hover{color:var(--text)}
+.cs-head{max-width:760px;margin:36px auto 0;text-align:center}
+.cs-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;background:var(--fill);color:var(--muted);font-size:13px;font-weight:500;border-radius:999px !important}
+.cs-eyebrow::before{content:"";width:7px;height:7px;background:#0B332C;border-radius:50% !important}
+.cs-head .r-title{margin:20px 0 0;text-wrap:balance}
+.cs-head .dek{max-width:620px;margin:16px auto 0;font-size:18px;line-height:1.6;color:var(--muted);text-wrap:balance}
+.cs-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:720px;margin:32px auto 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cs-meta div{padding:16px 8px;text-align:center}
+.cs-meta div+div{border-left:1px solid var(--line)}
+.cs-meta dt{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--subtle);margin-bottom:6px}
+.cs-meta dd{margin:0;font-size:15px;color:var(--text)}
+.cs-head .ai-bar{justify-content:center;gap:16px;margin:24px 0 0;padding:0;border:0}
+.cs-head .ai-label{font-size:14px;color:var(--subtle)}
+.r-cover{display:block;margin:44px 0 0;border-radius:20px !important}
+.toc-inline{display:block !important;max-width:660px;margin:56px auto 0 !important;border:0 !important;background:var(--fill) !important;border-radius:14px !important}
+.r-body{max-width:660px;margin:48px auto 0}
+.r-body>p,.r-sec>p{font-size:17px;line-height:1.8;color:#333}
+.r-sec{margin-top:56px}
+.r-sec h2{font-size:24px}
+.r-method{padding:20px 22px;background:var(--fill);border-radius:14px !important;font-size:16px !important}
+.ch{padding:22px 22px 18px;background:#fff;border:1px solid var(--line);border-radius:14px !important}
+.takeaways li{padding:18px 20px !important;background:#fff;border:1px solid var(--line);border-radius:12px !important}
+.takeaways li+li{margin-top:12px}
+.takeaways li>span:first-child{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:#0B332C;color:#fff !important;font-size:12px;border-radius:50% !important}
+.r-sources a{display:inline-flex;padding:5px 12px;background:var(--fill);border-radius:999px !important;text-decoration:none}
+.mr{max-width:none;margin-top:96px;padding-top:40px;border-top:1px solid var(--line)}
+.mr li a{padding:12px;border:1px solid var(--line);border-radius:14px !important;transition:border-color .2s,transform .2s,box-shadow .2s}
+.mr li a:hover{border-color:#D4D4D4;transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.sub{padding:40px !important;background:var(--fill);border:0 !important;border-radius:20px !important}
+.ch{padding:22px 22px 18px !important;background:#fff !important;border:1px solid var(--line) !important;border-radius:14px !important}
+.r-sources li{border:0 !important;padding:0 !important;background:none !important}
+.mr li a{display:flex !important;flex-direction:column;gap:0;padding:10px 10px 16px !important;height:100%}
+.mr .mr-b{padding:0 6px}
+.mr .mr-d{margin-top:12px}
+.sub-f input[type=email]{border-radius:999px !important;padding:0 18px !important}
+@media (max-width:760px){.cs-head .ai-bar{flex-direction:column;align-items:center;gap:12px}.cs-head .ai-btns{justify-content:center}.cs-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.cs-meta div:nth-child(3){border-left:0}.cs-meta div:nth-child(n+3){border-top:1px solid var(--line)}.r-cover{border-radius:16px !important}.r-body>p,.r-sec>p{font-size:16px}.sub{padding:28px 22px !important}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://port502.com/research/ot-security-skills-2026/#report","headline":"OT Security Job Market Analysis Q4 2026","description":"A data-driven analysis of 500 U.S. OT and ICS cybersecurity job postings, examining hiring trends, salary insights, and which skills are in demand.","url":"https://port502.com/research/ot-security-skills-2026/","mainEntityOfPage":"https://port502.com/research/ot-security-skills-2026/","image":["https://port502.com/assets/og/og-ot-security-skills-2026-v5.jpg"],"datePublished":"2026-11-25T15:28:16-05:00","dateModified":"2026-12-08T19:53:00-05:00","author":{"@id":"https://port502.com/#org"},"publisher":{"@type":"Organization","@id":"https://port502.com/#org","name":"Port 502","url":"https://port502.com/","logo":{"@type":"ImageObject","url":"https://port502.com/assets/logo-502.png","width":800,"height":800},"sameAs":["https://www.linkedin.com/company/port-502"]},"inLanguage":"en","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Research","item":"https://port502.com/research/"},{"@type":"ListItem","position":2,"name":"OT Security Job Market Analysis Q4 2026","item":"https://port502.com/research/ot-security-skills-2026/"}]}]}</script>
 </head>
@@ -570,10 +611,12 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sa
 
   <div class="r-grid">
   <div class="r-main">
-  <p class="crumbs"><a href="../../#research">Research</a><span>/</span><span>Report</span></p>
+  <a class="cs-back" href="../../#research">← All research</a>
+  <header class="cs-head">
+  <span class="cs-eyebrow">Investment</span>
   <h1 class="r-title">OT Security Job Market Analysis Q4 2026</h1>
   <p class="dek">A data-driven analysis of 500 U.S. OT and ICS cybersecurity job postings, examining hiring trends, salary insights, and which skills are in demand.</p>
-  <p class="r-meta">Investment · November 2026 · 6 min read</p>
+  <dl class="cs-meta"><div><dt>Category</dt><dd>Investment</dd></div><div><dt>Published</dt><dd>Nov 25, 2026</dd></div><div><dt>Read time</dt><dd>6 min</dd></div><div><dt>Data</dt><dd>500 job postings</dd></div></dl>
 
   <div class="ai-bar" role="group" aria-label="Summarize this report with an AI assistant">
     <span class="ai-label">Summarize with AI</span>
@@ -583,6 +626,7 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sa
       <a class="ai-btn" data-ai="copilot" href="https://copilot.microsoft.com/" target="_blank" rel="noopener">Copilot<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
     </div>
   </div>
+  </header>
 
   <span class="r-cover p-cover" role="img" aria-label="4% of OT security job postings are entry level" style="background-image:url('../../assets/covers/ot-security-skills-2026.jpg')"></span>
 
@@ -638,12 +682,6 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sa
         </section>
   </article>
   </div>
-  <aside class="r-rail">
-  <details class="toc" open>
-    <summary>Contents</summary>
-    <ol><li><a href="#industry"><span>01</span>Industry breakdown</a></li><li><a href="#seniority"><span>02</span>Seniority breakdown</a></li><li><a href="#titles"><span>03</span>Job titles and IT/OT breakdown</a></li><li><a href="#pay"><span>04</span>Salary and pay</a></li><li><a href="#raises"><span>05</span>What raises pay</a></li><li><a href="#conclusion"><span>06</span>Conclusion</a></li></ol>
-  </details>
-  </aside>
   </div>
 
   <section class="mr" aria-labelledby="mr-h">
