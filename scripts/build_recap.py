@@ -135,9 +135,9 @@ def story(i: dict, with_category: bool = False) -> str:
 
 
 def latest_research() -> dict | None:
-    """First published report on research/index.html."""
-    s = (ROOT / "research/index.html").read_text()
-    m = re.search(r'<a class="feat" href="\.\./research/([^/"]+)/".*?<span class="feat-t">(.*?)</span>\s*<span class="feat-d">(.*?)</span>', s, re.S)
+    """Newest report: the first item in the homepage research list."""
+    s = (ROOT / "index.html").read_text()
+    m = re.search(r'<a data-report href="research/([^/"]+)/">.*?<span class="rs-t">(.*?)</span><span class="rs-p">(.*?)</span>', s, re.S)
     if not m:
         return None
     return {"slug": m.group(1), "title": m.group(2).strip(), "desc": m.group(3).strip()}
@@ -176,7 +176,7 @@ def build(feed: list[dict], mon: dt.date) -> None:
         chosen = pick(pool, PER_CATEGORY, top)
         if not chosen:
             continue
-        more = (f'<a class="wk-more" href="{R}feed/">See all in the Live Feed →</a>' if len(pool) > len(chosen) else "")
+        more = ""
         cats += (f'    <section class="wk-sec">\n      <h2 class="wk-h">{c}</h2>\n'
                  f'      <ul class="wk-list">{"".join(story(i) for i in chosen)}</ul>{more}\n    </section>\n\n')
 
@@ -226,7 +226,7 @@ def build(feed: list[dict], mon: dt.date) -> None:
     if key == newest:
         # The landing page is the newest week; its canonical points at the dated page.
         (WEEKLY / "index.html").write_text(render("../", f"{SITE}/weekly/{key}/"))
-        update_home(label, len(week_all), counts, picks.get("brief") or [i.get("summary") or i["title"] for i in top])
+        update_home(label, top)
     add_to_sitemap(f"{SITE}/weekly/{key}/", sun, "0.6")
     add_to_sitemap(f"{SITE}/weekly/", sun, "0.8", replace_lastmod=(key == newest))
     refresh_past()
@@ -262,24 +262,23 @@ def refresh_past() -> None:
             path.write_text(s2)
 
 
-def update_home(label: str, total: int, counts: Counter, brief: list[str]) -> None:
-    """Write the Weekly Intelligence block on the homepage (between <!--intel--> markers).
-    The brief comes from picks.json "brief" (three sentences, two lines each on desktop);
-    without one it falls back to the top three stories' summaries."""
-    mx = max(counts.values())
-    bars = "".join(f'<li><span>{c}</span><span class="hr-bt"><i style="width:{counts[c] / mx * 100:.0f}%"></i></span><b>{counts[c]}</b></li>'
-                   for c in CATEGORIES if counts[c])
-    items = "".join(f'<li><span class="hr-n">0{n}</span><span>{E(t)}</span></li>' for n, t in enumerate(brief[:3], 1))
-    block = f'''<!--intel-->
-  <section class="os hr" id="recap" aria-labelledby="hrH">
-    <div class="hr-head"><h2 class="os-h" id="hrH">Weekly Intelligence</h2><a class="hn-all" href="weekly/">Read the full recap →</a></div>
-    <p class="hr-sub"><b>{label}</b></p>
-    <div class="hrE"><div class="hr-box"><h3 class="hr-bh">This week in numbers</h3><ul class="hr-bars">{bars}</ul><p class="hr-note">Source: Port 502 Live Feed</p></div><div class="hr-box"><h3 class="hr-bh">The week in brief</h3><ol class="hr-br">{items}</ol></div></div>
-  </section>
-  <!--/intel-->'''
+def update_home(label: str, top: list[dict]) -> None:
+    """Write the Weekly Recap block at the bottom of the homepage (between <!--recap--> markers):
+    the week's dates and its top three stories, each linking to the full recap."""
+    items = "".join(
+        f'<li><a href="weekly/"><span class="rc-n">0{n}</span><span class="rc-t">{E(i["title"])}</span>'
+        f'<span class="rc-m">{E(i.get("source", ""))} · {day(i)}</span></a></li>'
+        for n, i in enumerate(top[:3], 1))
+    block = f'''<!--recap-->
+    <section id="recap" aria-labelledby="rcH">
+      <div class="rc-head"><h2 id="rcH">Weekly Recap</h2><a class="rc-all" href="weekly/">Read the full recap →</a></div>
+      <p class="rc-sub">{label}</p>
+      <ol class="rc-list">{items}</ol>
+    </section>
+    <!--/recap-->'''
     home = ROOT / "index.html"
     s = home.read_text()
-    home.write_text(re.sub(r"<!--intel-->.*?<!--/intel-->", lambda m: block, s, count=1, flags=re.S))
+    home.write_text(re.sub(r"<!--recap-->.*?<!--/recap-->", lambda m: block, s, count=1, flags=re.S))
 
 
 def add_to_sitemap(url: str, lastmod: dt.date, priority: str, replace_lastmod: bool = False) -> None:

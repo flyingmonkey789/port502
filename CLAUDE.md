@@ -12,9 +12,9 @@ copy options only, without commentary.
 | Path | Page |
 |---|---|
 | `index.html` | Home |
-| `feed/index.html` | OT security news (nav label: "News") |
-| `weekly/index.html` | OT Security Weekly Recap, newest week (not in the nav); past weeks in `weekly/YYYY-MM-DD/` |
-| `research/index.html` | Research index (H1: "OT Security Reports") |
+| `feed/index.html` | Redirect to the homepage (the News page was removed Dec 30, 2026) |
+| `weekly/index.html` | OT Security Weekly Recap, newest week (linked from the bottom of the homepage); past weeks in `weekly/YYYY-MM-DD/` |
+| `research/index.html` | Redirect to the homepage research list (`../#research`); the Research index page was removed Dec 30, 2026 |
 | `research/open-weight-ai/index.html` | Report: Open-Weight AI Models in Critical Infrastructure |
 | `research/ot-security-skills-2026/index.html` | Report: OT Security Job Market Analysis Q4 2026 (charts built in HTML/CSS) |
 | `research/ot-security-capital-ma-2026/index.html` | Report: 2026 OT Security Capital & M&A Analysis (built by a script; tables stack on phones) |
@@ -74,63 +74,42 @@ The look is minimal, single-column, editorial. Follow these unless asked otherwi
   never dark text on a dark background. Watch the global `button:hover` rule.
 - **Spacing:** sections are ~64px apart; related items inside a block use even
   gaps (e.g. heading → field → note at 16px). Left edges align exactly.
-- **Nav (top bar, every page, identical to the homepage):** "Port 502 Research" left (18px display);
-  right: Research, News (links to `feed/`), and a black **Subscribe** button that opens a centered modal.
-  The bar sits 24px from the top (`.top{padding:24px 0}`, `.wrap{padding-top:0}`); links 34px tall,
-  14px, 4px apart. The current page link gets `aria-current="page"` (Research on research pages,
-  News on the feed; none on Recap pages). Under 640px the text links hide and a square menu button
-  (`#menuBtn`) opens an accordion (`#mnav`) with Home, Research, News. The shared nav CSS is the
-  "nav: mirrors the homepage exactly" block at the end of each page's last `<style>`; keep it in sync
-  on every page (and `weekly/_template.html`). The Recap is no longer in the nav.
-- **Footer:** "© 2026 Port 502" left; Research, News, LinkedIn, Contact right
+- **Nav (top bar, every page, identical to the homepage):** "Port 502 Research" left (18px display),
+  links home; right: only the black **Subscribe** button (opens the centered modal). The bar sits 24px
+  from the top (`.top{padding:24px 0}`, `.wrap{padding-top:0}`). The menu button and `#mnav` markup
+  remain but are hidden on every page (`.menu-btn,.mnav{display:none !important}`). The shared nav CSS
+  is the "nav: mirrors the homepage exactly" block at the end of each page's last `<style>`; keep it in
+  sync on every page (and `weekly/_template.html`).
+- **Footer:** "© 2026 Port 502" left; LinkedIn, Contact right
   (Contact is a `<button>` styled exactly like the footer links). Contact opens a modal form (`#contactModal`).
 - Keep things simple: Kamden prefers fewer elements, plain copy, no busy meta lines.
 
 ## Home page (top to bottom)
 
-Simple homepage (replaced the long version on Dec 22, 2026). Nav on this page: Research, News
-(links to `feed/`), Subscribe; phone menu: Home, Research, News.
 H1 matches every other page; the rest of the page uses deliberately smaller sizes.
 
 - Hero: text left (H1 "Open research on the security of operational technology.", dek, black
-  "Read the research" + outlined "Read the news", then "Published by Kamden Schewitz" linking to
-  https://kamden.io). Right: sources graphic `.h-net`, stretched to the exact height of the text
-  column (top of H1 to bottom of byline). Three aligned columns (4 / 3 staggered / 4) of equal-width
-  boxes, every box with a line icon; two vertical bus lines between columns, each box taps the bus
-  with a short horizontal line and a navy pin at the box edge (drawn by the page script, redrawn on
-  resize). Gray boxes glow in turn (Conference Talks red). Hidden at 640px and below.
-- Offerings: two stacked full-width gray cards, staggered: Research (text left, navy dot-grid panel
-  right with a "Fix availability" chart card + 65% chip) and News (sky panel left with a Live Feed
-  card + "Updated hourly" chip, text right). Each: title →, description, 4 checkmarks. 28px apart.
-- About: two gray paragraphs (first two of the About copy below).
-- Footer: © 2026 Port 502; Research, News, LinkedIn, Contact (modal).
-- Subscribe and Contact modals, Cloudflare beacon as on other pages.
-- The Weekly Intelligence block, Insights reel and Latest news strip were removed from the
-  homepage; `build_recap.py`'s homepage update finds no `<!--intel-->` markers and changes nothing.
+  "Read the latest" (`#readLatest`, the page script points it at the first report in the research list,
+  so it always opens the newest report) + outlined "Subscribe" button (`#heroSub`, opens the subscribe
+  modal), then "Published by Kamden Schewitz" linking to https://kamden.io). Right: sources graphic
+  `.h-net`, stretched to the exact height of the text column. Three aligned columns (4 / 3 staggered / 4)
+  of equal-width boxes, every box with a line icon; two vertical bus lines between columns, each box taps
+  the bus with a short horizontal line and a navy pin at the box edge (drawn by the page script, redrawn
+  on resize). Gray boxes glow in turn (Conference Talks red). Hidden at 640px and below.
+- "Research" (`#research`): every published report, newest first, as list rows (date left, title +
+  two-line summary, cover thumbnail right, thin dividers). Each row is `<a data-report href="research/<slug>/">`.
+  The first row is the newest report: "Read the latest" and the recap's "From Port 502" both read it.
+- About: two gray paragraphs.
+- "Weekly Recap" (`#recap`, between `<!--recap-->` markers, rewritten by `scripts/build_recap.py` each
+  Friday): dates, "Read the full recap →", and the week's top three stories in three columns (red
+  display numbers, title, source · date), each linking to `weekly/`.
+- Footer: © 2026 Port 502; LinkedIn, Contact (modal). Subscribe and Contact modals, Cloudflare beacon.
 
-## News feed (`feed/`)
+## News feed
 
-- Data comes from the OT Wire pipeline in **flyingmonkey789/ot-news-wire**
-  (hourly GitHub Action → `docs/feed.json`).
-- The page embeds a snapshot, then fetches live data from
-  `https://otnewswire.com/feed.json`, falling back to
-  `https://raw.githubusercontent.com/flyingmonkey789/ot-news-wire/main/docs/feed.json`.
-- Item fields: `url, published, category, source, sector, title, summary, image`.
-  Categories come from the data (currently Incidents, Policy, Technology,
-  Research, Advisory). Filter chips are built from the data: one full-width row
-  on desktop, an even 3-column grid at 600px and below (2 columns at 360px and below). No
-  horizontal scrolling and no lone chip on its own line.
-- Layout: filters span the card column and search sits over the sidebar; the 12 newest stories as cards in two
-  columns (16:9 image, category + sector tags, title, 3-line summary, bold full date + source),
-  with a non-scrolling "More stories" sidebar listing the next 19 (date, title, source). A
-  full-width "Load more stories" button adds 12 cards at a time. One column under 960px for the sidebar,
-  one card column at 600px and below.
-- Images: the pipeline stores each story's `og:image` as `image` (cached per story; `images` /
-  `image_lookups_per_run` in its `config.yaml`). Stories without one get a navy tile showing
-  the source (sky) and category (white). Images load from the publishers' sites.
-- "Take it with you" uses the RSS feed `https://otnewswire.com/feed.xml`.
-- "How it works" modal: Aggregate Agent, Correlation Agent, Publishing Agent.
-  Do not mention "502 Engine" on this page.
+- The News page (`feed/`) was removed; `feed/index.html` redirects home. Stories still come from the
+  OT Wire pipeline in **flyingmonkey789/ot-news-wire** (`https://otnewswire.com/feed.json`, fallback
+  raw GitHub `docs/feed.json`; RSS `https://otnewswire.com/feed.xml`), which feeds the Weekly Recap.
 
 ## Weekly Recap (`weekly/`)
 
@@ -142,8 +121,7 @@ H1 matches every other page; the rest of the page uses deliberately smaller size
   Edit the template, not the generated pages.
 - Page: H1 "OT Security Weekly Recap", dek "Making sense of the week's most important OT security
   developments.", date range + stories tracked → "Top three this week" (numbered 01–03) → one H2 per
-  category (Incidents, Research, Policy, Technology, Advisory), max 5 stories each, no counts, with
-  "See all in the Live Feed →" when trimmed → "From Port 502" (newest report on the research index)
+  category (Incidents, Research, Policy, Technology, Advisory), max 5 stories each, no counts → "From Port 502" (newest report: first row of the homepage research list)
   → subscribe. Right rail: "This week in numbers" (bars by category, Incidents red) then "Past recaps"
   (every other week, newest first; rewritten on all recap pages each build between `<!--past-->` markers).
   Archive starts with Oct 23–29, 2026 (the feed has no earlier weeks).
@@ -154,17 +132,12 @@ H1 matches every other page; the rest of the page uses deliberately smaller size
 
 ## Research
 
-- `research/index.html`: filter chips (All, Risk, Response, Investment),
-  "Published" card(s), "In progress" grid (2 columns; compact list on phones).
-  In-progress art: flat brand-color tiles with a faint dot grid (`.b-ink`, `.b-white`, `.b-red`,
-  `.b-sky`, in cover rotation order) and the area tag; no gradients or extra labels.
-  Keep in-progress titles ~22–27 characters and descriptions ~89–90 characters
-  so each card wraps to the same number of lines.
 - **Adding a report:**
   1. Copy `research/open-weight-ai/` to `research/<slug>/`, replace content.
   2. Make the big-number cover (next color in the rotation) and save it to `assets/covers/<slug>.jpg`.
-  3. Move the topic from "In progress" to "Published" on `research/index.html`.
-  4. Update the "Research" featured card on `index.html`.
+  3. Add a row for it at the top of the homepage research list (`#research` in `index.html`):
+     date, title, two-line summary, cover thumbnail. The first row is treated as the newest report.
+  4. (Reports' breadcrumb "Research" links to `../../#research`.)
   5. In the report, set `CANONICAL` in the "Summarize with AI" script to
      `https://port502.com/research/<slug>/`.
   6. Add the report's URL to `sitemap.xml` (with today's `lastmod`) and a line to `llms.txt`.

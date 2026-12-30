@@ -1,6 +1,6 @@
 # Port 502
 
-> Port 502 publishes open research on the security of operational technology (OT) and industrial control systems (ICS). Its data-driven reports and daily news feed are for the people who protect, build, and fund critical infrastructure. Reports are built from aggregate findings across hundreds of public sources, such as government advisories, threat research, regulatory filings, and funding data. All research is free to read.
+> Port 502 publishes open research on the security of operational technology (OT) and industrial control systems (ICS). Its data-driven reports and Weekly Recap are for the people who protect, build, and fund critical infrastructure. Reports are built from aggregate findings across hundreds of public sources, such as government advisories, threat research, regulatory filings, and funding data. All research is free to read.
 
 Each report states its data source, period, and limits in a methodology section. When citing a figure, link the report it comes from and note its data period.
 
@@ -13,15 +13,13 @@ Each report states its data source, period, and limits in a methodology section.
 
 ## News
 
-- [OT Security News Feed](https://port502.com/feed/): A daily, filterable feed of OT and ICS security news covering CISA advisories, incidents, regulation, research, and market moves.
 - [OT Security Weekly Recap](https://port502.com/weekly/): every Friday, the top three OT security stories of the past week and the top five in incidents, research, policy, technology and advisories, with links to the original sources. Past weeks live at https://port502.com/weekly/YYYY-MM-DD/.
-- [RSS feed](https://otnewswire.com/feed.xml): The same stories as RSS.
+- [RSS feed](https://otnewswire.com/feed.xml): The OT security stories behind the recap, as RSS.
 - [JSON feed](https://otnewswire.com/feed.json): The same stories as JSON, with fields url, published, category, source, sector, title, and summary.
 
 ## Site
 
-- [Home](https://port502.com/): Overview of Port 502 and the latest research.
-- [Research index](https://port502.com/research/): All published reports and research in progress.
+- [Home](https://port502.com/): All published research, newest first, and the latest Weekly Recap.
 
 ## Optional
 
