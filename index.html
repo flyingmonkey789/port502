@@ -246,6 +246,12 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 .btn-2,.btns button.btn-2,.ai-btn{background:#fff !important;color:#000 !important;border:1px solid var(--line) !important}
 .btn-2:hover,.btns button.btn-2:hover,.ai-btn:hover{background:var(--fill) !important;border-color:#D4D4D4 !important;color:#000 !important}
 @media (max-width:1099px){.h1-br{display:none}}
+
+/* rounded modals */
+#subModal,#contactModal{border-radius:20px !important;overflow:hidden}
+#subModal input[type=email],#contactModal input:not([type=hidden]):not([type=submit]){border-radius:999px !important}
+#contactModal textarea{border-radius:14px !important}
+#subModal button[aria-label*="lose" i],#contactModal button[aria-label*="lose" i],#subModal .x,#contactModal .x,#subModal .close,#contactModal .close{border-radius:50% !important}
 </style>
 </head>
 <body>
