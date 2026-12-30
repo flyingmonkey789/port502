@@ -95,7 +95,7 @@ The look is minimal, single-column, editorial. Follow these unless asked otherwi
 
 H1 matches every other page; the rest of the page uses deliberately smaller sizes.
 
-- Hero: text left (H1 "Open research on the security of operational technology.", dek, black
+- Hero: text left (wider column, `1.68fr 1fr`, so the H1 fits on two lines at 1100px+) (H1 "Open research on the security of operational technology.", dek, black
   "Read the latest" (`#readLatest`, the page script points it at the first report in the research list,
   so it always opens the newest report) + outlined "Subscribe" button (`#heroSub`, opens the subscribe
   modal), then "Published by Kamden Schewitz" linking to https://kamden.io). Right: photo `.h-img` (`assets/hero/powerline.jpg`, transmission tower
