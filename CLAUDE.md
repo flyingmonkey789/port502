@@ -13,7 +13,7 @@ copy options only, without commentary.
 |---|---|
 | `index.html` | Home |
 | `feed/index.html` | Redirect to the homepage (the News page was removed Dec 30, 2026) |
-| `weekly/index.html` | OT Security Weekly Recap, newest week (not linked from the homepage); past weeks in `weekly/YYYY-MM-DD/` |
+| `weekly/index.html` | Redirect to the homepage (the Weekly Recap was deleted Dec 30, 2026) |
 | `research/index.html` | Redirect to the homepage research list (`../#research`); the Research index page was removed Dec 30, 2026 |
 | `research/open-weight-ai/index.html` | Report: Open-Weight AI Models in Critical Infrastructure |
 | `research/ot-security-skills-2026/index.html` | Report: OT Security Job Market Analysis Q4 2026 (charts built in HTML/CSS) |
@@ -43,13 +43,13 @@ The look is minimal, single-column, editorial. Follow these unless asked otherwi
   - Research index: Published in 2 columns, In progress 4 across (2 under 960px, list on phones).
   - Reports (case-study layout): "← All research" back link, centered header (category pill, H1, dek,
     4-cell meta grid: Category / Published / Read time / Data, centered "Summarize with AI"), wide cover,
-    then one centered 660px column: Contents card (`.toc-inline`), body, chart cards, takeaway cards,
+    then one centered 780px column: Contents card (`.toc-inline`), body, chart cards, takeaway cards,
     source pills. No side rail. "More research" is 3 rounded cards across; subscribe is a rounded gray panel.
     Styles are the "report redesign (case-study style)" block at the end of each report's last `<style>`.
 - **Corners:** square everywhere except images, buttons and the report pages' cards/panels. Each page ends its CSS with
   `*,*::before,*::after{border-radius:0 !important}`, then a "rounded images + pill buttons" block that
   rounds images (hero photo and report covers 14px; cover thumbnails 8px) and makes buttons pills (999px).
-  Keep both, in that order, on every page and `weekly/_template.html`.
+  Keep both, in that order, on every page.
 - **Color:** black, white and grays only.
   `--text:#000` `--ink:#262626` `--muted:#525252` `--subtle:#737373`
   `--line:#E5E5E5` `--fill:#F2F2F2` `--surface:#FAFAFA`.
@@ -57,8 +57,8 @@ The look is minimal, single-column, editorial. Follow these unless asked otherwi
 - **Image palette (covers, share images, social graphics):** Deep Forest `#0B332C`, Electric Mint
   `#4FE8A8`, Midnight Blue `#0B1D3A` (white for text). Covers: forest bg with mint number and near-white
   label; mint bg with forest number and label; midnight bg with white number and pale-mint label.
-  (The older navy/red/sky palette, ink `#0B1F3A`, red `#D7263D`, sky `#9CC3E6`, is still used by the
-  charts inside the reports.)
+  Report charts use `--c1` forest `#0B332C` (primary), `--acc` `#1FAF78` (highlight/negative fills),
+  `--acct` `#0E7A57` (text in the highlight color), `--mut` `#C4D3CE` (muted fills).
 - **Report covers:** big-number style: only a headline stat and a one-line label (no eyebrow,
   source line or accent bar), 2000×1125 JPG in `assets/covers/<slug>.jpg`. The share image
   uses the same design at 2400×1260.
@@ -86,7 +86,7 @@ The look is minimal, single-column, editorial. Follow these unless asked otherwi
   from the top (`.top{padding:24px 0}`, `.wrap{padding-top:0}`). The menu button and `#mnav` markup
   remain but are hidden on every page (`.menu-btn,.mnav{display:none !important}`). The shared nav CSS
   is the "nav: mirrors the homepage exactly" block at the end of each page's last `<style>`; keep it in
-  sync on every page (and `weekly/_template.html`).
+  sync on every page.
 - **Footer:** "© 2026 Port 502" left; LinkedIn, Contact right
   (Contact is a `<button>` styled exactly like the footer links). Contact opens a modal form (`#contactModal`).
 - Keep things simple: Kamden prefers fewer elements, plain copy, no busy meta lines.
@@ -104,36 +104,15 @@ H1 matches every other page; the rest of the page uses deliberately smaller size
   setting the row height). Under 960px it drops below the text at 16:10; hidden at 640px and below.
 - "Research" (`#research`): every published report, newest first, as list rows (date left, title +
   two-line summary, cover thumbnail right, thin dividers). Each row is `<a data-report href="research/<slug>/">`.
-  The first row is the newest report: "Read the latest" and the recap's "From Port 502" both read it.
+  The first row is the newest report: "Read the latest" reads it.
 - About: two gray paragraphs.
-- The homepage does not show or link to the Weekly Recap (removed Dec 30, 2026); `build_recap.py` finds
-  no `<!--recap-->` markers there and leaves the homepage alone.
 - Footer: © 2026 Port 502; LinkedIn, Contact (modal). Subscribe and Contact modals, Cloudflare beacon.
 
 ## News feed
 
 - The News page (`feed/`) was removed; `feed/index.html` redirects home. Stories still come from the
   OT Wire pipeline in **flyingmonkey789/ot-news-wire** (`https://otnewswire.com/feed.json`, fallback
-  raw GitHub `docs/feed.json`; RSS `https://otnewswire.com/feed.xml`), which feeds the Weekly Recap.
-
-## Weekly Recap (`weekly/`)
-
-- Built by `scripts/build_recap.py` from the OT Wire feed. Weeks run Friday–Thursday; the
-  GitHub Action `.github/workflows/weekly-recap.yml` builds the week just ended every Friday at 14:17 UTC
-  (9:17 am ET) and commits it. Run it by hand from the Actions tab ("Run workflow", optional week).
-- Output: `weekly/<friday>/index.html` (permanent) and `weekly/index.html` (newest week), both
-  rendered from `weekly/_template.html` (`{{R}}` = relative root). Adds the week to `sitemap.xml`.
-  Edit the template, not the generated pages.
-- Page: H1 "OT Security Weekly Recap", dek "Making sense of the week's most important OT security
-  developments.", date range + stories tracked → "Top three this week" (numbered 01–03) → one H2 per
-  category (Incidents, Research, Policy, Technology, Advisory), max 5 stories each, no counts → "From Port 502" (newest report: first row of the homepage research list)
-  → subscribe. Right rail: "This week in numbers" (bars by category, Incidents red) then "Past recaps"
-  (every other week, newest first; rewritten on all recap pages each build between `<!--past-->` markers).
-  Archive starts with Oct 23–29, 2026 (the feed has no earlier weeks).
-- Ranking: impact words, primary sources and named sectors score higher; near-duplicate titles
-  of the same event are skipped. Overrides in `weekly/picks.json` keyed by the week's first Friday:
-  `top` (three urls, in order) and `exclude` (urls to drop, e.g. other coverage of a top story).
-  To change a week: edit picks.json, then run the workflow for that week.
+  raw GitHub `docs/feed.json`; RSS `https://otnewswire.com/feed.xml`).
 
 ## Research
 
