@@ -256,6 +256,13 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 /* hero CTA 2: Mist */
 .btn-2,.btns button.btn-2{background:#E4EFF0 !important;border-color:#E4EFF0 !important;color:#000 !important}
 .btn-2:hover,.btns button.btn-2:hover{background:#D3E4E6 !important;border-color:#D3E4E6 !important}
+
+/* homepage subscribe panel (Mist) */
+.home-sub{margin:0 0 72px;padding:40px;background:#E4EFF0;border-radius:20px !important}
+.home-sub .sub-t{margin:0;font-family:var(--display);font-size:20px;line-height:1.25;font-weight:500;color:var(--text);letter-spacing:0}
+.home-sub .sub-f{margin-top:16px;max-width:560px}
+.home-sub .sub-f input[type=email]{border-radius:999px !important;padding:0 18px !important;border-color:#D3E4E6}
+@media (max-width:520px){.home-sub{padding:28px 22px}}
 </style>
 </head>
 <body>
@@ -294,6 +301,15 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
       <h2 id="aboutH">About</h2>
       <p>Port 502 Research is an independent research publication exploring the developments, threats, and trends shaping the operational technology security landscape.</p>
       <p>Powered by the Port 502 Engine, we draw on hundreds of sources across the web to connect information and surface insights across industrial cybersecurity, emerging threats, market intelligence, and industry developments.</p>
+    </section>
+
+    <section id="subscribe" class="sub home-sub">
+      <h2 class="sub-t">Get new research by email</h2>
+      <form class="sub-f" action="https://formspree.io/f/maejnrgr" method="POST">
+        <input type="email" name="email" required placeholder="you@company.com" aria-label="Email address" autocomplete="email"><input type="hidden" name="source" value="home / section"><input type="hidden" name="_subject" value="New Port 502 subscriber"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="sub-n">One email when new research is published. Unsubscribe anytime.</p>
     </section>
   </main>
 
