@@ -144,10 +144,7 @@ H1 matches every other page; the rest of the page uses deliberately smaller size
   (`assets/about/kamden.jpg`, `.ab-img`, 14px corners; a small script sizes it to the exact height of the text;
   under 900px it sits above the text at 120px). "Kamden Schewitz" links to https://www.linkedin.com/in/kschewitz.
   "Port 502 Research is an independent research publication operated by Kamden Schewitz. The research
-  explores the developments, threats, and trends shaping the OT and ICS security landscape." / "Powered by a
-  custom context and retrieval engine, Port 502 draws on hundreds of sources across the web to connect
-  information, identify emerging patterns, and surface actionable insights across industrial cybersecurity,
-  emerging threats, market intelligence, and broader industry developments."
+  explores the developments, threats, and trends shaping the OT and ICS security landscape." / "Port 502 draws on hundreds of sources across the web to connect developments across industrial cybersecurity, emerging threats, market intelligence, and industry trends."
 - Only state numbers that can be backed up. Cite sources for every statistic.
 - Don't reuse real company logos or trademarked marks in artwork.
 
