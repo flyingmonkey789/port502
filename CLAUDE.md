@@ -143,8 +143,10 @@ H1 matches every other page; the rest of the page uses deliberately smaller size
 - Home About section: "About" heading, then two gray paragraphs (up to 650px) with Kamden's photo flush with the page's right edge
   (`assets/about/kamden.jpg`, `.ab-img`, 14px corners; a small script sizes it to the exact height of the text;
   under 900px it sits above the text at 120px; hidden at 640px and below). "Kamden Schewitz" links to https://www.linkedin.com/in/kschewitz.
-  "Port 502 Research is an independent research publication operated by Kamden Schewitz. The research
-  explores the developments, threats, and trends shaping the OT and ICS security landscape." / "Port 502 draws on hundreds of sources across the web to connect developments across industrial cybersecurity, emerging threats, market intelligence, and industry trends."
+  "Port 502 Research is an independent publication operated by Kamden Schewitz, covering the developments,
+  emerging threats, and market trends shaping OT and ICS security." / "Drawing on hundreds of sources across
+  the web, Port 502 connects the dots across industrial cybersecurity to deliver a broader perspective on an
+  evolving industry."
 - Only state numbers that can be backed up. Cite sources for every statistic.
 - Don't reuse real company logos or trademarked marks in artwork.
 
