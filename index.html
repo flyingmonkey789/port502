@@ -277,7 +277,8 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 @media (max-width:900px){.ab-row{flex-direction:column-reverse;gap:20px}.ab-text{flex:none}.ab-img{width:120px !important;height:auto !important}}
 
 /* research list: cover on the left */
-.rsB a{grid-template-columns:200px 140px minmax(0,1fr) !important;grid-template-areas:"cov d t"}
+.rsB a{grid-template-columns:200px minmax(0,1fr) auto !important;grid-template-areas:"cov t d"}
+.rsB .rs-d{text-align:right;white-space:nowrap}
 .rsB .rs-cov{grid-area:cov;order:0 !important}
 .rsB .rs-d{grid-area:d}
 .rsB a>span:nth-child(2){grid-area:t}
