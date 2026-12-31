@@ -275,6 +275,14 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 .ab-text a:hover{color:var(--text)}
 .ab-img{display:block;flex:none;width:200px;height:auto;align-self:flex-start;object-fit:cover;border-radius:14px !important}
 @media (max-width:900px){.ab-row{flex-direction:column-reverse;gap:20px}.ab-text{flex:none}.ab-img{width:120px !important;height:auto !important}}
+
+/* research list: cover on the left */
+.rsB a{grid-template-columns:200px 140px minmax(0,1fr) !important;grid-template-areas:"cov d t"}
+.rsB .rs-cov{grid-area:cov;order:0 !important}
+.rsB .rs-d{grid-area:d}
+.rsB a>span:nth-child(2){grid-area:t}
+@media (max-width:860px){.rsB a{grid-template-columns:160px minmax(0,1fr) !important;grid-template-areas:"cov d" "cov t";row-gap:6px !important}.rsB .rs-d{grid-column:auto !important;padding:0 !important}}
+@media (max-width:520px){.rsB a{grid-template-columns:minmax(0,1fr) !important;grid-template-areas:"cov" "d" "t";row-gap:12px !important}}
 </style>
 </head>
 <body>

@@ -105,7 +105,7 @@ H1 matches every other page; the rest of the page uses deliberately smaller size
   the text column (top of H1 to bottom of byline; `contain:size;aspect-ratio:auto` keeps the photo from
   setting the row height). Under 960px it drops below the text at 16:10; hidden at 640px and below.
 - "Research" (`#research`): every published report, newest first, as list rows (date left, title +
-  two-line summary, cover thumbnail right, thin dividers). Each row is `<a data-report href="research/<slug>/">`.
+  two-line summary, with the cover thumbnail on the left; thin dividers). Each row is `<a data-report href="research/<slug>/">`.
   The first row is the newest report: "Read the latest" reads it.
 - About: two gray paragraphs + photo of Kamden matched to the text height.
 - Subscribe panel (`.home-sub`): Mist `#E4EFF0` rounded panel, "Get new research by email", pill email field, source "home / section".
