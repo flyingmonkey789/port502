@@ -140,7 +140,7 @@ H1 matches every other page; the rest of the page uses deliberately smaller size
 
 ## Copy and claims
 
-- Home About section: "About" heading, then two gray paragraphs (up to 820px) with Kamden's photo flush with the page's right edge
+- Home About section: "About" heading, then two gray paragraphs (up to 650px) with Kamden's photo flush with the page's right edge
   (`assets/about/kamden.jpg`, `.ab-img`, 14px corners; a small script sizes it to the exact height of the text;
   under 900px it sits above the text at 120px). "Kamden Schewitz" links to https://www.linkedin.com/in/kschewitz.
   "Port 502 Research is an independent research publication operated by Kamden Schewitz. The research

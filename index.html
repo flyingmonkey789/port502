@@ -269,10 +269,10 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 /* about: text + photo matched to the text height */
 .about{max-width:none !important}
 .ab-row{display:flex;gap:40px;align-items:stretch}
-.ab-text{max-width:820px;flex:1 1 auto;align-self:flex-start}
+.ab-text{max-width:650px;flex:1 1 auto;align-self:flex-start}
 .ab-img{margin-left:auto}
 .ab-text p:last-child{margin-bottom:0}
-.ab-text a{color:inherit;text-decoration:underline;text-decoration-color:#C4C4C4;text-underline-offset:3px}
+.ab-text a{white-space:nowrap;color:inherit;text-decoration:underline;text-decoration-color:#C4C4C4;text-underline-offset:3px}
 .ab-text a:hover{color:var(--text)}
 .ab-img{display:block;flex:none;width:200px;height:auto;align-self:flex-start;object-fit:cover;border-radius:14px !important}
 @media (max-width:900px){.ab-row{flex-direction:column-reverse;gap:20px}.ab-text{flex:none}.ab-img{width:120px !important;height:auto !important}}
@@ -454,7 +454,7 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 </script>
 <script>
 (function(){var t=document.querySelector('.ab-text'),i=document.querySelector('.ab-img');if(!t||!i)return;
-function sz(){if(innerWidth>900){var h=t.offsetHeight;i.style.height=h+"px";i.style.width=Math.min(280,Math.round(h*283/277))+"px"}else{i.style.height='';i.style.width=''}}
+function sz(){if(innerWidth>900){var h=t.offsetHeight;i.style.height=h+"px";i.style.width=Math.min(380,Math.round(h*283/277))+"px"}else{i.style.height='';i.style.width=''}}
 sz();addEventListener('resize',sz);addEventListener('load',sz);if(window.ResizeObserver)new ResizeObserver(sz).observe(t);if(document.fonts)document.fonts.ready.then(sz)})();
 </script>
 </body>
