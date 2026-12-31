@@ -107,7 +107,7 @@ H1 matches every other page; the rest of the page uses deliberately smaller size
 - "Research" (`#research`): every published report, newest first, as list rows (date left, title +
   two-line summary, cover thumbnail right, thin dividers). Each row is `<a data-report href="research/<slug>/">`.
   The first row is the newest report: "Read the latest" reads it.
-- About: two gray paragraphs.
+- About: two gray paragraphs + photo of Kamden matched to the text height.
 - Subscribe panel (`.home-sub`): Mist `#E4EFF0` rounded panel, "Get new research by email", pill email field, source "home / section".
 - Footer: © 2026 Port 502; LinkedIn, Contact (modal). Subscribe and Contact modals, Cloudflare beacon.
 
@@ -140,14 +140,14 @@ H1 matches every other page; the rest of the page uses deliberately smaller size
 
 ## Copy and claims
 
-- Home About section: plain "About" heading + three gray paragraphs (`.os-p`, 820px so the last paragraph is two lines, `text-wrap:pretty`), nothing else:
-  "Port 502 Research is an independent research publication exploring the developments, threats,
-  and trends shaping the operational technology security landscape." / "Powered by the Port 502
-  Engine, an OT-specific context and retrieval engine, we draw on hundreds of sources across the web
-  to connect information and surface insights across industrial cybersecurity, emerging threats,
-  market intelligence, and industry developments." / "By bringing together information from across
-  the OT security ecosystem, Port 502 Research gives readers a broader perspective on the
-  technologies, organizations, risks, and developments shaping the industry."
+- Home About section: "About" heading, then two gray paragraphs (720px) with Kamden's photo to the right
+  (`assets/about/kamden.jpg`, `.ab-img`, 14px corners; a small script sizes it to the exact height of the text;
+  under 900px it sits above the text at 120px). "Kamden Schewitz" links to https://www.linkedin.com/in/kschewitz.
+  "Port 502 Research is an independent research publication operated by Kamden Schewitz. The research
+  explores the developments, threats, and trends shaping the OT and ICS security landscape." / "Powered by a
+  custom context and retrieval engine, Port 502 draws on hundreds of sources across the web to connect
+  information, identify emerging patterns, and surface actionable insights across industrial cybersecurity,
+  emerging threats, market intelligence, and broader industry developments."
 - Only state numbers that can be backed up. Cite sources for every statistic.
 - Don't reuse real company logos or trademarked marks in artwork.
 

@@ -265,6 +265,16 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 @media (max-width:520px){.home-sub{padding:28px 22px}}
 /* hero description: slightly larger */
 .hero .dek,h1+.dek{font-size:18px !important;line-height:1.55 !important;max-width:500px !important}
+
+/* about: text + photo matched to the text height */
+.about{max-width:none !important}
+.ab-row{display:flex;gap:40px;align-items:stretch}
+.ab-text{max-width:720px;flex:0 1 720px}
+.ab-text p:last-child{margin-bottom:0}
+.ab-text a{color:inherit;text-decoration:underline;text-decoration-color:#C4C4C4;text-underline-offset:3px}
+.ab-text a:hover{color:var(--text)}
+.ab-img{display:block;flex:none;width:200px;height:auto;align-self:flex-start;object-fit:cover;border-radius:14px !important}
+@media (max-width:900px){.ab-row{flex-direction:column-reverse;gap:20px}.ab-text{flex:none}.ab-img{width:120px !important;height:auto !important}}
 </style>
 </head>
 <body>
@@ -301,8 +311,13 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 
     <section class="about" aria-labelledby="aboutH">
       <h2 id="aboutH">About</h2>
-      <p>Port 502 Research is an independent research publication exploring the developments, threats, and trends shaping the operational technology security landscape.</p>
-      <p>Powered by the Port 502 Engine, we draw on hundreds of sources across the web to connect information and surface insights across industrial cybersecurity, emerging threats, market intelligence, and industry developments.</p>
+      <div class="ab-row">
+        <div class="ab-text">
+          <p>Port 502 Research is an independent research publication operated by <a href="https://www.linkedin.com/in/kschewitz" target="_blank" rel="noopener">Kamden Schewitz</a>. The research explores the developments, threats, and trends shaping the OT and ICS security landscape.</p>
+          <p>Powered by a custom context and retrieval engine, Port 502 draws on hundreds of sources across the web to connect information, identify emerging patterns, and surface actionable insights across industrial cybersecurity, emerging threats, market intelligence, and broader industry developments.</p>
+        </div>
+        <img class="ab-img" src="assets/about/kamden.jpg" alt="Kamden Schewitz" width="283" height="277">
+      </div>
     </section>
 
     <section id="subscribe" class="sub home-sub">
@@ -426,6 +441,11 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
   var first=document.querySelector('#research [data-report]'),rl=document.getElementById('readLatest');
   if(first&&rl)rl.href=first.getAttribute('href');
 })();
+</script>
+<script>
+(function(){var t=document.querySelector('.ab-text'),i=document.querySelector('.ab-img');if(!t||!i)return;
+function sz(){if(innerWidth>900){var h=t.offsetHeight;i.style.height=h+"px";i.style.width=Math.min(280,Math.round(h*283/277))+"px"}else{i.style.height='';i.style.width=''}}
+sz();addEventListener('resize',sz);addEventListener('load',sz);if(window.ResizeObserver)new ResizeObserver(sz).observe(t);if(document.fonts)document.fonts.ready.then(sz)})();
 </script>
 </body>
 </html>
