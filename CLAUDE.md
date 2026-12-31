@@ -100,7 +100,7 @@ H1 matches every other page; the rest of the page uses deliberately smaller size
 - Hero: text left (wider column, `1.68fr 1fr`, so the H1 fits on two lines at 1100px+) (H1 "Open research on the security of operational technology.", dek, black
   "Read the latest" (`#readLatest`, the page script points it at the first report in the research list,
   so it always opens the newest report) + outlined "Subscribe" button (`#heroSub`, opens the subscribe
-  modal), then "Operated by Kamden Schewitz" linking to https://kamden.io). Right: photo `.h-img` (`assets/hero/powerline.jpg`, transmission tower
+  modal), then "Published by Kamden Schewitz" linking to https://kamden.io). Right: photo `.h-img` (`assets/hero/powerline.jpg`, transmission tower
   on a green hill under blue sky), square corners, `object-fit:cover`, stretched to the exact height of
   the text column (top of H1 to bottom of byline; `contain:size;aspect-ratio:auto` keeps the photo from
   setting the row height). Under 960px it drops below the text at 16:10; hidden at 640px and below.
