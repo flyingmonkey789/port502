@@ -66,8 +66,8 @@ The look is minimal, single-column, editorial. Follow these unless asked otherwi
   `assets/og/og-<slug>-v7.jpg`. Backgrounds rotate in publish order: forest → mint → midnight → forest…
   (CISA = forest, Capital = mint, Job market = midnight, Open-weight = forest; the next report is mint).
   Rendered from `/home/claude/covers/alt/topic.html?i=<n>` (add `&h=840` for the share image); add a new
-  drawing to its `ART` list for each new report. The homepage share image (`assets/og/og-site-v3.jpg`) is `ART` index 4
-  (factory + shield + power tower on forest).
+  drawing to its `ART` list for each new report. The homepage share image (`assets/og/og-site-v4.jpg`) is `ART` index 7 rendered with `&brand=1`
+  ("Port 502 Research" above an infrastructure skyline on forest; the only image allowed to carry text).
 - **Type:** display font `--display` ("SF Pro Rounded", system fallback) for
   H1s, card titles and section titles; `--sans` (Inter/system) for body;
   `--mono` only for small metadata (chapter numbers, counts, CVSS, sources).
