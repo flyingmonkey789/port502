@@ -287,6 +287,9 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 @media (max-width:520px){.rsB a{grid-template-columns:minmax(0,1fr) !important;grid-template-areas:"cov" "d" "t";row-gap:12px !important}}
 @media (max-width:640px){.ab-img{display:none !important}}
 @media (max-width:860px){.rsB .rs-d{text-align:left !important;justify-self:start !important}}
+.ab-left{max-width:650px;flex:1 1 auto;align-self:flex-start}
+.ab-left .ab-text{max-width:none}
+@media (max-width:900px){.ab-left{flex:none}}
 </style>
 </head>
 <body>
@@ -322,11 +325,13 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
     </section>
 
     <section class="about" aria-labelledby="aboutH">
-      <h2 id="aboutH">About</h2>
       <div class="ab-row">
+        <div class="ab-left">
+        <h2 id="aboutH">About</h2>
         <div class="ab-text">
           <p>Port 502 Research is an independent publication operated by <a href="https://www.linkedin.com/in/kschewitz" target="_blank" rel="noopener">Kamden Schewitz</a>, covering the developments, emerging threats, and market trends shaping OT and ICS security.</p>
           <p>Drawing on hundreds of sources across the web, Port 502 connects the dots across industrial cybersecurity to deliver a broader perspective on an evolving industry.</p>
+        </div>
         </div>
         <img class="ab-img" src="assets/about/kamden.jpg" alt="Kamden Schewitz" width="283" height="277">
       </div>
@@ -455,8 +460,8 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 })();
 </script>
 <script>
-(function(){var t=document.querySelector('.ab-text'),i=document.querySelector('.ab-img');if(!t||!i)return;
-function sz(){if(innerWidth>900){var h=t.offsetHeight;i.style.height=h+"px";i.style.width=Math.min(380,Math.round(h*283/277))+"px"}else{i.style.height='';i.style.width=''}}
+(function(){var t=document.querySelector('.ab-left'),i=document.querySelector('.ab-img');if(!t||!i)return;
+function sz(){if(innerWidth>900){var h=t.offsetHeight;i.style.height=h+"px";i.style.width=Math.min(420,Math.round(h*283/277))+"px"}else{i.style.height='';i.style.width=''}}
 sz();addEventListener('resize',sz);addEventListener('load',sz);if(window.ResizeObserver)new ResizeObserver(sz).observe(t);if(document.fonts)document.fonts.ready.then(sz)})();
 </script>
 </body>

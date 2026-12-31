@@ -142,7 +142,7 @@ H1 matches every other page; the rest of the page uses deliberately smaller size
 ## Copy and claims
 
 - Home About section: "About" heading, then two gray paragraphs (up to 650px) with Kamden's photo flush with the page's right edge
-  (`assets/about/kamden.jpg`, `.ab-img`, 14px corners; a small script sizes it to the exact height of the text;
+  (`assets/about/kamden.jpg`, `.ab-img`, 14px corners; a small script sizes it from the top of the "About" heading to the bottom of the text;
   under 900px it sits above the text at 120px; hidden at 640px and below). "Kamden Schewitz" links to https://www.linkedin.com/in/kschewitz.
   "Port 502 Research is an independent publication operated by Kamden Schewitz, covering the developments,
   emerging threats, and market trends shaping OT and ICS security." / "Drawing on hundreds of sources across
