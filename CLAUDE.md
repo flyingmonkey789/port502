@@ -23,7 +23,7 @@ copy options only, without commentary.
 | `CNAME` | `port502.com` — do not remove |
 | `sitemap.xml`, `robots.txt` | Sitemap for search engines; robots.txt points to it |
 | `llms.txt` | Site summary for AI tools |
-| `favicon.ico`, `assets/icons/` | Favicon (navy square, white "502") and Apple touch icon; link tags go in every page head |
+| `favicon.ico`, `assets/icons/` | Favicon (dark green `#0B332C` square, white "502"; links carry `?v=2`) and Apple touch icon; link tags go in every page head |
 
 - Each page is one self-contained HTML file with its own `<style>` and `<script>`.
   Shared styles are duplicated per page; when changing a shared element (nav,
@@ -66,7 +66,8 @@ The look is minimal, single-column, editorial. Follow these unless asked otherwi
   `assets/og/og-<slug>-v7.jpg`. Backgrounds rotate in publish order: forest → mint → midnight → forest…
   (CISA = forest, Capital = mint, Job market = midnight, Open-weight = forest; the next report is mint).
   Rendered from `/home/claude/covers/alt/topic.html?i=<n>` (add `&h=840` for the share image); add a new
-  drawing to its `ART` list for each new report.
+  drawing to its `ART` list for each new report. The homepage share image (`assets/og/og-site-v3.jpg`) is `ART` index 4
+  (factory + shield + power tower on forest).
 - **Type:** display font `--display` ("SF Pro Rounded", system fallback) for
   H1s, card titles and section titles; `--sans` (Inter/system) for body;
   `--mono` only for small metadata (chapter numbers, counts, CVSS, sources).
